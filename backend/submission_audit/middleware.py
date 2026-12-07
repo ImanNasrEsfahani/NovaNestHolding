@@ -16,7 +16,7 @@ FORM_PATH = re.compile(
     r'^/(?:'
     r'contactUs-form|small-reservation|investor-registration|partner-membership|'
     r'startups-form|join-as-mentor|join-as-a-trainee|join-our-team|'
-    r'work-with-us|contact-profile|affiliate-(?:applications|inquiries)/[a-z0-9-]+'
+    r'pnp-assessments|work-with-us|contact-profile|affiliate-(?:applications|inquiries)/[a-z0-9-]+'
     r')/?$'
 )
 ALLOWED_CONTEXT = {

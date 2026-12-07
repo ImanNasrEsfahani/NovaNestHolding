@@ -1,5 +1,7 @@
 from django.contrib import admin
 from .models import InvestorRegistration, StartUpsForm, PartnerMembership, ContactUs, AffiliateApplication, AffiliateInquiry, ConsultationRequest
+from .models import PnpAssessment
+from .pnp_assessments import notify_assessment
 from .affiliate_applications import notify_application
 from .affiliate_inquiries import notify_inquiry
 from .contact_us_notifications import notify_contact_us
@@ -151,3 +153,24 @@ class ConsultationRequestAdmin(admin.ModelAdmin):
     def retry_pending_emails(self, request, queryset):
         complete = sum(1 for item in queryset if notify_consultation(item))
         self.message_user(request, f'All emails accepted for {complete} of {queryset.count()} selected consultation requests.')
+
+
+@admin.register(PnpAssessment)
+class PnpAssessmentAdmin(admin.ModelAdmin):
+    list_display = ('id', 'created_at', 'full_name', 'email', 'position',
+                    'submission_language', 'applicant_notified', 'admin_notified')
+    list_filter = ('submission_language', 'position', 'applicant_notified', 'admin_notified', 'created_at')
+    search_fields = ('full_name', 'email', 'phone_number')
+    readonly_fields = [field.name for field in PnpAssessment._meta.fields]
+    exclude = ('idempotency_key', 'payload_digest')
+    actions = ['retry_pending_emails']
+
+    def has_add_permission(self, request):
+        return False
+
+    @admin.action(description='Retry only unsent PNP assessment emails')
+    def retry_pending_emails(self, request, queryset):
+        if not self.has_change_permission(request):
+            return
+        complete = sum(1 for item in queryset if notify_assessment(item))
+        self.message_user(request, f'Both emails accepted for {complete} of {queryset.count()} selected PNP assessments.')

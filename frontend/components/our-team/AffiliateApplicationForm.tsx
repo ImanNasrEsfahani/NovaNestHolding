@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { en, fa } from './AffiliateApplicationTranslations';
 import { UnifiedFormSubmit, UnifiedFormStatus } from '@/components/common/form/UnifiedFormSubmit';
@@ -10,7 +10,8 @@ type Answers = {
   years_of_experience: string; industry_field: string; education_degree: string;
   language_level: string; assets_range: string; traveled_to_canada: string; visa_rejected: string;
 };
-type Props = { slug: string; affiliateName: string; lang?: string };
+type Props = { variant?: 'affiliate'; slug: string; affiliateName: string; lang?: string }
+  | { variant: 'pnp'; lang?: string };
 const fieldClass = 'mt-2 block w-full rounded-xl border border-[#D7D3CB] bg-white px-4 py-3 text-[15px] text-[#26324B] shadow-sm outline-none transition-colors placeholder:text-gray-400 focus:border-primary focus:ring-2 focus:ring-primary/20';
 const labelClass = 'block text-sm font-semibold text-[#26324B]';
 const errorClass = 'mt-1.5 text-xs font-medium text-red-700';
@@ -21,9 +22,12 @@ function FieldError({ text, id }: { text?: string; id: string }) {
   return text ? <p id={id} role="alert" className={errorClass}>{text}</p> : null;
 }
 
-export default function AffiliateApplicationForm({ slug, affiliateName, lang = 'en' }: Props) {
-  const isFa = lang === 'fa';
+export default function AffiliateApplicationForm(props: Props) {
+  const isFa = props.lang === 'fa';
   const t = isFa ? fa : en;
+  const isPnp = props.variant === 'pnp';
+  // Keep the same retry key for the same PNP payload until a receipt arrives.
+  const retry = useRef<{ payload: string; key: string } | null>(null);
   const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm<Answers>({
     mode: 'onBlur', reValidateMode: 'onChange', shouldFocusError: true,
     defaultValues: { position: '', years_of_experience: '', industry_field: '', assets_range: '',
@@ -37,18 +41,30 @@ export default function AffiliateApplicationForm({ slug, affiliateName, lang = '
       const base = (process.env.NEXT_PUBLIC_DJANGO_HOST_URL || 'https://back.novanestholding.com').replace(/\/+$/, '');
       const payload = {
         ...values,
+        ...(isPnp ? { full_name: values.full_name.trim(), email: values.email.trim() } : {}),
         phone_number: values.phone_number.replace(/[\s()-]/g, ''),
         traveled_to_canada: values.traveled_to_canada === 'true',
         visa_rejected: values.visa_rejected === 'true',
         industry_field: values.industry_field.trim(),
         language: isFa ? 'fa' : 'en',
       };
+      let endpoint: string;
+      let body = JSON.stringify(payload);
+      if (props.variant === 'pnp') {
+        endpoint = '/pnp-assessments';
+        if (retry.current?.payload !== body) {
+          retry.current = { payload: body, key: crypto.randomUUID() };
+        }
+        body = JSON.stringify({ ...payload, idempotency_key: retry.current.key });
+      } else {
+        endpoint = `/affiliate-applications/${encodeURIComponent(props.slug)}`;
+      }
       const context = submissionContextHeader();
-      const response = await fetch(`${base}/affiliate-applications/${encodeURIComponent(slug)}`, {
+      const response = await fetch(`${base}${endpoint}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json',
           ...(context ? { 'X-Submission-Context': context } : {}) },
-        body: JSON.stringify(payload),
+        body,
       });
       const data = await response.json().catch(() => ({}));
       if (response.status === 429) throw new Error(t.tooMany);
@@ -57,13 +73,23 @@ export default function AffiliateApplicationForm({ slug, affiliateName, lang = '
         throw new Error(t.unable);
       }
       reset();
+      retry.current = null;
       const pending = response.status === 202 || data.notifications_sent !== true;
-      if (pending) {
+      if (props.variant === 'pnp') {
+        const reference = `#PNP-${data.reference}`;
+        setStatus({ kind: pending ? 'pending' : 'success', message: isFa
+          ? pending
+            ? `درخواست شما با شماره پیگیری ${reference} ثبت شد. ارسال بعضی ایمیل‌ها در انتظار بررسی است؛ لطفاً دوباره ثبت نکنید.`
+            : `درخواست ارزیابی شما با شماره پیگیری ${reference} ثبت شد. تیم ما برای مراحل بعدی با شما تماس خواهد گرفت.`
+          : pending
+            ? `Your assessment ${reference} was saved. Some email notifications are pending; please do not submit again.`
+            : `Your assessment ${reference} has been received. Our team will contact you about the next steps.` });
+      } else if (pending) {
         setStatus({ kind: 'pending', message: `${t.pendingPrefix}${data.reference}${t.pendingSuffix}` });
       } else {
         setStatus({ kind: 'success', message: isFa
-          ? `${t.successPrefix}${data.reference}${t.successSuffix}${affiliateName} به اشتراک گذاشته شد.`
-          : `${t.successPrefix}${data.reference}${t.successSuffix}${affiliateName}.` });
+          ? `${t.successPrefix}${data.reference}${t.successSuffix}${props.affiliateName} به اشتراک گذاشته شد.`
+          : `${t.successPrefix}${data.reference}${t.successSuffix}${props.affiliateName}.` });
       }
     } catch (error) {
       setStatus({ kind: 'error', message: error instanceof Error ? error.message : t.failed });
@@ -84,7 +110,7 @@ export default function AffiliateApplicationForm({ slug, affiliateName, lang = '
     </fieldset>
   );
   return (
-    <form noValidate onSubmit={handleSubmit(submit)} aria-label={t.formAria}
+    <form noValidate onSubmit={handleSubmit(submit)} aria-label={isPnp ? (isFa ? 'فرم ارزیابی شرایط کارآفرینی استانی' : 'Entrepreneur PNP eligibility assessment') : t.formAria}
       className="mx-auto w-full max-w-4xl space-y-8" dir={isFa ? 'rtl' : 'ltr'}>
       <section className="overflow-hidden rounded-2xl border border-[#E7DDD1] bg-white shadow-sm">
         <div className="border-b border-[#EEE5DC] bg-[#FAF8F5] px-5 py-5 sm:px-8">
@@ -95,7 +121,8 @@ export default function AffiliateApplicationForm({ slug, affiliateName, lang = '
             <label htmlFor="aff-full-name" className={labelClass}>{t.fullName}<Required isFa={isFa} /></label>
             <input id="aff-full-name" autoComplete="name" type="text" placeholder={t.fullNamePlaceholder}
               className={fieldClass} maxLength={180} aria-invalid={!!errors.full_name}
-              {...register('full_name', { required: t.fullNameRequired, maxLength: 180 })} />
+              {...register('full_name', { required: t.fullNameRequired, maxLength: 180,
+                ...(isPnp ? { validate: (v: string) => Boolean(v.trim()) || t.fullNameRequired } : {}) })} />
             <FieldError id="full_name-error" text={errors.full_name?.message} />
           </div>
           <div>
@@ -109,7 +136,7 @@ export default function AffiliateApplicationForm({ slug, affiliateName, lang = '
           <div>
             <label htmlFor="aff-email" className={labelClass}>{t.email}<Required isFa={isFa} /></label>
             <input id="aff-email" autoComplete="email" type="email" inputMode="email" dir="ltr"
-              placeholder={t.emailPlaceholder} className={fieldClass} aria-invalid={!!errors.email}
+              placeholder={t.emailPlaceholder} maxLength={isPnp ? 254 : undefined} className={fieldClass} aria-invalid={!!errors.email}
               {...register('email', { required: t.emailRequired,
                 pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: t.emailInvalid } })} />
             <FieldError id="email-error" text={errors.email?.message} />
@@ -193,7 +220,7 @@ export default function AffiliateApplicationForm({ slug, affiliateName, lang = '
         </div>
       </section>
       <div className="pt-1">
-        <UnifiedFormSubmit lang={isFa ? 'fa' : 'en'} label={t.submit} loadingLabel={t.submitting}
+        <UnifiedFormSubmit lang={isFa ? 'fa' : 'en'} label={isPnp ? (isFa ? 'ثبت درخواست ارزیابی' : 'Submit assessment request') : t.submit} loadingLabel={t.submitting}
           busy={isSubmitting} variant="outline" className="w-full sm:w-auto sm:min-w-[220px]"
           trailing={<span aria-hidden="true">{isFa ? '←' : '→'}</span>} />
         <UnifiedFormStatus status={status?.kind || null} message={status?.message} />

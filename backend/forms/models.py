@@ -310,3 +310,23 @@ class WorkWithUsRegistration(PublicFormNotificationState):
   educationLevel = models.CharField(max_length=300, blank=True)
   educationField = models.CharField(max_length=300, blank=True)
   workHistorySummary = models.TextField(blank=True)
+
+
+class PnpAssessment(PublicFormNotificationState):
+  """Direct entrepreneur PNP assessment; never linked to an affiliate."""
+  idempotency_key = models.UUIDField(unique=True, editable=False)
+  payload_digest = models.CharField(max_length=64, editable=False)
+  full_name = models.CharField(max_length=180)
+  phone_number = models.CharField(max_length=16)
+  email = models.EmailField()
+  position = models.CharField(max_length=20, choices=AffiliateApplication.POSITION_CHOICES)
+  years_of_experience = models.CharField(max_length=20, choices=AffiliateApplication.EXPERIENCE_CHOICES)
+  industry_field = models.CharField(max_length=180)
+  education_degree = models.CharField(max_length=20, choices=AffiliateApplication.EDUCATION_CHOICES)
+  language_level = models.CharField(max_length=20, choices=AffiliateApplication.LANGUAGE_CHOICES)
+  assets_range = models.CharField(max_length=20, choices=AffiliateApplication.ASSETS_RANGE_CHOICES)
+  traveled_to_canada = models.BooleanField()
+  visa_rejected = models.BooleanField()
+
+  class Meta:
+    ordering = ['-created_at']

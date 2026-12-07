@@ -4,7 +4,7 @@ import Intro from '@/components/common/Intro';
 import WhyStartBusiness from '@/components/pnp/WhyStartBusiness';
 import Requirement from '@/components/pnp/Requirement';
 import Why from '@/components/pnp/Why';
-import SmallReservationForm from '@/components/common/form/SmallReservationForm';
+import AffiliateApplicationForm from '@/components/our-team/AffiliateApplicationForm';
 import Accordions from '@/components/startup/Accordions';
 import DownloadGuidePanel from '@/components/DownloadGuidePanel';
 import ServicesSection from '@/components/common/ServicesSection';
@@ -22,7 +22,7 @@ export default function pnp({ params: { lang } }: { params: { lang: string } }) 
     .filter((b) => b.title !== 'Which provinces are currently popular for starting a business?')
     .map((b) => ({ header: b.title, content: b.items }));
 
-  const assessmentLabel = lang === 'fa' ? 'رزرو ارزیابی رایگان شرایط' : 'Book a free eligibility assessment';
+  const assessmentLabel = lang === 'fa' ? 'درخواست ارزیابی رایگان شرایط' : 'Request a free eligibility assessment';
   const contactHref = '#pnp-application-form';
 
   const businessesHeading = lang === 'fa'
@@ -50,7 +50,19 @@ export default function pnp({ params: { lang } }: { params: { lang: string } }) 
       <Why lang={lang} />
       <PnpEntrepreneurTimeline lang={lang} />
       <Businesses heading={businessesHeading} items={t('businesses.list', { returnObjects: true })} className="pt-12 lg:pt-24" />
-      <section id="pnp-application-form" className="max-w-responsive mx-auto pt-6 pb-12 w-100"><SmallReservationForm lang={lang} subject="entrepreneur-pnp" /></section>
+      <section id="pnp-application-form" className="mx-auto w-full max-w-responsive scroll-mt-28 px-4 pt-12 pb-12" dir={lang === 'fa' ? 'rtl' : 'ltr'}>
+        <header className="mx-auto mb-8 max-w-4xl text-center">
+          <h2 className="text-3xl font-header font-bold text-gray-800 md:text-4xl">
+            {lang === 'fa' ? 'فرم ارزیابی رایگان شرایط کارآفرینی استانی کانادا' : 'Free Entrepreneur PNP Eligibility Assessment'}
+          </h2>
+          <p className="mt-3 text-base text-gray-600">
+            {lang === 'fa'
+              ? 'اطلاعات زیر را برای ارزیابی اولیه شرایط خود تکمیل کنید. تیم نووانست پس از بررسی با شما تماس خواهد گرفت.'
+              : 'Complete the information below for an initial eligibility assessment. Our team will review your request and contact you about the next steps.'}
+          </p>
+        </header>
+        <AffiliateApplicationForm variant="pnp" lang={lang} />
+      </section>
       <section className="w-full max-w-responsive mx-auto pt-12 lg:pt-32">
         <h2 className="text-center text-3xl font-header md:text-4xl font-bold mb-4 text-gray-800">FAQ (Frequently Asked Question)</h2>
         <div className="w-full max-w-4xl mx-auto pt-9 py-12"><Accordions data={accordionData} /></div>
