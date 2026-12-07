@@ -88,10 +88,10 @@
             }
         ],
         "image": {
-            "src": "/static/images/pnp/pnp-services.png",
+            "src": "/static/images/pnp/pnp-services.webp",
             "alt": "Entrepreneur PNP Services in Canada",
             "width": 400,
-            "height": 300
+            "height": 320
         }
     },
     "why": {
