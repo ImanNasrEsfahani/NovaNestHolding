@@ -4,27 +4,36 @@ import '../../app/[lang]/globals.css';
 export default function Hero({
   titles,
   backgroundImage,
+  mobileBackgroundImage = 'hero-mobile.webp',
   lang
 }: {
   titles: string[];
   subTitle?: string;
   backgroundImage: string;
+  mobileBackgroundImage?: string;
   lang: string;
 }) {
   const locale = lang === 'fa' ? 'fa' : 'en';
   const destinations = [`/${locale}/investment`, `/${locale}/acceleration`, `/${locale}/pnp`];
+  const imageBase = '/static/images/home/hero';
 
   return (
-    <div
-      style={{
-        backgroundImage: `url('/static/images/home/hero/${backgroundImage}')`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center'
-      }}
-      data-bgset={`/static/images/home/hero/${backgroundImage} [(max-width: 640px)] | /static/images/home/hero/${backgroundImage}`}
-      className="relative h-[calc(100vh)] overflow-hidden"
-    >
-      <ul className="size-full mx-auto list-disc font-header text-xl lg:text-2xl tracking-wider text-white flex flex-col items-start pl-12 gap-1 md:gap-2 lg:gap-6 lg:justify-start lg:pl-20 lg:max-w-none absolute lg:left-0 lg:right-0 top-2/3 lg:top-1/2 lg:translate-y-0">
+    <div className="relative flex min-h-[100svh] flex-col overflow-hidden bg-neutral-900 pt-20 sm:h-[100svh] sm:pt-0">
+      <picture className="block w-full shrink-0 sm:absolute sm:inset-0">
+        <source media="(min-width: 640px)" srcSet={`${imageBase}/${backgroundImage}`} />
+        {/* A native picture selects only the appropriate art-directed image. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={`${imageBase}/${mobileBackgroundImage}`}
+          alt={locale === 'fa' ? 'عکس گروهی تیم نووانست' : 'NovaNest team group photo'}
+          width={1040}
+          height={1280}
+          loading="eager"
+          className="block h-auto w-full sm:h-full sm:object-cover sm:object-[center_25%]"
+        />
+      </picture>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden bg-gradient-to-t from-black/80 via-black/10 to-transparent sm:block" />
+      <ul className="relative z-10 mx-auto flex w-full flex-1 list-disc flex-col items-start justify-center gap-2 py-6 pl-12 pr-6 font-header text-xl tracking-wider text-white sm:absolute sm:bottom-8 sm:left-0 sm:right-0 sm:py-0 lg:bottom-12 lg:gap-6 lg:pl-20 lg:text-2xl">
         {titles.map((title, index) => (
           <li key={index} className="get-shadow marker:text-white">
             <Link
