@@ -1,572 +1,190 @@
 {
-  "title": "Business Affiliates",
-  "subtitle": "Explore the businesses and organizations collaborating with NovaNest.",
-  "description": "Explore the businesses and organizations collaborating with NovaNest.",
-  "people": [
-    {
-      "slug": "sama-owj-middle-east",
-      "name": "Sama Owj Middle East Travel Agency",
-      "title": "Sama Owj Middle East Travel Agency",
-      "position": "Travel & Tourism",
-      "industry": "Travel & Tourism",
-      "shortLine": "Travel & Tourism",
-      "image": "/static/images/our-team/affiliates/sama-owj-middle-east-logo.webp",
-      "logo": "/static/images/our-team/affiliates/sama-owj-middle-east-logo.webp",
-      "location": "Tehran, Iran",
-      "city": "Tehran, Iran",
-      "address": "No. 177, Jordan Street, 1st Floor, Unit 102, Tehran, Iran",
-      "website": "https://www.samaowj.ir",
-      "websites": [
-        {
-          "label": "samaowj.ir",
-          "url": "https://www.samaowj.ir"
+  "affiliates": {
+    "eyebrow": "OUR NETWORK",
+    "title": "Business Affiliates",
+    "description": "Explore the businesses and organizations collaborating with NovaNest.",
+    "focusAreas": [
+      "Strategic collaboration",
+      "Startup ecosystems",
+      "Business growth"
+    ],
+    "ctaTitle": "Let's build what comes next.",
+    "ctaDescription": "Interested in joining our affiliate network? Connect with our team through the affiliate registration form.",
+    "ctaLabel": "Become an Affiliate",
+    "visitWebsiteLabel": "Visit website",
+    "partners": [
+      {
+        "name": "Sama Owj Middle East Travel Agency",
+        "logo": "/static/images/affiliates/sama-owj.svg",
+        "category": "Travel & Tourism",
+        "city": "Tehran, Iran",
+        "description": "Sama Owj Middle East is a Tehran-based travel agency providing domestic and international tours, flight ticketing, hotel reservations and tourist visa services. Its work emphasizes experienced travel professionals, modern technology and quality customer service.",
+        "address": "No. 177, Jordan Street, 1st Floor, Unit 102, Tehran, Iran",
+        "representative": {
+          "name": "Ms. Nasiri",
+          "position": "Manager",
+          "photo": "/static/images/affiliates/nasiri.webp"
         },
-        {
-          "label": "visaholiday.ir",
-          "url": "https://www.visaholiday.ir"
+        "phones": [
+          "021-22018009",
+          "021-22019730",
+          "09393324686"
+        ],
+        "emails": [
+          "SamaOwj@NovaNestHolding.com",
+          "info@samaowj.ir",
+          "info@visaholiday.ir"
+        ],
+        "websites": [
+          "http://www.samaowj.ir",
+          "http://www.visaholiday.ir"
+        ],
+        "slug": "sama-owj-middle-east",
+        "about": [
+          "Sama Owj Middle East is a Tehran-based travel agency and strategic affiliate of NovaNest Holding, bringing together expertise in tourism, travel management, and international experiences to support entrepreneurship, investment, and business development. Through this collaboration, NovaNest and Sama Owj Middle East aim to create new opportunities at the intersection of tourism, education, and entrepreneurship, with a particular focus on supporting tourism-related startups, developing business concepts, and connecting entrepreneurs with relevant markets, industry professionals, and potential partners.",
+          "As part of this partnership, Sama Owj Middle East collaborates with NovaNest’s incubation, acceleration, and investment initiatives by contributing tourism industry expertise, supporting the development and evaluation of tourism-focused business ventures, and helping organize educational programs, professional workshops, business events, conferences, and international networking opportunities. The partnership also aims to facilitate participation in global business exhibitions, investment forums, entrepreneurship conferences, and industry events, enabling entrepreneurs and startups to gain international exposure, explore new markets, build valuable connections, and identify potential investment and collaboration opportunities.",
+          "By combining Sama Owj Middle East’s travel industry capabilities with NovaNest’s entrepreneurial ecosystem, business development expertise, and investment-oriented approach, the partnership seeks to transform travel and international engagement into practical opportunities for learning, growth, and business expansion. Together, the two organizations aim to develop initiatives such as educational and business travel programs, international learning experiences, tourism entrepreneurship projects, and cross-border business networking activities that help emerging entrepreneurs and startups access broader opportunities and build sustainable businesses."
+        ],
+        "services": [
+          "Domestic and international tours",
+          "Domestic and international flight tickets",
+          "Hotel reservations in Iran and abroad",
+          "Tourist visa assistance"
+        ],
+        "certificates": [
+          {
+            "title": "Certificate of Affiliation — Sama Owj Middle East",
+            "issuer": "NovaNest Holding",
+            "issuedAt": "2026-10-07",
+            "thumbnail": "/static/images/affiliates/certificates/sama-owj-middle-east-certificate-of-affiliation-thumbnail.webp",
+            "file": "/static/images/affiliates/certificates/sama-owj-middle-east-certificate-of-affiliation.webp"
+          }
+        ],
+        "primaryEmail": "shplus361@gmail.com",
+        "social": {
+          "profile": {
+            "title": "NovaNest Holding × Sama Owj Middle East | Affiliate Partnership",
+            "description": "Explore the partnership between NovaNest Holding and Sama Owj Middle East Travel Agency, connecting businesses and opportunities through our affiliate network.",
+            "image": "/static/images/affiliates/sama-owj-novanest-social-20261014.png"
+          },
+          "application": {
+            "title": "NovaNest Holding × Sama Owj Middle East | Affiliate Application",
+            "description": "Apply to NovaNest Holding through Sama Owj Middle East Travel Agency, an affiliate partner. Complete your application through the partner's dedicated form.",
+            "image": "/static/images/affiliates/sama-owj-novanest-social-20261014.png"
+          }
         }
-      ],
-      "email": "[email protected]",
-      "emails": [
-        "[email protected]",
-        "[email protected]",
-        "[email protected]"
-      ],
-      "phone": "021-22018009",
-      "phones": [
-        "021-22018009",
-        "021-22019730",
-        "09393324686"
-      ],
-      "contact": {
-        "name": "Ms. Nasiri",
-        "title": "Manager",
-        "image": "/static/images/our-team/affiliates/nasiri.webp",
-        "photo": "/static/images/our-team/affiliates/nasiri.webp"
       },
-      "contactPerson": {
-        "name": "Ms. Nasiri",
-        "role": "Manager",
-        "image": "/static/images/our-team/affiliates/nasiri.webp"
-      },
-      "about": [
-        "Sama Owj Middle East is a Tehran-based travel agency and strategic affiliate of NovaNest Holding, bringing together expertise in tourism, travel management, and international experiences to support entrepreneurship, investment, and business development.",
-        "Through this collaboration, NovaNest and Sama Owj Middle East aim to create new opportunities at the intersection of tourism, education, and entrepreneurship, with a particular focus on supporting tourism-related startups, developing business concepts, and connecting entrepreneurs with relevant markets, industry professionals, and potential partners.",
-        "As part of this partnership, Sama Owj Middle East collaborates with NovaNest’s incubation, acceleration, and investment initiatives by contributing tourism industry expertise, supporting the development and evaluation of tourism-focused business ventures, and helping organize educational programs, professional workshops, business events, conferences, and international networking opportunities.",
-        "The partnership also aims to facilitate participation in global business exhibitions, investment forums, entrepreneurship conferences, and industry events, enabling entrepreneurs and startups to gain international exposure, explore new markets, build valuable connections, and identify potential investment and collaboration opportunities.",
-        "By combining Sama Owj Middle East’s travel industry capabilities with NovaNest’s entrepreneurial ecosystem, business development expertise, and investment-oriented approach, the partnership seeks to transform travel and international engagement into practical opportunities for learning, growth, and business expansion.",
-        "Together, the two organizations aim to develop initiatives such as educational and business travel programs, international learning experiences, tourism entrepreneurship projects, and cross-border business networking activities that help emerging entrepreneurs and startups access broader opportunities and build sustainable businesses."
-      ],
-      "services": [
-        "Domestic and international tours",
-        "Domestic and international flight tickets",
-        "Hotel reservations in Iran and abroad",
-        "Tourist visa assistance"
-      ],
-      "servicesTitle": "Services & Expertise",
-      "certificates": [
-        {
-          "title": "Certificate of Affiliation — Sama Owj Middle East",
-          "image": "/static/images/our-team/affiliates/sama-owj-middle-east-certificate.webp"
-        }
-      ]
-    },
-    {
-      "slug": "gohar-afarinan-farda",
-      "name": "Gohar Afarinan Farda — Gold & Jewelry",
-      "title": "Gohar Afarinan Farda — Gold & Jewelry",
-      "position": "Gold & Jewelry Industry",
-      "industry": "Gold & Jewelry Industry",
-      "shortLine": "Gold & Jewelry Industry",
-      "image": "/static/images/our-team/affiliates/gohar-afarinan-farda-logo.webp",
-      "logo": "/static/images/our-team/affiliates/gohar-afarinan-farda-logo.webp",
-      "location": "Tehran, Iran",
-      "city": "Tehran, Iran",
-      "address": "4th Administrative Floor, Unit 417, Almas Karim Khan Complex, Karim Khan Street at Hafez Street, Tehran, Iran",
-      "website": "https://goharafarinan.com",
-      "websites": [
-        {
-          "label": "goharafarinan.com",
-          "url": "https://goharafarinan.com"
-        }
-      ],
-      "email": "[email protected]",
-      "emails": [
-        "[email protected]",
-        "[email protected]"
-      ],
-      "phone": "+9890001910",
-      "phones": [
-        "+9890001910"
-      ],
-      "contact": {
-        "name": "Mr. Sororian",
-        "title": "Manager",
-        "image": "/static/images/our-team/affiliates/sororian.webp",
-        "photo": "/static/images/our-team/affiliates/sororian.webp"
-      },
-      "contactPerson": {
-        "name": "Mr. Sororian",
-        "role": "Manager",
-        "image": "/static/images/our-team/affiliates/sororian.webp"
-      },
-      "about": [
-        "Gohar Afarinan Farda is an Iranian company specializing in gold and jewelry services, consulting, training, and innovation, with more than 20 years of industry experience.",
-        "Supported by a team of over 30 specialists, more than 50 successful projects, over 1,000 satisfied clients, and eight branches across Iran, the company brings extensive industry knowledge and practical expertise to the gold and jewelry sector.",
-        "Through its network of trusted partner brands, including 18 Ayar, Baharan, Goharan, Nabat, Romis, and Sororian, the company is actively involved in various aspects of the industry, including design, production, product development, marketing, and distribution.",
-        "As a strategic affiliate of NovaNest Holding, Gohar Afarinan Farda helps connect gold and jewelry entrepreneurs with opportunities for international business development, expansion, and market entry, particularly in Canada.",
-        "Through this collaboration, the two organizations support entrepreneurs seeking to establish or expand their gold and jewelry businesses in the Canadian market by helping them explore business opportunities, develop their business concepts, understand market requirements, and identify potential partnerships.",
-        "The partnership also creates opportunities to exchange industry knowledge, deliver specialized training, and explore new business models that combine traditional expertise with modern entrepreneurial approaches.",
-        "By combining Gohar Afarinan Farda’s extensive gold and jewelry industry experience and professional network with NovaNest’s expertise in entrepreneurship, business development, incubation, acceleration, and investment, the partnership aims to help industry professionals turn their experience and business ambitions into sustainable international ventures.",
-        "Together, the organizations seek to facilitate cross-border business development, support the international growth of gold and jewelry businesses, and help entrepreneurs navigate the opportunities and challenges of establishing a presence in Canada."
-      ],
-      "services": [
-        "Gold and jewelry industry consulting",
-        "Professional training and education for gold-industry businesses",
-        "Jewelry design and production",
-        "Product development and innovation",
-        "Marketing, distribution, and strategic partnerships"
-      ],
-      "servicesTitle": "Services & Expertise",
-      "certificates": [
-        {
-          "title": "Certificate of Affiliation — Gohar Afarinan Farda",
-          "image": "/static/images/our-team/affiliates/gohar-afarinan-farda-certificate.webp"
-        }
-      ]
-    },
-    {
-      "slug": "iran-job",
-      "name": "Iran Job – International Recruitment and Immigration Consulting",
-      "title": "Iran Job – International Recruitment and Immigration Consulting",
-      "position": "International Recruitment and Immigration Consulting",
-      "industry": "International Recruitment and Immigration Consulting",
-      "shortLine": "A private, non-governmental organization specializing in international immigration consulting, overseas employment consulting, and recruitment services.",
-      "image": "/static/images/our-team/affiliates/iran-job-logo.webp",
-      "logo": "/static/images/our-team/affiliates/iran-job-logo.webp",
-      "location": "Isfahan, Iran",
-      "city": "Isfahan, Iran",
-      "address": "First Floor, Building No. 365, Azar Intersection, Sheikh Bahaei Street, Isfahan, Iran",
-      "website": "https://foreign.iranjob.ir/main",
-      "websites": [
-        {
-          "label": "foreign.iranjob.ir/main",
-          "url": "https://foreign.iranjob.ir/main"
-        }
-      ],
-      "email": "iranjobco.info@gmail.com",
-      "emails": [
-        "iranjobco.info@gmail.com"
-      ],
-      "phone": "+98 31 9101 5010",
-      "phones": [
-        "+98 31 9101 5010",
-        "+98 31 9101 1510"
-      ],
-      "contact": {
-        "name": "Ramin Reyhani Bozorg",
-        "title": "Manager",
-        "image": "/static/images/our-team/affiliates/ramin-reyhani-bozorg.webp",
-        "photo": "/static/images/our-team/affiliates/ramin-reyhani-bozorg.webp"
-      },
-      "contactPerson": {
-        "name": "Ramin Reyhani Bozorg",
-        "role": "Manager",
-        "image": "/static/images/our-team/affiliates/ramin-reyhani-bozorg.webp"
-      },
-      "about": [
-        "Iran Job is a private, independent organization officially licensed by Iran's Ministry of Cooperatives, Labour and Social Welfare, providing international recruitment, immigration consulting, and visa services.",
-        "Building on 15 years of experience from VisaYekSad Institute, it supports work, study, investment, and other lawful immigration pathways, from assessing each applicant's circumstances to documentation and visa follow-up."
-      ],
-      "services": [
-        "International recruitment and employment abroad",
-        "Work immigration consulting (including job offer guidance)",
-        "Study abroad consulting (admission and student visa)",
-        "Investment consulting and investment-based immigration",
-        "Visa consulting and application services (work, study, business, investment, tourist)",
-        "Comprehensive immigration pathway planning"
-      ],
-      "servicesTitle": "Services & Expertise",
-      "certificates": [],
-      "legalName": "Namavaran Danesh",
-      "organizationName": "Namavaran Danesh",
-      "alias": "Iran Job"
-    }
-  ],
-  "items": [
-    {
-      "slug": "sama-owj-middle-east",
-      "name": "Sama Owj Middle East Travel Agency",
-      "title": "Sama Owj Middle East Travel Agency",
-      "position": "Travel & Tourism",
-      "industry": "Travel & Tourism",
-      "shortLine": "Travel & Tourism",
-      "image": "/static/images/our-team/affiliates/sama-owj-middle-east-logo.webp",
-      "logo": "/static/images/our-team/affiliates/sama-owj-middle-east-logo.webp",
-      "location": "Tehran, Iran",
-      "city": "Tehran, Iran",
-      "address": "No. 177, Jordan Street, 1st Floor, Unit 102, Tehran, Iran",
-      "website": "https://www.samaowj.ir",
-      "websites": [
-        {
-          "label": "samaowj.ir",
-          "url": "https://www.samaowj.ir"
+      {
+        "name": "Gohar Afarinan Farda — Gold & Jewelry",
+        "category": "Gold & Jewelry Industry",
+        "description": "Gohar Afarinan Farda is an Iranian company specializing in gold and jewelry services, consulting, training, and innovation. As a NovaNest affiliate, it helps gold-industry entrepreneurs explore opportunities to expand or relocate their businesses abroad, especially to Canada.",
+        "about": [
+          "Gohar Afarinan Farda is an Iranian company specializing in gold and jewelry services, consulting, training, and innovation, with more than 20 years of industry experience. Supported by a team of over 30 specialists, more than 50 successful projects, over 1,000 satisfied clients, and eight branches across Iran, the company brings extensive industry knowledge and practical expertise to the gold and jewelry sector. Through its network of trusted partner brands, including 18 Ayar, Baharan, Goharan, Nabat, Romis, and Sororian, the company is actively involved in various aspects of the industry, including design, production, product development, marketing, and distribution.",
+          "As a strategic affiliate of NovaNest Holding, Gohar Afarinan Farda helps connect gold and jewelry entrepreneurs with opportunities for international business development, expansion, and market entry, particularly in Canada. Through this collaboration, the two organizations support entrepreneurs seeking to establish or expand their gold and jewelry businesses in the Canadian market by helping them explore business opportunities, develop their business concepts, understand market requirements, and identify potential partnerships. The partnership also creates opportunities to exchange industry knowledge, deliver specialized training, and explore new business models that combine traditional expertise with modern entrepreneurial approaches.",
+          "By combining Gohar Afarinan Farda’s extensive gold and jewelry industry experience and professional network with NovaNest’s expertise in entrepreneurship, business development, incubation, acceleration, and investment, the partnership aims to help industry professionals turn their experience and business ambitions into sustainable international ventures. Together, the organizations seek to facilitate cross-border business development, support the international growth of gold and jewelry businesses, and help entrepreneurs navigate the opportunities and challenges of establishing a presence in Canada."
+        ],
+        "services": [
+          "Gold and jewelry industry consulting",
+          "Professional training and education for gold-industry businesses",
+          "Jewelry design and production",
+          "Product development and innovation",
+          "Marketing, distribution, and strategic partnerships"
+        ],
+        "social": {
+          "profile": {
+            "title": "NovaNest Holding × Gohar Afarinan Farda | Affiliate Partnership",
+            "description": "Discover the NovaNest Holding and Gohar Afarinan Farda partnership supporting gold and jewelry entrepreneurs seeking international expansion, including Canada.",
+            "image": "/static/images/affiliates/gohar-afarinan-farda-novanest-social.png"
+          },
+          "application": {
+            "title": "NovaNest Holding × Gohar Afarinan Farda | Affiliate Application",
+            "description": "Apply to NovaNest Holding through our gold and jewelry industry affiliate Gohar Afarinan Farda and explore business opportunities in Canada.",
+            "image": "/static/images/affiliates/gohar-afarinan-farda-novanest-social.png"
+          }
         },
-        {
-          "label": "visaholiday.ir",
-          "url": "https://www.visaholiday.ir"
-        }
-      ],
-      "email": "[email protected]",
-      "emails": [
-        "[email protected]",
-        "[email protected]",
-        "[email protected]"
-      ],
-      "phone": "021-22018009",
-      "phones": [
-        "021-22018009",
-        "021-22019730",
-        "09393324686"
-      ],
-      "contact": {
-        "name": "Ms. Nasiri",
-        "title": "Manager",
-        "image": "/static/images/our-team/affiliates/nasiri.webp",
-        "photo": "/static/images/our-team/affiliates/nasiri.webp"
-      },
-      "contactPerson": {
-        "name": "Ms. Nasiri",
-        "role": "Manager",
-        "image": "/static/images/our-team/affiliates/nasiri.webp"
-      },
-      "about": [
-        "Sama Owj Middle East is a Tehran-based travel agency and strategic affiliate of NovaNest Holding, bringing together expertise in tourism, travel management, and international experiences to support entrepreneurship, investment, and business development.",
-        "Through this collaboration, NovaNest and Sama Owj Middle East aim to create new opportunities at the intersection of tourism, education, and entrepreneurship, with a particular focus on supporting tourism-related startups, developing business concepts, and connecting entrepreneurs with relevant markets, industry professionals, and potential partners.",
-        "As part of this partnership, Sama Owj Middle East collaborates with NovaNest’s incubation, acceleration, and investment initiatives by contributing tourism industry expertise, supporting the development and evaluation of tourism-focused business ventures, and helping organize educational programs, professional workshops, business events, conferences, and international networking opportunities.",
-        "The partnership also aims to facilitate participation in global business exhibitions, investment forums, entrepreneurship conferences, and industry events, enabling entrepreneurs and startups to gain international exposure, explore new markets, build valuable connections, and identify potential investment and collaboration opportunities.",
-        "By combining Sama Owj Middle East’s travel industry capabilities with NovaNest’s entrepreneurial ecosystem, business development expertise, and investment-oriented approach, the partnership seeks to transform travel and international engagement into practical opportunities for learning, growth, and business expansion.",
-        "Together, the two organizations aim to develop initiatives such as educational and business travel programs, international learning experiences, tourism entrepreneurship projects, and cross-border business networking activities that help emerging entrepreneurs and startups access broader opportunities and build sustainable businesses."
-      ],
-      "services": [
-        "Domestic and international tours",
-        "Domestic and international flight tickets",
-        "Hotel reservations in Iran and abroad",
-        "Tourist visa assistance"
-      ],
-      "servicesTitle": "Services & Expertise",
-      "certificates": [
-        {
-          "title": "Certificate of Affiliation — Sama Owj Middle East",
-          "image": "/static/images/our-team/affiliates/sama-owj-middle-east-certificate.webp"
-        }
-      ]
-    },
-    {
-      "slug": "gohar-afarinan-farda",
-      "name": "Gohar Afarinan Farda — Gold & Jewelry",
-      "title": "Gohar Afarinan Farda — Gold & Jewelry",
-      "position": "Gold & Jewelry Industry",
-      "industry": "Gold & Jewelry Industry",
-      "shortLine": "Gold & Jewelry Industry",
-      "image": "/static/images/our-team/affiliates/gohar-afarinan-farda-logo.webp",
-      "logo": "/static/images/our-team/affiliates/gohar-afarinan-farda-logo.webp",
-      "location": "Tehran, Iran",
-      "city": "Tehran, Iran",
-      "address": "4th Administrative Floor, Unit 417, Almas Karim Khan Complex, Karim Khan Street at Hafez Street, Tehran, Iran",
-      "website": "https://goharafarinan.com",
-      "websites": [
-        {
-          "label": "goharafarinan.com",
-          "url": "https://goharafarinan.com"
-        }
-      ],
-      "email": "[email protected]",
-      "emails": [
-        "[email protected]",
-        "[email protected]"
-      ],
-      "phone": "+9890001910",
-      "phones": [
-        "+9890001910"
-      ],
-      "contact": {
-        "name": "Mr. Sororian",
-        "title": "Manager",
-        "image": "/static/images/our-team/affiliates/sororian.webp",
-        "photo": "/static/images/our-team/affiliates/sororian.webp"
-      },
-      "contactPerson": {
-        "name": "Mr. Sororian",
-        "role": "Manager",
-        "image": "/static/images/our-team/affiliates/sororian.webp"
-      },
-      "about": [
-        "Gohar Afarinan Farda is an Iranian company specializing in gold and jewelry services, consulting, training, and innovation, with more than 20 years of industry experience.",
-        "Supported by a team of over 30 specialists, more than 50 successful projects, over 1,000 satisfied clients, and eight branches across Iran, the company brings extensive industry knowledge and practical expertise to the gold and jewelry sector.",
-        "Through its network of trusted partner brands, including 18 Ayar, Baharan, Goharan, Nabat, Romis, and Sororian, the company is actively involved in various aspects of the industry, including design, production, product development, marketing, and distribution.",
-        "As a strategic affiliate of NovaNest Holding, Gohar Afarinan Farda helps connect gold and jewelry entrepreneurs with opportunities for international business development, expansion, and market entry, particularly in Canada.",
-        "Through this collaboration, the two organizations support entrepreneurs seeking to establish or expand their gold and jewelry businesses in the Canadian market by helping them explore business opportunities, develop their business concepts, understand market requirements, and identify potential partnerships.",
-        "The partnership also creates opportunities to exchange industry knowledge, deliver specialized training, and explore new business models that combine traditional expertise with modern entrepreneurial approaches.",
-        "By combining Gohar Afarinan Farda’s extensive gold and jewelry industry experience and professional network with NovaNest’s expertise in entrepreneurship, business development, incubation, acceleration, and investment, the partnership aims to help industry professionals turn their experience and business ambitions into sustainable international ventures.",
-        "Together, the organizations seek to facilitate cross-border business development, support the international growth of gold and jewelry businesses, and help entrepreneurs navigate the opportunities and challenges of establishing a presence in Canada."
-      ],
-      "services": [
-        "Gold and jewelry industry consulting",
-        "Professional training and education for gold-industry businesses",
-        "Jewelry design and production",
-        "Product development and innovation",
-        "Marketing, distribution, and strategic partnerships"
-      ],
-      "servicesTitle": "Services & Expertise",
-      "certificates": [
-        {
-          "title": "Certificate of Affiliation — Gohar Afarinan Farda",
-          "image": "/static/images/our-team/affiliates/gohar-afarinan-farda-certificate.webp"
-        }
-      ]
-    },
-    {
-      "slug": "iran-job",
-      "name": "Iran Job – International Recruitment and Immigration Consulting",
-      "title": "Iran Job – International Recruitment and Immigration Consulting",
-      "position": "International Recruitment and Immigration Consulting",
-      "industry": "International Recruitment and Immigration Consulting",
-      "shortLine": "A private, non-governmental organization specializing in international immigration consulting, overseas employment consulting, and recruitment services.",
-      "image": "/static/images/our-team/affiliates/iran-job-logo.webp",
-      "logo": "/static/images/our-team/affiliates/iran-job-logo.webp",
-      "location": "Isfahan, Iran",
-      "city": "Isfahan, Iran",
-      "address": "First Floor, Building No. 365, Azar Intersection, Sheikh Bahaei Street, Isfahan, Iran",
-      "website": "https://foreign.iranjob.ir/main",
-      "websites": [
-        {
-          "label": "foreign.iranjob.ir/main",
-          "url": "https://foreign.iranjob.ir/main"
-        }
-      ],
-      "email": "iranjobco.info@gmail.com",
-      "emails": [
-        "iranjobco.info@gmail.com"
-      ],
-      "phone": "+98 31 9101 5010",
-      "phones": [
-        "+98 31 9101 5010",
-        "+98 31 9101 1510"
-      ],
-      "contact": {
-        "name": "Ramin Reyhani Bozorg",
-        "title": "Manager",
-        "image": "/static/images/our-team/affiliates/ramin-reyhani-bozorg.webp",
-        "photo": "/static/images/our-team/affiliates/ramin-reyhani-bozorg.webp"
-      },
-      "contactPerson": {
-        "name": "Ramin Reyhani Bozorg",
-        "role": "Manager",
-        "image": "/static/images/our-team/affiliates/ramin-reyhani-bozorg.webp"
-      },
-      "about": [
-        "Iran Job is a private, independent organization officially licensed by Iran's Ministry of Cooperatives, Labour and Social Welfare, providing international recruitment, immigration consulting, and visa services.",
-        "Building on 15 years of experience from VisaYekSad Institute, it supports work, study, investment, and other lawful immigration pathways, from assessing each applicant's circumstances to documentation and visa follow-up."
-      ],
-      "services": [
-        "International recruitment and employment abroad",
-        "Work immigration consulting (including job offer guidance)",
-        "Study abroad consulting (admission and student visa)",
-        "Investment consulting and investment-based immigration",
-        "Visa consulting and application services (work, study, business, investment, tourist)",
-        "Comprehensive immigration pathway planning"
-      ],
-      "servicesTitle": "Services & Expertise",
-      "certificates": []
-    }
-  ],
-  "businessAffiliates": [
-    {
-      "slug": "sama-owj-middle-east",
-      "name": "Sama Owj Middle East Travel Agency",
-      "title": "Sama Owj Middle East Travel Agency",
-      "position": "Travel & Tourism",
-      "industry": "Travel & Tourism",
-      "shortLine": "Travel & Tourism",
-      "image": "/static/images/our-team/affiliates/sama-owj-middle-east-logo.webp",
-      "logo": "/static/images/our-team/affiliates/sama-owj-middle-east-logo.webp",
-      "location": "Tehran, Iran",
-      "city": "Tehran, Iran",
-      "address": "No. 177, Jordan Street, 1st Floor, Unit 102, Tehran, Iran",
-      "website": "https://www.samaowj.ir",
-      "websites": [
-        {
-          "label": "samaowj.ir",
-          "url": "https://www.samaowj.ir"
+        "logo": "/static/images/affiliates/gohar-afarinan-farda.svg",
+        "city": "Tehran, Iran",
+        "address": "4th Administrative Floor, Unit 417, Almas Karim Khan Complex, Karim Khan Street at Hafez Street, Tehran, Iran",
+        "representative": {
+          "name": "Mr. Sororian",
+          "position": "Manager",
+          "photo": "/static/images/affiliates/sororian.webp"
         },
-        {
-          "label": "visaholiday.ir",
-          "url": "https://www.visaholiday.ir"
-        }
-      ],
-      "email": "[email protected]",
-      "emails": [
-        "[email protected]",
-        "[email protected]",
-        "[email protected]"
-      ],
-      "phone": "021-22018009",
-      "phones": [
-        "021-22018009",
-        "021-22019730",
-        "09393324686"
-      ],
-      "contact": {
-        "name": "Ms. Nasiri",
-        "title": "Manager",
-        "image": "/static/images/our-team/affiliates/nasiri.webp",
-        "photo": "/static/images/our-team/affiliates/nasiri.webp"
+        "phones": [
+          "+9890001910"
+        ],
+        "emails": [
+          "goharafarinan@NovaNestHolding.com",
+          "info@goharafarinan.com"
+        ],
+        "websites": [
+          "https://goharafarinan.com"
+        ],
+        "slug": "gohar-afarinan-farda",
+        "certificates": [
+          {
+            "title": "Certificate of Affiliation — Gohar Afarinan Farda",
+            "issuer": "NovaNest Holding",
+            "issuedAt": "2026-10-07",
+            "thumbnail": "/static/images/affiliates/certificates/gohar-afarinan-farda-certificate-of-affiliation-thumbnail.webp",
+            "file": "/static/images/affiliates/certificates/gohar-afarinan-farda-certificate-of-affiliation.webp"
+          }
+        ],
+        "primaryEmail": "info@goharafarinan.com"
       },
-      "contactPerson": {
-        "name": "Ms. Nasiri",
-        "role": "Manager",
-        "image": "/static/images/our-team/affiliates/nasiri.webp"
-      },
-      "about": [
-        "Sama Owj Middle East is a Tehran-based travel agency and strategic affiliate of NovaNest Holding, bringing together expertise in tourism, travel management, and international experiences to support entrepreneurship, investment, and business development.",
-        "Through this collaboration, NovaNest and Sama Owj Middle East aim to create new opportunities at the intersection of tourism, education, and entrepreneurship, with a particular focus on supporting tourism-related startups, developing business concepts, and connecting entrepreneurs with relevant markets, industry professionals, and potential partners.",
-        "As part of this partnership, Sama Owj Middle East collaborates with NovaNest’s incubation, acceleration, and investment initiatives by contributing tourism industry expertise, supporting the development and evaluation of tourism-focused business ventures, and helping organize educational programs, professional workshops, business events, conferences, and international networking opportunities.",
-        "The partnership also aims to facilitate participation in global business exhibitions, investment forums, entrepreneurship conferences, and industry events, enabling entrepreneurs and startups to gain international exposure, explore new markets, build valuable connections, and identify potential investment and collaboration opportunities.",
-        "By combining Sama Owj Middle East’s travel industry capabilities with NovaNest’s entrepreneurial ecosystem, business development expertise, and investment-oriented approach, the partnership seeks to transform travel and international engagement into practical opportunities for learning, growth, and business expansion.",
-        "Together, the two organizations aim to develop initiatives such as educational and business travel programs, international learning experiences, tourism entrepreneurship projects, and cross-border business networking activities that help emerging entrepreneurs and startups access broader opportunities and build sustainable businesses."
-      ],
-      "services": [
-        "Domestic and international tours",
-        "Domestic and international flight tickets",
-        "Hotel reservations in Iran and abroad",
-        "Tourist visa assistance"
-      ],
-      "servicesTitle": "Services & Expertise",
-      "certificates": [
-        {
-          "title": "Certificate of Affiliation — Sama Owj Middle East",
-          "image": "/static/images/our-team/affiliates/sama-owj-middle-east-certificate.webp"
-        }
-      ]
-    },
-    {
-      "slug": "gohar-afarinan-farda",
-      "name": "Gohar Afarinan Farda — Gold & Jewelry",
-      "title": "Gohar Afarinan Farda — Gold & Jewelry",
-      "position": "Gold & Jewelry Industry",
-      "industry": "Gold & Jewelry Industry",
-      "shortLine": "Gold & Jewelry Industry",
-      "image": "/static/images/our-team/affiliates/gohar-afarinan-farda-logo.webp",
-      "logo": "/static/images/our-team/affiliates/gohar-afarinan-farda-logo.webp",
-      "location": "Tehran, Iran",
-      "city": "Tehran, Iran",
-      "address": "4th Administrative Floor, Unit 417, Almas Karim Khan Complex, Karim Khan Street at Hafez Street, Tehran, Iran",
-      "website": "https://goharafarinan.com",
-      "websites": [
-        {
-          "label": "goharafarinan.com",
-          "url": "https://goharafarinan.com"
-        }
-      ],
-      "email": "[email protected]",
-      "emails": [
-        "[email protected]",
-        "[email protected]"
-      ],
-      "phone": "+9890001910",
-      "phones": [
-        "+9890001910"
-      ],
-      "contact": {
-        "name": "Mr. Sororian",
-        "title": "Manager",
-        "image": "/static/images/our-team/affiliates/sororian.webp",
-        "photo": "/static/images/our-team/affiliates/sororian.webp"
-      },
-      "contactPerson": {
-        "name": "Mr. Sororian",
-        "role": "Manager",
-        "image": "/static/images/our-team/affiliates/sororian.webp"
-      },
-      "about": [
-        "Gohar Afarinan Farda is an Iranian company specializing in gold and jewelry services, consulting, training, and innovation, with more than 20 years of industry experience.",
-        "Supported by a team of over 30 specialists, more than 50 successful projects, over 1,000 satisfied clients, and eight branches across Iran, the company brings extensive industry knowledge and practical expertise to the gold and jewelry sector.",
-        "Through its network of trusted partner brands, including 18 Ayar, Baharan, Goharan, Nabat, Romis, and Sororian, the company is actively involved in various aspects of the industry, including design, production, product development, marketing, and distribution.",
-        "As a strategic affiliate of NovaNest Holding, Gohar Afarinan Farda helps connect gold and jewelry entrepreneurs with opportunities for international business development, expansion, and market entry, particularly in Canada.",
-        "Through this collaboration, the two organizations support entrepreneurs seeking to establish or expand their gold and jewelry businesses in the Canadian market by helping them explore business opportunities, develop their business concepts, understand market requirements, and identify potential partnerships.",
-        "The partnership also creates opportunities to exchange industry knowledge, deliver specialized training, and explore new business models that combine traditional expertise with modern entrepreneurial approaches.",
-        "By combining Gohar Afarinan Farda’s extensive gold and jewelry industry experience and professional network with NovaNest’s expertise in entrepreneurship, business development, incubation, acceleration, and investment, the partnership aims to help industry professionals turn their experience and business ambitions into sustainable international ventures.",
-        "Together, the organizations seek to facilitate cross-border business development, support the international growth of gold and jewelry businesses, and help entrepreneurs navigate the opportunities and challenges of establishing a presence in Canada."
-      ],
-      "services": [
-        "Gold and jewelry industry consulting",
-        "Professional training and education for gold-industry businesses",
-        "Jewelry design and production",
-        "Product development and innovation",
-        "Marketing, distribution, and strategic partnerships"
-      ],
-      "servicesTitle": "Services & Expertise",
-      "certificates": [
-        {
-          "title": "Certificate of Affiliation — Gohar Afarinan Farda",
-          "image": "/static/images/our-team/affiliates/gohar-afarinan-farda-certificate.webp"
-        }
-      ]
-    },
-    {
-      "slug": "iran-job",
-      "name": "Iran Job – International Recruitment and Immigration Consulting",
-      "title": "Iran Job – International Recruitment and Immigration Consulting",
-      "position": "International Recruitment and Immigration Consulting",
-      "industry": "International Recruitment and Immigration Consulting",
-      "shortLine": "A private, non-governmental organization specializing in international immigration consulting, overseas employment consulting, and recruitment services.",
-      "image": "/static/images/our-team/affiliates/iran-job-logo.webp",
-      "logo": "/static/images/our-team/affiliates/iran-job-logo.webp",
-      "location": "Isfahan, Iran",
-      "city": "Isfahan, Iran",
-      "address": "First Floor, Building No. 365, Azar Intersection, Sheikh Bahaei Street, Isfahan, Iran",
-      "website": "https://foreign.iranjob.ir/main",
-      "websites": [
-        {
-          "label": "foreign.iranjob.ir/main",
-          "url": "https://foreign.iranjob.ir/main"
-        }
-      ],
-      "email": "iranjobco.info@gmail.com",
-      "emails": [
-        "iranjobco.info@gmail.com"
-      ],
-      "phone": "+98 31 9101 5010",
-      "phones": [
-        "+98 31 9101 5010",
-        "+98 31 9101 1510"
-      ],
-      "contact": {
-        "name": "Ramin Reyhani Bozorg",
-        "title": "Manager",
-        "image": "/static/images/our-team/affiliates/ramin-reyhani-bozorg.webp",
-        "photo": "/static/images/our-team/affiliates/ramin-reyhani-bozorg.webp"
-      },
-      "contactPerson": {
-        "name": "Ramin Reyhani Bozorg",
-        "role": "Manager",
-        "image": "/static/images/our-team/affiliates/ramin-reyhani-bozorg.webp"
-      },
-      "about": [
-        "Iran Job is a private, independent organization officially licensed by Iran's Ministry of Cooperatives, Labour and Social Welfare, providing international recruitment, immigration consulting, and visa services.",
-        "Building on 15 years of experience from VisaYekSad Institute, it supports work, study, investment, and other lawful immigration pathways, from assessing each applicant's circumstances to documentation and visa follow-up."
-      ],
-      "services": [
-        "International recruitment and employment abroad",
-        "Work immigration consulting (including job offer guidance)",
-        "Study abroad consulting (admission and student visa)",
-        "Investment consulting and investment-based immigration",
-        "Visa consulting and application services (work, study, business, investment, tourist)",
-        "Comprehensive immigration pathway planning"
-      ],
-      "servicesTitle": "Services & Expertise",
-      "certificates": []
+      {
+        "name": "Iran Job – International Recruitment and Immigration Consulting",
+        "logo": "/static/images/affiliates/iran-job-logo.webp",
+        "category": "International Recruitment and Immigration Consulting",
+        "city": "Isfahan, Iran",
+        "description": "A private, non-governmental organization specializing in international immigration consulting, overseas employment consulting, and recruitment services.",
+        "address": "First Floor, Building No. 365, Azar Intersection, Sheikh Bahaei Street, Isfahan, Iran",
+        "representative": {
+          "name": "Ramin Reyhani Bozorg",
+          "position": "Manager",
+          "photo": "/static/images/affiliates/ramin-reyhani-bozorg.webp"
+        },
+        "phones": [
+          "+98 31 9101 5010",
+          "+98 31 9101 1510"
+        ],
+        "emails": [
+          "iranjobco.info@gmail.com"
+        ],
+        "websites": [
+          "https://foreign.iranjob.ir/main"
+        ],
+        "slug": "iran-job",
+        "about": [
+          "Iran Job (Namavaran Danesh) is a private, independent organization officially licensed by Iran's Ministry of Cooperatives, Labour and Social Welfare, providing international recruitment, immigration consulting, and visa services.",
+          "Building on 15 years of experience from VisaYekSad Institute, it supports work, study, investment, and other lawful immigration pathways, from assessing each applicant's circumstances to documentation and visa follow-up."
+        ],
+        "services": [
+          "International recruitment and employment abroad",
+          "Work immigration consulting (including job offer guidance)",
+          "Study abroad consulting (admission and student visa)",
+          "Investment consulting and investment-based immigration",
+          "Visa consulting and application services (work, study, business, investment, tourist)",
+          "Comprehensive immigration pathway planning"
+        ],
+        "certificates": [],
+        "primaryEmail": "iranjobco.info@gmail.com"
+      }
+    ],
+    "contactLabel": "Contact details",
+    "representativeLabel": "contact",
+    "profile": {
+      "backToTeam": "Back to Our Team",
+      "about": "About",
+      "services": "Services & Expertise",
+      "certificates": "Certificates",
+      "noCertificates": "Certificates will be listed here when provided.",
+      "viewCertificate": "View certificate",
+      "websites": "Websites",
+      "phones": "Phone",
+      "emails": "Email",
+      "location": "Location",
+      "applyCta": "Apply with this partner"
     }
-  ]
+  }
 }
