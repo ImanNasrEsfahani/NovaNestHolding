@@ -5,15 +5,13 @@ import Image from 'next/image';
 import PreferredContactLinks from '@/components/profile/PreferredContactLinks';
 import mentorOrganizationEmails from '@/components/profile/mentorOrganizationEmails.json';
 import ContactForm from '@/components/profile/ContactForm';
-import { Person } from '@/types/global';
+import type { Person } from '@/types/global';
 
 export default function Profile({ person, lang }: { person: Person, lang: string }) {
 
-    const fullName = `${person.first_name || ''} ${person.last_name || ''}`.trim() || 'Unknown';
-    // Use the published corporate address for each mentor's public profile.
-    // The mapping is independent of the private delivery addresses in Microsoft 365.
-    const corporateEmail = (mentorOrganizationEmails as Record<string, string>)[person.slug];
-    const emailToDisplay = (corporateEmail || person.email || '').trim();
+    const fullName = person.name.trim();
+    // The public organization email is independent of the backend delivery address.
+    const emailToDisplay = ((mentorOrganizationEmails as Record<string, string>)[person.slug] || '').trim();
     const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailToDisplay);
 
     const { t } = getServerTranslation(lang, 'formComponent');
@@ -97,11 +95,11 @@ export default function Profile({ person, lang }: { person: Person, lang: string
                 <aside className="w-full lg:w-1/3 bg-white rounded-xl shadow px-4 lg:px-6 py-6 flex flex-col items-center gap-6">
                     <div className="w-80 h-80 aspect-square relative rounded-full overflow-hidden border-4 border-white shadow-md">
                         <Image
-                            src={person.thumbnail || '/static/images/our-team/header.webp'}
-                            alt={`${fullName} thumbnail`}
+                            src={person.image}
+                            alt={fullName}
                             fill
                             className="object-cover object-top"
-                            sizes="250px"
+                            sizes="320px"
                         />
                     </div>
 
@@ -172,12 +170,12 @@ export default function Profile({ person, lang }: { person: Person, lang: string
                     <div className="bg-white rounded-xl shadow p-6">
                         <h2 className="text-xl font-semibold mb-4">{tOurTeam('profile.About')}</h2>
                         <div className="prose max-w-none text-base text-justify text-gray-700">
-                            {Array.isArray(person.about) ? (
+                            {person.about.length ? (
                                 person.about.map((paragraph, i) => (
                                     <p className="mb-3" key={i}>{paragraph}</p>
                                 ))
                             ) : (
-                                <p className="mb-3">{person.about || tOurTeam('profile.fallback.aboutme', { name: fullName, jobText: person.job_title ?? "-" })}</p>
+                                <p className="mb-3">{tOurTeam('profile.fallback.aboutme', { name: fullName, jobText: person.job_title || "-" })}</p>
                             )}
                          </div>
                     </div>

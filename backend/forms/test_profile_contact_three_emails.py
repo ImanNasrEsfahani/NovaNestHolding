@@ -73,6 +73,8 @@ class ProfileContactThreeEmailsTests(TestCase):
             'alireza-mobini': 'ar_mobini2009@yahoo.com',
             'pouya-azadeh': 'Pouyaazadeh36@gmail.com',
             'soroush-azani': 'info@iliaenglish.ca',
+            'mojtaba-fadaei': 'info@asiahitech.com',
+            'naji-yazdi': 'info@dopimmigration.ca',
         }
         for slug, email in expected.items():
             with self.subTest(slug=slug):
@@ -103,6 +105,32 @@ class ProfileContactThreeEmailsTests(TestCase):
         self.assertTrue(saved.admin_notified)
         self.assertTrue(saved.applicant_notified)
         self.assertTrue(saved.mentor_notified)
+
+    def test_new_mentors_route_to_private_delivery_address(self):
+        for slug, email in (
+            ('mojtaba-fadaei', 'info@asiahitech.com'),
+            ('naji-yazdi', 'info@dopimmigration.ca'),
+        ):
+            for language in ('en', 'fa'):
+                with self.subTest(slug=slug, language=language):
+                    cache.clear()
+                    mail.outbox.clear()
+                    response = self.client.post(
+                        reverse('forms:contact-profile'),
+                        self.form(slug=slug, language=language),
+                    )
+                    self.assertEqual(response.status_code, 201, response.content)
+                    self.assertTrue(response.data['notifications_sent'])
+                    self.assertEqual(len(mail.outbox), 3)
+                    self.assertEqual({tuple(msg.to) for msg in mail.outbox}, {
+                        ('info@novanestholding.com',),
+                        ('visitor@example.org',),
+                        (email,),
+                    })
+                    mentor = next(msg for msg in mail.outbox if msg.to == [email])
+                    self.assertEqual(mentor.reply_to, ['visitor@example.org'])
+                    saved = ProfileContact.objects.get(pk=response.data['reference'])
+                    self.assertTrue(saved.mentor_notified)
 
     def test_missing_and_unknown_profile_rejected_without_sending(self):
         for invalid in ('', 'missing-profile'):

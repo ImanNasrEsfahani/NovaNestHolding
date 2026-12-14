@@ -116,28 +116,26 @@ interface MagazineData {
   file: string;
 }
 
+interface ProfileContactLink {
+  type: string;
+  value: string;
+  label?: string;
+  message?: string;
+}
+
 interface Person {
-  image: string;
-  position: string;
-  name: string;
-  linkedIn: string;
-  text: string;
   slug: string;
-  first_name: string;
-  last_name: string;
-  websites: any[];
+  name: string;
+  position: string;
   job_title: string;
-  instagram: string;
-  email: string;
-  linkedin: string;
-  whatsapp: string;
-  thumbnail: string;
+  image: string;
   location: string;
+  education: string;
   skills: string[];
   interests: string[];
-  education: string;
   about: string[];
-};
+  contactLinks: ProfileContactLink[];
+}
 
 // Define an interface for contact form in each profile page
 interface ContactProfileFormDataType {
@@ -365,6 +363,7 @@ interface LinksInterface {
 export {
   MentorRegistrationFormClientTranslations,
   Person,
+  ProfileContactLink,
   MagazineData,
   ContactProfileFormDataType,
   ContactFormDataType,

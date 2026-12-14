@@ -9,22 +9,13 @@
       "title": "منتورها",
       "people": [
         {
-          "image": "/static/images/our-team/mentors/rasoul-moradimehr.webp",
-          "position": "بنیان‌گذار و رئیس هیئت‌مدیره",
-          "name": "رسول مرادی‌مهر",
-          "linkedIn": "https://www.linkedin.com/in/rasoul-moradi-mehr/",
-          "text": "managers",
           "slug": "rasoul-moradimehr",
-          "first_name": "رسول",
-          "last_name": "مرادی‌مهر",
-          "websites": [],
+          "name": "دکتر رسول مرادی‌مهر",
+          "position": "بنیان‌گذار و رئیس هیئت‌مدیره",
           "job_title": "بنیان‌گذار و رئیس هیئت‌مدیره",
-          "instagram": "https://instagram.com/dr.moradimehr.rasoul",
-          "email": "Rasoul@novanestholding.com",
-          "linkedin": "https://www.linkedin.com/in/rasoul-moradi-mehr/",
-          "whatsapp": "https://wa.me/17789865432",
-          "thumbnail": "/static/images/our-team/mentors/rasoul-moradimehr.webp",
+          "image": "/static/images/our-team/mentors/rasoul-moradimehr.webp",
           "location": "ونکوور، کانادا",
+          "education": "دکتری",
           "skills": [
             "توسعه کسب‌وکار",
             "منتورینگ استارتاپ‌ها",
@@ -38,78 +29,45 @@
             "کار تیمی",
             "استارتاپ‌ها"
           ],
-          "education": "دکتری",
           "about": [
             "دکتر مرادی‌مهر کارآفرین و سرمایه‌گذار باتجربه‌ای است که بیش از یک دهه تخصص در توسعه کسب‌وکار، سرمایه‌گذاری و راهبری استارتاپ‌ها دارد. او مسیر حرفه‌ای خود را در ایران آغاز کرد و با تأسیس و مدیریت چندین کسب‌وکار موفق، دانش ارزشمندی در حوزه کارآفرینی و نوآوری به دست آورد. از برجسته‌ترین اقدامات او می‌توان به تأسیس و مدیریت هلدینگ سرمایه‌گذاری لاندا، ایجاد آکادمی کسب‌وکار لاندا برای توانمندسازی استعدادهای جوان و تأسیس و راهبری شتاب‌دهنده دانش‌بنیان فروغ اشاره کرد.",
             "رسول همچنین ریاست هیئت‌مدیره فرازمان را بر عهده داشت و در ایجاد ارتباطات مستحکم میان دانشگاه و صنعت و برقراری همکاری با دانشگاه‌ها و مؤسسات آموزشی بین‌المللی نقش مهمی ایفا کرد. او پیشگام الگوی «آموزش از طریق سفر» در ایران نیز بود؛ رویکردی نوآورانه که یادگیری را با تجربه‌های واقعی و کاوش تلفیق می‌کرد.",
             "رسول مرادی‌مهر در طول فعالیت حرفه‌ای خود با استارتاپ‌های بین‌المللی موفق متعددی همکاری کرده و تجربه ارزشمندی در توسعه کسب‌وکارها در مقیاس جهانی به دست آورده است.",
             "پس از مهاجرت به کانادا، او NovaNest Venture را راه‌اندازی کرد؛ مجموعه‌ای که از طریق سرمایه‌گذاری، شتاب‌دهی و خدمات مشاوره‌ای از استارتاپ‌ها و کارآفرینان بین‌المللی حمایت می‌کند.",
             "رسول مرادی‌مهر عمیقاً بر این باور است که ترکیب تجربه‌های گذشته او با فرصت‌های جدید در کانادا می‌تواند بستری قدرتمند برای نوآوری، رشد اقتصادی و ساخت آینده‌ای روشن‌تر برای نسل بعدی کارآفرینان فراهم کند."
+          ],
+          "contactLinks": [
+            {
+              "type": "linkedin",
+              "value": "https://www.linkedin.com/in/rasoul-moradi-mehr/",
+              "label": "LinkedIn"
+            },
+            {
+              "type": "instagram",
+              "value": "https://instagram.com/dr.moradimehr.rasoul",
+              "label": "Instagram"
+            },
+            {
+              "type": "phone",
+              "value": "+1 778 9865432",
+              "label": "Call +1 778 986 5432"
+            },
+            {
+              "type": "whatsapp",
+              "value": "+1 778 9865432",
+              "message": "Hi",
+              "label": "WhatsApp — message Hi"
+            }
           ]
         },
         {
-          "image": "/static/images/our-team/mentors/majid-soltanzadeh.webp",
-          "position": "کوچ فردی و کسب‌وکار",
-          "name": "مجید سلطان‌زاده",
-          "linkedIn": "https://www.linkedin.com/in/majid-soltanzadeh/",
-          "text": "Coach",
-          "slug": "majid-soltanzadeh",
-          "first_name": "مجید",
-          "last_name": "سلطان‌زاده",
-          "websites": [],
-          "job_title": "کوچ فردی و کسب‌وکار",
-          "instagram": "https://www.instagram.com/majid_soltanzadeh/",
-          "email": "Majid@novanestholding.com",
-          "linkedin": "https://www.linkedin.com/in/majid-soltanzadeh/",
-          "whatsapp": "https://wa.me/17789865432",
-          "thumbnail": "/static/images/our-team/mentors/majid-soltanzadeh.webp",
-          "location": "ونکوور، کانادا",
-          "skills": [
-            "کوچینگ کسب‌وکار",
-            "منتورینگ فردی",
-            "راهبری بازاریابی",
-            "برندسازی شخصی"
-          ],
-          "interests": [
-            "آموزش و رشد فردی",
-            "سفر و شناخت فرهنگ‌ها",
-            "خوشنویسی و هنرهای خلاقانه",
-            "سلامت روان و ذهن‌آگاهی",
-            "کوچینگ و توانمندسازی متخصصان جوان",
-            "رفتار انسان و فرهنگ سازمانی"
-          ],
-          "education": "دکتری",
-          "about": [
-            "دکتر مجید سلطان‌زاده، که با نام «دکتر استرس» شناخته می‌شود، روان‌شناس صنعتی و سازمانی، کوچ حرفه‌ای و مدرس بین‌المللی است. مأموریت اصلی او کمک به افراد برای تبدیل استرس به نیرویی مثبت در مسیر رشد و موفقیت است. وی بنیان‌گذار و مدیرعامل گروه بین‌المللی Dr. Stress است؛ مجموعه‌ای فعال در ایران و کانادا که بر آموزش، مشاوره، کوچینگ فردی و توسعه سازمانی تمرکز دارد.",
-            "مسیر حرفه‌ای دکتر سلطان‌زاده ترکیبی از تخصص دانشگاهی و بیش از دو دهه تجربه عملی است. سوابق او مدیریت کسب‌وکار، برنامه‌ریزی استراتژیک، بازاریابی، فروش، منابع انسانی و توسعه فردی را در بر می‌گیرد. او به‌عنوان کوچ و مشاور با کارآفرینان، صاحبان کسب‌وکار و مدیران بسیاری همکاری کرده و آنان را به سوی عملکرد بهتر، تعادل هیجانی و وضوح در مسیر حرفه‌ای هدایت کرده است. او عمیقاً به مفهوم «استرس مثبت» باور دارد؛ ایده‌ای تحول‌آفرین در مرکز برند شخصی او که بر امکان بهره‌گیری از استرس به‌عنوان انرژی، انگیزه و خلاقیت تأکید دارد.",
-            "حضور رسانه‌ای و فعالیت‌های آموزشی او در شناخته‌شدنش نقش مهمی داشته‌اند. دکتر سلطان‌زاده به‌طور منظم در کارگاه‌ها، سمینارها، مصاحبه‌های رادیویی و پلتفرم‌های دیجیتال حضور می‌یابد و مدیریت استرس، ذهن‌آگاهی و خودسازی را به شکلی ساده، کاربردی و جذاب توضیح می‌دهد. روایت‌های او، به‌ویژه درباره مسیر مهاجرت و شکل‌گیری برند «دکتر استرس»، به برقراری ارتباطی واقعی با مخاطبانش کمک کرده است.",
-            "دکتر سلطان‌زاده علاوه بر فعالیت‌های روان‌شناسی و کوچینگ، به هنر علاقه‌مند است و به‌صورت حرفه‌ای خوشنویسی می‌کند؛ فعالیتی که بازتاب هویت خلاق و آرام اوست. رنگ زرد که نماد شادی، انرژی و خوش‌بینی است، به یکی از عناصر اصلی هویت برند او تبدیل شده و در محتوای بصری او حضور دارد.",
-            "امروزه دکتر مجید سلطان‌زاده به‌عنوان چهره‌ای تأثیرگذار در سلامت روان، توسعه فردی و کوچینگ شناخته می‌شود. او همچنان افراد و سازمان‌ها را به سوی زندگی آرام‌تر، هدفمندتر و موفق‌تر هدایت می‌کند.",
-            "• کوچینگ کسب‌وکار و زندگی",
-            "• توسعه رهبری و تصمیم‌گیری",
-            "• مدیریت استرس و تاب‌آوری فردی",
-            "• تفکر استراتژیک و برنامه‌ریزی مسیر شغلی",
-            "• ارتباطات و هوش هیجانی (EQ)",
-            "• برندسازی شخصی و رشد حرفه‌ای"
-          ]
-        },
-        {
-          "image": "/static/images/our-team/mentors/arvin-radan.webp",
-          "position": "توسعه‌دهنده کسب‌وکار و استراتژیست",
-          "name": "آروین رادان",
-          "linkedIn": "https://www.linkedin.com/in/arvin-radan/",
-          "text": "Coach",
           "slug": "arvin-radan",
-          "first_name": "آروین",
-          "last_name": "رادان",
-          "websites": [],
+          "name": "دکتر آروین رادان",
+          "position": "توسعه‌دهنده کسب‌وکار و استراتژیست",
           "job_title": "توسعه‌دهنده کسب‌وکار و استراتژیست",
-          "instagram": "https://www.instagram.com/arvin-radan/",
-          "email": "Arvin@novanestholding.com",
-          "linkedin": "https://www.linkedin.com/in/arvin-radan/",
-          "whatsapp": "https://wa.me/17789865432",
-          "thumbnail": "/static/images/our-team/mentors/arvin-radan.webp",
+          "image": "/static/images/our-team/mentors/arvin-radan.webp",
           "location": "ونکوور، کانادا",
+          "education": "دکتری",
           "skills": [
             "توسعه کسب‌وکار",
             "منتورینگ استارتاپ‌ها",
@@ -123,7 +81,6 @@
             "کار تیمی",
             "استارتاپ‌ها"
           ],
-          "education": "دکتری",
           "about": [
             "آروین پژوهشگر و متخصص بین‌المللی حوزه انرژی با بیش از ۲۰ سال تجربه کاری چندحوزه‌ای در دانشگاه و صنعت در خاورمیانه، اروپا و آمریکای شمالی است. او در حال حاضر مدیر تحقیق و توسعه شرکت A&H Engineering Ltd. و رئیس و مدیرعامل Radinsight Consulting Co. است.",
             "آروین دارای مدرک دکتری الکترونیک قدرت و محرکه‌های الکتریکی از دانشگاه فنی مونیخ آلمان، یک ثبت اختراع آمریکایی و سه درخواست ثبت اختراع در حال بررسی در آمریکا و کانادا است. او یک کتاب تألیف کرده و در تألیف بیش از ۷۰ مقاله در نشریات و مجموعه‌مقالات کنفرانس‌های بین‌المللی داوری‌شده مشارکت داشته است. وی مدیر دارای گواهی‌نامه انرژی است و پیش‌نویس‌های اولیه استانداردهای جدید CSA را تهیه می‌کند.",
@@ -138,25 +95,76 @@
             "• تخصص در بهره‌وری انرژی و سیاست‌گذاری، تبدیل توان و محرکه‌های با فرکانس متغیر، و ارزیابی و کاهش مشکلات کیفیت توان",
             "• عضو ارشد IEEE و داور فعال نشریات ISI",
             "• علاقه‌مند به کوه‌پیمایی، فعال محیط زیست و حامی برنامه‌های جوانان"
+          ],
+          "contactLinks": [
+            {
+              "type": "linkedin",
+              "value": "https://www.linkedin.com/in/arvin-radan/",
+              "label": "LinkedIn"
+            },
+            {
+              "type": "instagram",
+              "value": "https://www.instagram.com/arvin-radan/",
+              "label": "Instagram"
+            }
           ]
         },
         {
-          "image": "/static/images/our-team/mentors/pouya-azadeh.webp",
-          "position": "متخصص عملیات بین‌المللی",
-          "name": "دکتر پویا آزاده",
-          "linkedIn": "https://www.linkedin.com/in/pouya-azadeh-891049233?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app",
-          "text": "mentor",
-          "slug": "pouya-azadeh",
-          "first_name": "پویا",
-          "last_name": "آزاده",
-          "websites": [],
-          "job_title": "متخصص عملیات بین‌المللی",
-          "instagram": "https://www.instagram.com/pouyaazadeh7275?igsh=MW5saGhtbWYzYXN4ag==",
-          "email": "Pouya@novanestholding.com",
-          "linkedin": "https://www.linkedin.com/in/pouya-azadeh-891049233?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app",
-          "whatsapp": "https://wa.me/16048301033",
-          "thumbnail": "/static/images/our-team/mentors/pouya-azadeh.webp",
+          "slug": "majid-soltanzadeh",
+          "name": "دکتر مجید سلطان‌زاده",
+          "position": "کوچ فردی و کسب‌وکار",
+          "job_title": "کوچ فردی و کسب‌وکار",
+          "image": "/static/images/our-team/mentors/majid-soltanzadeh.webp",
           "location": "ونکوور، کانادا",
+          "education": "دکتری",
+          "skills": [
+            "کوچینگ کسب‌وکار",
+            "منتورینگ فردی",
+            "راهبری بازاریابی",
+            "برندسازی شخصی"
+          ],
+          "interests": [
+            "آموزش و رشد فردی",
+            "سفر و شناخت فرهنگ‌ها",
+            "خوشنویسی و هنرهای خلاقانه",
+            "سلامت روان و ذهن‌آگاهی",
+            "کوچینگ و توانمندسازی متخصصان جوان",
+            "رفتار انسان و فرهنگ سازمانی"
+          ],
+          "about": [
+            "دکتر مجید سلطان‌زاده، که با نام «دکتر استرس» شناخته می‌شود، روان‌شناس صنعتی و سازمانی، کوچ حرفه‌ای و مدرس بین‌المللی است. مأموریت اصلی او کمک به افراد برای تبدیل استرس به نیرویی مثبت در مسیر رشد و موفقیت است. وی بنیان‌گذار و مدیرعامل گروه بین‌المللی Dr. Stress است؛ مجموعه‌ای فعال در ایران و کانادا که بر آموزش، مشاوره، کوچینگ فردی و توسعه سازمانی تمرکز دارد.",
+            "مسیر حرفه‌ای دکتر سلطان‌زاده ترکیبی از تخصص دانشگاهی و بیش از دو دهه تجربه عملی است. سوابق او مدیریت کسب‌وکار، برنامه‌ریزی استراتژیک، بازاریابی، فروش، منابع انسانی و توسعه فردی را در بر می‌گیرد. او به‌عنوان کوچ و مشاور با کارآفرینان، صاحبان کسب‌وکار و مدیران بسیاری همکاری کرده و آنان را به سوی عملکرد بهتر، تعادل هیجانی و وضوح در مسیر حرفه‌ای هدایت کرده است. او عمیقاً به مفهوم «استرس مثبت» باور دارد؛ ایده‌ای تحول‌آفرین در مرکز برند شخصی او که بر امکان بهره‌گیری از استرس به‌عنوان انرژی، انگیزه و خلاقیت تأکید دارد.",
+            "حضور رسانه‌ای و فعالیت‌های آموزشی او در شناخته‌شدنش نقش مهمی داشته‌اند. دکتر سلطان‌زاده به‌طور منظم در کارگاه‌ها، سمینارها، مصاحبه‌های رادیویی و پلتفرم‌های دیجیتال حضور می‌یابد و مدیریت استرس، ذهن‌آگاهی و خودسازی را به شکلی ساده، کاربردی و جذاب توضیح می‌دهد. روایت‌های او، به‌ویژه درباره مسیر مهاجرت و شکل‌گیری برند «دکتر استرس»، به برقراری ارتباطی واقعی با مخاطبانش کمک کرده است.",
+            "دکتر سلطان‌زاده علاوه بر فعالیت‌های روان‌شناسی و کوچینگ، به هنر علاقه‌مند است و به‌صورت حرفه‌ای خوشنویسی می‌کند؛ فعالیتی که بازتاب هویت خلاق و آرام اوست. رنگ زرد که نماد شادی، انرژی و خوش‌بینی است، به یکی از عناصر اصلی هویت برند او تبدیل شده و در محتوای بصری او حضور دارد.",
+            "امروزه دکتر مجید سلطان‌زاده به‌عنوان چهره‌ای تأثیرگذار در سلامت روان، توسعه فردی و کوچینگ شناخته می‌شود. او همچنان افراد و سازمان‌ها را به سوی زندگی آرام‌تر، هدفمندتر و موفق‌تر هدایت می‌کند.",
+            "• کوچینگ کسب‌وکار و زندگی",
+            "• توسعه رهبری و تصمیم‌گیری",
+            "• مدیریت استرس و تاب‌آوری فردی",
+            "• تفکر استراتژیک و برنامه‌ریزی مسیر شغلی",
+            "• ارتباطات و هوش هیجانی (EQ)",
+            "• برندسازی شخصی و رشد حرفه‌ای"
+          ],
+          "contactLinks": [
+            {
+              "type": "linkedin",
+              "value": "https://www.linkedin.com/in/majid-soltanzadeh/",
+              "label": "LinkedIn"
+            },
+            {
+              "type": "instagram",
+              "value": "https://www.instagram.com/majid_soltanzadeh/",
+              "label": "Instagram"
+            }
+          ]
+        },
+        {
+          "slug": "pouya-azadeh",
+          "name": "دکتر پویا آزاده",
+          "position": "متخصص عملیات بین‌المللی",
+          "job_title": "متخصص عملیات بین‌المللی",
+          "image": "/static/images/our-team/mentors/pouya-azadeh.webp",
+          "location": "ونکوور، کانادا",
+          "education": "دکتری",
           "skills": [
             "ترجمه شفاهی هم‌زمان و پیاپی (چینی، انگلیسی و فارسی)",
             "مذاکرات تجارت بین‌المللی و ارتباطات کسب‌وکار",
@@ -170,32 +178,34 @@
             "ادبیات تطبیقی و مطالعات ادبیات جهان",
             "گردشگری جهانی و تجربه‌های میان‌فرهنگی"
           ],
-          "education": "دکتری",
           "about": [
             "دکتر پویا آزاده پژوهشگر، مدرس و مترجم حرفه‌ای برجسته‌ای است که در زبان و فرهنگ چینی و ارتباطات بین‌المللی تخصص دارد. او دارای مدرک پسادکتری در تجارت فرهنگی و دکتری ادبیات تطبیقی و ادبیات جهان از دانشگاه زبان و فرهنگ پکن (BLCU) است. با بیش از دو دهه تجربه در دانشگاه، ترجمه و همکاری‌های میان‌فرهنگی، دکتر آزاده اعتبار حرفه‌ای چشمگیری در چین، ایران، امارات متحده عربی، هنگ‌کنگ، سنگاپور، مالزی، ایالات متحده و کانادا به دست آورده است.",
             "دکتر آزاده در طول فعالیت حرفه‌ای خود مسئولیت‌های مهمی بر عهده داشته است، از جمله مترجم رسمی سفارت جمهوری اسلامی ایران در پکن. او همچنین به‌عنوان مترجم هم‌زمان هیئت‌های اقتصادی، فرهنگی و سیاسی دولتی فعالیت کرده و در مأموریت‌های بین‌المللی همراه هیئت‌های رسمی بوده است. سوابق او شامل همکاری با مقامات ارشد، از جمله مشارکت در سفرهای انجام‌شده در دوره ریاست‌جمهوری پیشین ایران است.",
             "تخصص دکتر آزاده در تجارت بین‌المللی، دیپلماسی فرهنگی، مذاکرات کسب‌وکار و ارتباطات چندزبانه به او امکان مشارکت در نمایشگاه‌ها و کنفرانس‌های متعدد بین‌المللی را داده است. او به‌طور مستمر مأموریت‌های ترجمه را در مراکز مهم جهان، از جمله پکن، شانگهای، گوانگ‌ژو، شیامن، دبی، سنگاپور، کوالالامپور، هنگ‌کنگ و مسکو انجام داده است. تجربه ترجمه او حوزه‌های گوناگونی مانند صنعت، گردشگری، فرهنگ، هنر، اقتصاد و فناوری را در بر می‌گیرد.",
             "دکتر آزاده علاوه بر فعالیت حرفه‌ای در ترجمه، تجربه گسترده‌ای در آموزش زبان‌های چینی و انگلیسی دارد؛ او در دانشگاه‌های چین تدریس کرده و در حال حاضر در ونکوور کانادا به تدریس می‌پردازد. مأموریت او «ارتقای مهارت زبان چینی زبان‌آموزان فراتر از سطح متعارف تسلط» است و به‌دلیل رویکرد آموزشی کاربردی و تلفیق فرهنگ با آموزش شناخته می‌شود.",
             "دکتر آزاده همچنین نویسنده یک کتاب آموزش زبان چینی است و پژوهش‌هایی درباره هنرهای کمدی سنتی چین انجام داده است. او طی سال‌ها چندین تقدیرنامه برای مشارکت در تبادلات فرهنگی و ترجمه تخصصی دریافت کرده است. دکتر پویا آزاده که اکنون در ونکوور زندگی می‌کند، به فعالیت حرفه‌ای خود در آموزش زبان، ترجمه بین‌المللی و تقویت پیوندهای فرهنگی و تجاری میان ایران، چین و کانادا ادامه می‌دهد."
+          ],
+          "contactLinks": [
+            {
+              "type": "linkedin",
+              "value": "https://www.linkedin.com/in/pouya-azadeh-891049233?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app",
+              "label": "LinkedIn"
+            },
+            {
+              "type": "instagram",
+              "value": "https://www.instagram.com/pouyaazadeh7275?igsh=MW5saGhtbWYzYXN4ag==",
+              "label": "Instagram"
+            }
           ]
         },
         {
-          "image": "/static/images/our-team/mentors/avesta-narimani.webp",
-          "position": "منتور علم داده و هوش مصنوعی",
-          "name": "اوستا نریمانی",
-          "linkedIn": "https://www.linkedin.com/in/avestanarimani",
-          "text": "Mentor",
           "slug": "avesta-narimani",
-          "first_name": "اوستا",
-          "last_name": "نریمانی",
-          "websites": [],
+          "name": "دکتر اوستا نریمانی",
+          "position": "منتور علم داده و هوش مصنوعی",
           "job_title": "منتور علم داده و هوش مصنوعی",
-          "instagram": "",
-          "email": "Avesta@novanestholding.com",
-          "linkedin": "https://www.linkedin.com/in/avestanarimani",
-          "whatsapp": "",
-          "thumbnail": "/static/images/our-team/mentors/avesta-narimani.webp",
+          "image": "/static/images/our-team/mentors/avesta-narimani.webp",
           "location": "ونکوور، کانادا",
+          "education": "دکتری",
           "skills": [
             "منتورینگ علم داده",
             "یادگیری ماشین",
@@ -210,32 +220,29 @@
             "هوش مصنوعی کاربردی و بینایی ماشین",
             "کوچینگ متخصصان جوان"
           ],
-          "education": "دکتری",
           "about": [
             "دکتر اوستا نریمانی فیزیک‌دان، مهندس داده و مدرس ساکن ونکوور است که در علم داده، هوش مصنوعی کاربردی و حل مسئله مبتنی بر شواهد تخصص دارد. او دکتری فیزیک ماده چگال نرم را از دانشگاه سایمون فریزر (SFU) و گواهی تحصیلات تکمیلی تجاری‌سازی علم و فناوری را از مدرسه کسب‌وکار Beedie همین دانشگاه دریافت کرده است. فعالیت‌های او پژوهش علمی، توسعه فناوری و کاربردهای واقعی کسب‌وکار را به یکدیگر پیوند می‌دهد.",
             "او طی بیش از یک دهه فعالیت در گروه فیزیک دانشگاه SFU، به آموزش و منتورینگ دانشجویان در مراحل مختلف مسیر تحصیلی آنان پرداخته است. وی آموزش آزمایشگاه فیزیک را بر مبنای دفترچه‌های تعاملی Jupyter بازطراحی کرد و پایتون، آزمایش‌های عملی و تحلیل داده را وارد فرایند یادگیری نمود. فعالیت آموزشی او شامل کوچینگ ۱۵ نیروی کار تابستانی نیز بوده است.",
             "پروژه‌های کاربردی او شامل ساخت مدل‌های پیش‌بینی سری زمانی برای سیستم‌های انرژی، ایجاد ابزاری پیش‌بین برای برآورد میزان تقاضای آب مشتری که می‌تواند از آب باران جمع‌آوری‌شده تأمین شود، و مشارکت در Sketch to UI برای Code on the Go، ابزار متن‌باز توسعه اندروید، است. این پروژه‌ها رویکرد او را در تبدیل اطلاعات پیچیده به راهکارهای عملی در زمینه پایداری، نرم‌افزار و بینایی ماشین نشان می‌دهند.",
             "دکتر نریمانی با برخورداری از آموزش در تجاری‌سازی علم و فناوری، به ایجاد پیوند میان نوآوری فنی و نیازهای بازار کمک می‌کند. او هنگام ارزیابی محصول یا فرصت کسب‌وکار جدید، بر تعریف روشن مسئله، فرضیه‌های قابل آزمون، جمع‌آوری معنادار داده و نتایج قابل اندازه‌گیری تأکید دارد.",
             "او به‌عنوان منتور علم داده و هوش مصنوعی در NovaNest Venture، از بنیان‌گذاران استارتاپ‌ها در استفاده از داده برای اعتبارسنجی ایده‌های کسب‌وکار، شناسایی کاربردهای عملی یادگیری ماشین و سنجش رشد محصول و کسب‌وکار حمایت می‌کند. وی علاقه ویژه‌ای به آموزش فنی در دسترس، همکاری متن‌باز و کوچینگ نسل بعدی متخصصان دارد."
+          ],
+          "contactLinks": [
+            {
+              "type": "linkedin",
+              "value": "https://www.linkedin.com/in/avestanarimani",
+              "label": "LinkedIn"
+            }
           ]
         },
         {
-          "image": "/static/images/our-team/mentors/alireza-mobini.webp",
-          "position": "منتور استارتاپ و نوآوری",
-          "name": "علیرضا مبینی",
-          "linkedIn": "",
-          "text": "mentor",
           "slug": "alireza-mobini",
-          "first_name": "علیرضا",
-          "last_name": "مبینی",
-          "websites": [],
+          "name": "دکتر علیرضا مبینی",
+          "position": "منتور استارتاپ و نوآوری",
           "job_title": "منتور استارتاپ و نوآوری",
-          "instagram": "",
-          "email": "ar_mobini2009@yahoo.com",
-          "linkedin": "",
-          "whatsapp": "",
-          "thumbnail": "/static/images/our-team/mentors/alireza-mobini.webp",
+          "image": "/static/images/our-team/mentors/alireza-mobini.webp",
           "location": "تهران، ایران",
+          "education": "دکتری مهندسی برق · کارشناسی ارشد مدیریت",
           "skills": [
             "اعتبارسنجی ایده",
             "توسعه مدل و طرح کسب‌وکار",
@@ -250,7 +257,6 @@
             "انتقال فناوری",
             "کارآفرینی فناورانه"
           ],
-          "education": "دکتری مهندسی برق · کارشناسی ارشد مدیریت",
           "about": [
             "علیرضا مبینی از سال ۲۰۱۳ در زیست‌بوم فناوری و استارتاپ فعالیت داشته و ایده‌ها و تیم‌ها را در مراکز نوآوری، مراکز رشد و پارک‌های فناوری ارزیابی کرده است. او از سال ۲۰۲۱ به‌عنوان مشاور درجه یک سازمان صنایع کوچک و شهرک‌های صنعتی ایران فعالیت می‌کند؛ عنوان مشاوره‌ای ارشد برای شهرک‌های صنعتی و بنگاه‌های کوچک و متوسط.",
             "او دارای مدرک دکتری مهندسی برق و کارشناسی ارشد مدیریت است و در نقطه تلاقی امکان‌پذیری فنی و توجیه‌پذیری تجاری فعالیت می‌کند؛ ترکیبی که به او امکان می‌دهد هم کارایی یک ایده و هم قابلیت تبدیل آن به یک شرکت را ارزیابی کند.",
@@ -260,39 +266,23 @@
             "• توسعه حداقل محصول پذیرفتنی (MVP)",
             "• آمادگی برای جذب سرمایه",
             "• مشاوره بنگاه‌های کوچک و متوسط و شهرک‌های صنعتی"
-          ]
-        },
-        {
-          "image": "/static/images/our-team/mentors/mojtaba-fadaei.webp",
-          "position": "کارآفرین | توسعه‌دهنده کسب‌وکار | مشاور مدیریت",
-          "name": "دکتر مجتبی فدایی",
-          "linkedIn": "https://www.linkedin.com/in/mojtabafadaei",
-          "text": "mentor",
-          "slug": "mojtaba-fadaei",
-          "first_name": "مجتبی",
-          "last_name": "فدایی",
-          "websites": [
-            "https://www.mojtabafadaei.com"
           ],
-          "instagram": "",
-          "email": "mojtaba@novanestholding.com",
-          "linkedin": "https://www.linkedin.com/in/mojtabafadaei",
-          "whatsapp": "",
-          "thumbnail": "/static/images/our-team/mentors/mojtaba-fadaei.webp",
           "contactLinks": [
             {
               "type": "linkedin",
-              "value": "https://www.linkedin.com/in/mojtabafadaei",
+              "value": "https://www.linkedin.com/in/ar-mobini-a922504b/",
               "label": "LinkedIn"
-            },
-            {
-              "type": "website",
-              "value": "https://www.mojtabafadaei.com",
-              "label": "Personal website"
             }
-          ],
+          ]
+        },
+        {
+          "slug": "mojtaba-fadaei",
+          "name": "دکتر مجتبی فدایی",
+          "position": "کارآفرین | توسعه‌دهنده کسب‌وکار | مشاور مدیریت",
           "job_title": "بنیان‌گذار و رئیس هیئت‌مدیره هلدینگ Baramad؛ بنیان‌گذار و مدیرعامل Asia Hi-Tech",
+          "image": "/static/images/our-team/mentors/mojtaba-fadaei.webp",
           "location": "اصفهان، ایران",
+          "education": "دکتری مدیریت کسب‌وکار (تخصص: مدیریت بازرگانی)",
           "skills": [
             "توسعه کسب‌وکار",
             "مشاوره صنعتی",
@@ -307,7 +297,6 @@
             "استراتژی کسب‌وکار",
             "زیست‌بوم نوآوری"
           ],
-          "education": "دکتری مدیریت کسب‌وکار (تخصص: مدیریت بازرگانی)",
           "about": [
             "دکتر مجتبی فدایی دارای مدرک دکتری مدیریت کسب‌وکار با تخصص مدیریت بازرگانی است و بیش از ۱۶ سال سابقه مدیریتی در شرکت‌های صنعتی و فناورمحور دارد. او بنیان‌گذار و رئیس هیئت‌مدیره هلدینگ Baramad و بنیان‌گذار و مدیرعامل Asia Hi-Tech است.",
             "حوزه‌های حرفه‌ای فعالیت او شامل کارآفرینی، توسعه کسب‌وکار، مشاوره مدیریت، نوآوری صنعتی، توسعه فناوری، بازاریابی و تحقیقات بازار است.",
@@ -321,26 +310,50 @@
             "• عضو پیوسته انجمن مدیریت فناوری ایران.",
             "• عضو پیوسته انجمن بازاریابی ایران.",
             "• عضو اتاق بازرگانی، صنایع، معادن و کشاورزی ایران."
+          ],
+          "contactLinks": [
+            {
+              "type": "linkedin",
+              "value": "https://www.linkedin.com/in/mojtabafadaei",
+              "label": "LinkedIn"
+            },
+            {
+              "type": "website",
+              "value": "https://www.mojtabafadaei.com",
+              "label": "Personal website"
+            }
           ]
         },
         {
-          "image": "/static/images/our-team/mentors/soroush-azani.webp",
-          "position": "بنیان‌گذار و مدیر آکادمی زبان انگلیسی ایلیا",
-          "name": "سروش اذانی",
-          "linkedIn": "https://www.linkedin.com/in/soroush-azani-89b04b39/",
-          "text": "Mentor",
           "slug": "soroush-azani",
-          "first_name": "سروش",
-          "last_name": "اذانی",
-          "websites": [
-            "https://iliaenglish.ca"
-          ],
+          "name": "سروش اذانی",
+          "position": "بنیان‌گذار و مدیر آکادمی زبان انگلیسی ایلیا",
           "job_title": "بنیان‌گذار و مدیر ILIA English Academy",
-          "instagram": "https://www.instagram.com/iliaenglishacademy",
-          "email": "soroush@novanestholding.com",
-          "linkedin": "https://www.linkedin.com/in/soroush-azani-89b04b39/",
-          "whatsapp": "",
-          "thumbnail": "/static/images/our-team/mentors/soroush-azani.webp",
+          "image": "/static/images/our-team/mentors/soroush-azani.webp",
+          "location": "ونکوور، کانادا",
+          "education": "گواهینامه CELTA، دوره تربیت مدرس کمبریج (Train-the-Trainer)، آموزش‌های British Council و دوره‌های تخصصی تدریس CELPIP و CAEL",
+          "skills": [
+            "آموزش زبان انگلیسی و راهبری علمی",
+            "آمادگی آزمون‌های IELTS، CELPIP و CAEL",
+            "تربیت مدرس و توسعه حرفه‌ای آموزگاران",
+            "مشاوره آموزشی و پشتیبانی تحصیلی",
+            "ارتباطات میان‌فرهنگی"
+          ],
+          "interests": [
+            "نوآوری آموزشی",
+            "توسعه حرفه‌ای مدرسان",
+            "ارزیابی مهارت زبان",
+            "راهبری علمی",
+            "یادگیری میان‌فرهنگی"
+          ],
+          "about": [
+            "با نزدیک به ۳۰ سال تجربه در آموزش زبان انگلیسی، راهبری علمی و مدیریت آموزشی، مسیر حرفه‌ای خود را بر تدریس، پرورش مدرسان و ایجاد فرصت‌های یادگیری مؤثر متمرکز کرده‌ام.",
+            "به‌عنوان بنیان‌گذار و مدیر آکادمی زبان انگلیسی ایلیا (ILIA English Academy) در ونکوور کانادا، مدیریت مجموعه‌ای آموزشی در حال رشد را بر عهده دارم که در زمینه آموزش زبان، آمادگی آزمون‌های سنجش مهارت زبان، توسعه حرفه‌ای مدرسان و پشتیبانی تحصیلی فعالیت می‌کند.",
+            "سوابق حرفه‌ای من شامل سمت‌های مدیریتی و آموزشی از جمله مدیر آموزش (Director of Studies)، مدیر شعبه، تربیت مدرس، مسئول منابع انسانی و مدرس زبان انگلیسی به‌عنوان زبان دوم (ESL) است. در مؤسساتی مانند ILSC و ILAC تجربه کسب کرده‌ام و همکاری با کمیساریای عالی سازمان ملل متحد در امور پناهندگان (UNHCR) نیز به تجربه من در ارتباطات میان‌فرهنگی افزوده است.",
+            "دارای گواهینامه CELTA و صلاحیت‌های تربیت مدرس کمبریج (Train-the-Trainer) هستم و دوره‌های آموزش مدرسان British Council و آموزش تخصصی تدریس آزمون‌های CELPIP و CAEL را گذرانده‌ام.",
+            "علاقه‌مندی‌های حرفه‌ای من شامل مشاوره آموزشی، توسعه مدرسان، سنجش مهارت زبان و رویکردهای نوآورانه در یادگیری است.",
+            "باور دارم آموزش باکیفیت بر تخصص، درستکاری، راهنمایی متناسب با نیازهای هر فرد و تعهد واقعی به موفقیت فراگیران استوار است."
+          ],
           "contactLinks": [
             {
               "type": "linkedin",
@@ -357,57 +370,16 @@
               "value": "https://iliaenglish.ca",
               "label": "ILIA English Academy"
             }
-          ],
-          "location": "ونکوور، کانادا",
-          "skills": [
-            "آموزش زبان انگلیسی و راهبری علمی",
-            "آمادگی آزمون‌های IELTS، CELPIP و CAEL",
-            "تربیت مدرس و توسعه حرفه‌ای آموزگاران",
-            "مشاوره آموزشی و پشتیبانی تحصیلی",
-            "ارتباطات میان‌فرهنگی"
-          ],
-          "interests": [
-            "نوآوری آموزشی",
-            "توسعه حرفه‌ای مدرسان",
-            "ارزیابی مهارت زبان",
-            "راهبری علمی",
-            "یادگیری میان‌فرهنگی"
-          ],
-          "education": "گواهینامه CELTA، دوره تربیت مدرس کمبریج (Train-the-Trainer)، آموزش‌های British Council و دوره‌های تخصصی تدریس CELPIP و CAEL",
-          "short_bio": "سروش اذانی، بنیان‌گذار و مدیر آکادمی زبان انگلیسی ایلیا در ونکوور، نزدیک به ۳۰ سال سابقه در آموزش زبان انگلیسی، تربیت مدرس و راهبری علمی دارد.",
-          "about": [
-            "با نزدیک به ۳۰ سال تجربه در آموزش زبان انگلیسی، راهبری علمی و مدیریت آموزشی، مسیر حرفه‌ای خود را بر تدریس، پرورش مدرسان و ایجاد فرصت‌های یادگیری مؤثر متمرکز کرده‌ام.",
-            "به‌عنوان بنیان‌گذار و مدیر آکادمی زبان انگلیسی ایلیا (ILIA English Academy) در ونکوور کانادا، مدیریت مجموعه‌ای آموزشی در حال رشد را بر عهده دارم که در زمینه آموزش زبان، آمادگی آزمون‌های سنجش مهارت زبان، توسعه حرفه‌ای مدرسان و پشتیبانی تحصیلی فعالیت می‌کند.",
-            "سوابق حرفه‌ای من شامل سمت‌های مدیریتی و آموزشی از جمله مدیر آموزش (Director of Studies)، مدیر شعبه، تربیت مدرس، مسئول منابع انسانی و مدرس زبان انگلیسی به‌عنوان زبان دوم (ESL) است. در مؤسساتی مانند ILSC و ILAC تجربه کسب کرده‌ام و همکاری با کمیساریای عالی سازمان ملل متحد در امور پناهندگان (UNHCR) نیز به تجربه من در ارتباطات میان‌فرهنگی افزوده است.",
-            "دارای گواهینامه CELTA و صلاحیت‌های تربیت مدرس کمبریج (Train-the-Trainer) هستم و دوره‌های آموزش مدرسان British Council و آموزش تخصصی تدریس آزمون‌های CELPIP و CAEL را گذرانده‌ام.",
-            "علاقه‌مندی‌های حرفه‌ای من شامل مشاوره آموزشی، توسعه مدرسان، سنجش مهارت زبان و رویکردهای نوآورانه در یادگیری است.",
-            "باور دارم آموزش باکیفیت بر تخصص، درستکاری، راهنمایی متناسب با نیازهای هر فرد و تعهد واقعی به موفقیت فراگیران استوار است."
           ]
         },
         {
-          "image": "/static/images/our-team/mentors/naji-yazdi.webp",
-          "position": "کارآفرین | استادیار دانشگاه | مشاور رسمی مهاجرت کانادا",
-          "name": "دکتر ناجی یزدی",
-          "linkedIn": "https://www.linkedin.com/in/naji-yazdi-92b74231/",
-          "text": "Mentor",
           "slug": "naji-yazdi",
-          "first_name": "دکتر ناجی",
-          "last_name": "یزدی",
-          "websites": [],
+          "name": "دکتر ناجی یزدی",
+          "position": "کارآفرین | استادیار دانشگاه | مشاور رسمی مهاجرت کانادا",
           "job_title": "استادیار دانشگاه کانادا وست (UCW) و دانشگاه ویکتوریا (UVIC)، مشاور رسمی مهاجرت کانادا (RCIC R525046)، مدیر DOP Immigration",
-          "instagram": "",
-          "email": "info@dopimmigration.ca",
-          "linkedin": "https://www.linkedin.com/in/naji-yazdi-92b74231/",
-          "whatsapp": "",
-          "thumbnail": "/static/images/our-team/mentors/naji-yazdi.webp",
-          "contactLinks": [
-            {
-              "type": "linkedin",
-              "value": "https://www.linkedin.com/in/naji-yazdi-92b74231/",
-              "label": "LinkedIn"
-            }
-          ],
+          "image": "/static/images/our-team/mentors/naji-yazdi.webp",
           "location": "ویکتوریا، بریتیش کلمبیا، کانادا",
+          "education": "دکتری مدیریت کسب‌وکار (DBA)، کارشناسی ارشد مدیریت کسب‌وکار (MBA)، کارشناسی ارشد (MA) و دیپلم استانی تربیت مدرس (PIDP)",
           "skills": [
             "کارآفرینی و توسعه کسب‌وکار",
             "مشاوره مهاجرت تجاری",
@@ -422,9 +394,15 @@
             "توسعه کسب‌وکار بین‌المللی",
             "رهبری میان‌فرهنگی"
           ],
-          "education": "دکتری مدیریت کسب‌وکار (DBA)، کارشناسی ارشد مدیریت کسب‌وکار (MBA)، کارشناسی ارشد (MA) و دیپلم استانی تربیت مدرس (PIDP)",
           "about": [
             "دکتر ناجی یزدی استادیار دانشگاه کانادا وست (UCW) و دانشگاه ویکتوریا (UVIC) و مدرس مهمان کالج کاموسان در ویکتوریا، بریتیش کلمبیا است. ایشان به‌عنوان مشاور رسمی مهاجرت کانادا (RCIC R525046) و مدیر مجموعه DOP Immigration and Visa Services، به متقاضیان مهاجرت از طریق کارآفرینی و کسب‌وکار، از جمله برنامه‌های کارآفرینی استانی (PNP)، ویزای استارتاپ و برنامه‌ریزی کسب‌وکار، خدمات مشاوره‌ای ارائه می‌دهد. ایشان دارای سوابق کارآفرینی در ایران، چین، امارات متحده عربی و کانادا بوده و در سال ۲۰۲۰ موفق به دریافت جایزه اعتماد میان‌فرهنگی (Intercultural Trust Award) از دولت بریتیش کلمبیا شده است."
+          ],
+          "contactLinks": [
+            {
+              "type": "linkedin",
+              "value": "https://www.linkedin.com/in/naji-yazdi-92b74231/",
+              "label": "LinkedIn"
+            }
           ]
         }
       ]
@@ -433,22 +411,13 @@
       "title": "Trainees",
       "people": [
         {
-          "image": "/static/images/our-team/personnel/rasoul-moradimehr.png",
-          "position": "Founder & Chairman",
-          "name": "Rasoul Moradimehr",
-          "linkedIn": "https://www.linkedin.com/in/rasoul-moradi-mehr/",
-          "text": "managers",
           "slug": "rasoul-moradimehr",
-          "first_name": "Rasoul",
-          "last_name": "Moradimehr",
-          "websites": [],
+          "name": "Rasoul Moradimehr",
+          "position": "Founder & Chairman",
           "job_title": "Founder & Chairman",
-          "instagram": "https://instagram.com/dr.moradimehr.rasoul",
-          "email": "Rasoul@novanestholding.com",
-          "linkedin": "https://www.linkedin.com/in/rasoul-moradi-mehr/",
-          "whatsapp": "https://wa.me/17789865432",
-          "thumbnail": "/static/images/our-team/personnel/rasoul-moradimehr.png",
+          "image": "/static/images/our-team/personnel/rasoul-moradimehr.png",
           "location": "Vancouver, Canada",
+          "education": "PHD",
           "skills": [
             "Business Development",
             "Startup Mentorship",
@@ -462,7 +431,6 @@
             "Teamwork",
             "Startup"
           ],
-          "education": "PHD",
           "about": [
             "Dr. Moradimehr is an experienced entrepreneur and investor with more than a decade of expertise in business development, investment, and startup leadership. He began his professional journey in Iran, where he founded and managed several successful ventures that provided him with valuable knowledge in entrepreneurship and innovation. Among his most notable initiatives are the founding and management of Landa Investment Holding, the creation of the Landa Business Academy to empower young talents, and the establishment and leadership of the Forough Knowledge-Based Accelerator.",
             "In addition, Rasoul served as Chairman of the Board of Farazman, where he played a key role in building strong connections between academia and industry, and forged partnerships with international universities and educational institutions. He was also the pioneer of the “Education Through Travel” model in Iran, an innovative approach that combined learning with real-world experiences and exploration.",
@@ -475,6 +443,29 @@
             "• Designing and implementing provincial entrepreneurship programs",
             "• Establishing the Novanest Business Academy to inspire and empower teenagers in entrepreneurship",
             "Rasoul Moradi Mehr strongly believes that combining his past experiences with new opportunities in Canada can create a powerful platform for innovation, economic growth, and building a brighter future for the next generation of entrepreneurs."
+          ],
+          "contactLinks": [
+            {
+              "type": "linkedin",
+              "value": "https://www.linkedin.com/in/rasoul-moradi-mehr/",
+              "label": "LinkedIn"
+            },
+            {
+              "type": "instagram",
+              "value": "https://instagram.com/dr.moradimehr.rasoul",
+              "label": "Instagram"
+            },
+            {
+              "type": "phone",
+              "value": "+1 778 9865432",
+              "label": "Call +1 778 986 5432"
+            },
+            {
+              "type": "whatsapp",
+              "value": "+1 778 9865432",
+              "message": "Hi",
+              "label": "WhatsApp — message Hi"
+            }
           ]
         }
       ]
@@ -483,22 +474,13 @@
       "title": "Core Team",
       "people": [
         {
-          "image": "/static/images/our-team/personnel/rasoul-moradimehr.png",
-          "position": "Founder & Chairman",
-          "name": "Rasoul Moradimehr",
-          "linkedIn": "https://www.linkedin.com/in/rasoul-moradi-mehr/",
-          "text": "managers",
           "slug": "rasoul-moradimehr",
-          "first_name": "Rasoul",
-          "last_name": "Moradimehr",
-          "websites": [],
+          "name": "Rasoul Moradimehr",
+          "position": "Founder & Chairman",
           "job_title": "Founder & Chairman",
-          "instagram": "https://instagram.com/dr.moradimehr.rasoul",
-          "email": "Rasoul@novanestholding.com",
-          "linkedin": "https://www.linkedin.com/in/rasoul-moradi-mehr/",
-          "whatsapp": "https://wa.me/17789865432",
-          "thumbnail": "/static/images/our-team/personnel/rasoul-moradimehr.png",
+          "image": "/static/images/our-team/personnel/rasoul-moradimehr.png",
           "location": "Vancouver, Canada",
+          "education": "PHD",
           "skills": [
             "Business Development",
             "Startup Mentorship",
@@ -512,7 +494,6 @@
             "Teamwork",
             "Startup"
           ],
-          "education": "PHD",
           "about": [
             "Dr. Moradimehr is an experienced entrepreneur and investor with more than a decade of expertise in business development, investment, and startup leadership. He began his professional journey in Iran, where he founded and managed several successful ventures that provided him with valuable knowledge in entrepreneurship and innovation. Among his most notable initiatives are the founding and management of Landa Investment Holding, the creation of the Landa Business Academy to empower young talents, and the establishment and leadership of the Forough Knowledge-Based Accelerator.",
             "In addition, Rasoul served as Chairman of the Board of Farazman, where he played a key role in building strong connections between academia and industry, and forged partnerships with international universities and educational institutions. He was also the pioneer of the “Education Through Travel” model in Iran, an innovative approach that combined learning with real-world experiences and exploration.",
@@ -525,6 +506,29 @@
             "• Designing and implementing provincial entrepreneurship programs",
             "• Establishing the Novanest Business Academy to inspire and empower teenagers in entrepreneurship",
             "Rasoul Moradi Mehr strongly believes that combining his past experiences with new opportunities in Canada can create a powerful platform for innovation, economic growth, and building a brighter future for the next generation of entrepreneurs."
+          ],
+          "contactLinks": [
+            {
+              "type": "linkedin",
+              "value": "https://www.linkedin.com/in/rasoul-moradi-mehr/",
+              "label": "LinkedIn"
+            },
+            {
+              "type": "instagram",
+              "value": "https://instagram.com/dr.moradimehr.rasoul",
+              "label": "Instagram"
+            },
+            {
+              "type": "phone",
+              "value": "+1 778 9865432",
+              "label": "Call +1 778 986 5432"
+            },
+            {
+              "type": "whatsapp",
+              "value": "+1 778 9865432",
+              "message": "Hi",
+              "label": "WhatsApp — message Hi"
+            }
           ]
         }
       ]

@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
-import type { Person } from '@/types/global';
-import profileContactLinks from './profileContactLinks.json';
+import type { Person, ProfileContactLink } from '@/types/global';
 import { PhoneIcon, GlobeAltIcon, PaperAirplaneIcon, PlayIcon, CodeBracketIcon, MusicalNoteIcon } from '@heroicons/react/24/outline';
 import Instagram from '@/components/icons/footer/Instagram';
 import LinkedIn from '@/components/icons/footer/LinkedIn';
@@ -8,19 +7,8 @@ import Whatsapp from '@/components/icons/footer/Whatsapp';
 import Facebook from '@/components/icons/footer/Facebook';
 import Envelope from '@/components/icons/footer/Envelope';
 
-/**
- * An ordered, per-person list. Unknown platform names are deliberately supported:
- * supply a safe https URL and a label; they appear with a generic website icon.
- * Entries are opt-in and do not affect any other member's profile.
- */
-export type ProfileContactLink = {
-  type: string; // phone, whatsapp, email, linkedin, instagram, facebook, website, telegram, x, youtube, github, tiktok, or custom
-  value: string; // phone number, email address, or HTTPS profile URL, depending on type
-  label?: string;
-  message?: string; // Optional WhatsApp message prefill; never sends automatically
-};
+export type { ProfileContactLink } from '@/types/global';
 
-type ContactablePerson = Person & { contactLinks?: ProfileContactLink[] };
 type ResolvedContact = { key: string; href: string; label: string; icon: ReactNode; external: boolean };
 
 const validTelephone = (value: string): string | null => {
@@ -86,22 +74,8 @@ function resolveContact(link: ProfileContactLink): ResolvedContact | null {
 }
 
 export default function PreferredContactLinks({ person }: { person: Person }) {
-  const data = person as ContactablePerson;
-  // Backward compatibility: existing profiles keep LinkedIn/Instagram as before.
-  // Once a contactLinks array is present, only its items are shown in its stated order.
-  // A person can override the default directory in ourTeam.json via contactLinks.
-  // Otherwise use the per-slug JSON configuration, then legacy LinkedIn/Instagram.
-  const configured = (profileContactLinks as Record<string, ProfileContactLink[]>)[person.slug];
-  const items: ProfileContactLink[] = Array.isArray(data.contactLinks)
-    ? data.contactLinks
-    : Array.isArray(configured)
-      ? configured
-      : [
-          ...(person.linkedin ? [{ type: 'linkedin', value: person.linkedin, label: 'LinkedIn' }] : []),
-          ...(person.instagram ? [{ type: 'instagram', value: person.instagram, label: 'Instagram' }] : []),
-        ];
-
-  const contacts = items
+  // Both the mentor card and the profile use the same explicit ordered list.
+  const contacts = person.contactLinks
     .map(resolveContact)
     .filter((item): item is ResolvedContact => item !== null)
     .filter((item, index, array) => array.findIndex((other) => other.href === item.href) === index);

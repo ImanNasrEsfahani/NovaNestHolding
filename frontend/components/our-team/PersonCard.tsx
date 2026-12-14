@@ -5,7 +5,6 @@ import Link from 'next/link';
 import LinkedInIcon from '../icons/footer/LinkedIn';
 import type { Person } from '@/types/global';
 import { localizedHref } from '@/utils/site';
-import profileContactLinks from '@/components/profile/profileContactLinks.json';
 
 type Props = {
   person: Person;
@@ -13,17 +12,12 @@ type Props = {
   duplicate?: boolean;
 };
 
-type ContactLink = { type: string; value: string };
-const contactLinksBySlug = profileContactLinks as Record<string, ContactLink[]>;
-
 export default function PersonCard({ person, lang, duplicate = false }: Props) {
-  // Keep localized profile links and the existing contact directory unchanged.
   const profileHref = localizedHref(`/profile/${encodeURIComponent(person.slug)}`, lang);
-  const configuredLinkedIn = contactLinksBySlug[person.slug]?.find(
+  const linkedinHref = person.contactLinks.find(
     (link) => link.type.toLowerCase() === 'linkedin' &&
       /^https:\/\/(?:www\.)?linkedin\.com\//i.test(link.value)
   )?.value;
-  const linkedinHref = configuredLinkedIn || person.linkedIn;
 
   return (
     <article className="group/card relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#E9DED1] bg-white shadow-md transition-all duration-500 hover:-translate-y-2 hover:scale-[1.01] hover:shadow-xl">

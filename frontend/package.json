@@ -5,12 +5,15 @@
   "scripts": {
     "dev": "set NODE_ENV=development && next dev",
     "dev:host": "set NODE_ENV=development && next dev -H 0.0.0.0",
+    "validate:mentors": "node scripts/validate-mentors.cjs",
+    "prebuild": "npm run validate:mentors",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
     "export": "next export",
     "test": "jest --watch",
     "test:ci": "jest --ci",
+    "preproduction:build": "npm run validate:mentors",
     "production:build": "next build",
     "prettier-format": "prettier --config .prettierrc 'src/**/*.ts' --write",
     "prepare": "husky install"
