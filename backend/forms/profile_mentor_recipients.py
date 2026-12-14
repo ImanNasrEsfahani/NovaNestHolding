@@ -20,6 +20,7 @@ _PROFILE_MENTOR_RECIPIENTS = {
     'pouya-azadeh': ('Dr. Pouya Azadeh', 'Pouyaazadeh36@gmail.com'),
     'mojtaba-fadaei': ('Dr. Mojtaba Fadaei', 'info@asiahitech.com'),
     'soroush-azani': ('Soroush Azani', 'info@iliaenglish.ca'),
+    'naji-yazdi': ('Dr. Naji Yazdi', 'info@dopimmigration.ca'),
 }
 
 

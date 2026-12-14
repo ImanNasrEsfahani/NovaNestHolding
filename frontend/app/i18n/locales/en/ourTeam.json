@@ -379,6 +379,49 @@
             "My professional interests extend to educational consulting, teacher development, language assessment, and innovative approaches to learning.",
             "I believe quality education is built on expertise, integrity, personalized guidance, and a genuine commitment to student success."
           ]
+        },
+        {
+          "image": "/static/images/our-team/mentors/naji-yazdi.webp",
+          "position": "Entrepreneur | Assistant Professor | RCIC",
+          "name": "Dr. Naji Yazdi",
+          "linkedIn": "https://www.linkedin.com/in/naji-yazdi-92b74231/",
+          "text": "Mentor",
+          "slug": "naji-yazdi",
+          "first_name": "Dr. Naji",
+          "last_name": "Yazdi",
+          "websites": [],
+          "job_title": "Assistant Professor at University Canada West (UCW) and University of Victoria (UVIC), RCIC (R525046), Director of DOP Immigration",
+          "instagram": "",
+          "email": "info@dopimmigration.ca",
+          "linkedin": "https://www.linkedin.com/in/naji-yazdi-92b74231/",
+          "whatsapp": "",
+          "thumbnail": "/static/images/our-team/mentors/naji-yazdi.webp",
+          "contactLinks": [
+            {
+              "type": "linkedin",
+              "value": "https://www.linkedin.com/in/naji-yazdi-92b74231/",
+              "label": "LinkedIn"
+            }
+          ],
+          "location": "Victoria, British Columbia, Canada",
+          "skills": [
+            "Entrepreneurship & Business Development",
+            "Business Immigration Consulting",
+            "Startup & PNP Entrepreneur Programs",
+            "Business Planning & Strategy",
+            "Academic Research & Higher Education"
+          ],
+          "interests": [
+            "Sustainable Entrepreneurship",
+            "Startup Ecosystems & Venture Studios",
+            "Digital Transformation",
+            "International Business Development",
+            "Cross-Cultural Leadership"
+          ],
+          "education": "Doctor of Business Administration (DBA) · MBA · MA · Provincial Instructor Diploma (PIDP)",
+          "about": [
+            "Dr. Naji Yazdi is an Assistant Professor at University Canada West (UCW) and University of Victoria (UVIC) and a guest lecturer at Camosun College, Victoria B.C. A Regulated Canadian Immigration Consultant (RCIC R525046) and Director of DOP Immigration and Visa Services, he supports entrepreneur and business immigration clients, including PNP entrepreneur streams, the Startup Visa, and business planning. He brings an entrepreneurial background across Iran, China, the UAE and Canada, and received the Government of British Columbia Intercultural Trust Award in 2020."
+          ]
         }
       ]
     },
