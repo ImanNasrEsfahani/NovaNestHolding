@@ -29,6 +29,7 @@ export default function Page({ params }: { params: { lang: string } }) {
       <section className="w-full max-w-responsive mx-auto w-100">
         <AboutUs
           lang={lang}
+          compactMobileTopSpacing
           translations={{ AboutUs: t('AboutUs'), AboutUsContent: t('AboutUsContent'), ReadMore: t('ReadMore') }}
           href={`/${lang}/about-us`}
         />

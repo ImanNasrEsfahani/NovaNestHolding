@@ -9,11 +9,13 @@ interface AboutUsProps {
         ReadMore?: string;
     };
     href?: string;
+    /** Reduce the space above About Us on the homepage's mobile layout only. */
+    compactMobileTopSpacing?: boolean;
 }
 
-export default function AboutUs({ translations, href }: AboutUsProps) {
+export default function AboutUs({ translations, href, compactMobileTopSpacing = false }: AboutUsProps) {
     return (
-        <section className="w-full max-w-responsive mx-auto text-center pt-20 pb-10">
+        <section className={`w-full max-w-responsive mx-auto text-center pb-10 ${compactMobileTopSpacing ? 'pt-14 sm:pt-20' : 'pt-20'}`}>
             <h2 className="text-5xl font-header font-bold mb-4 text-gray-800 relative">{translations.AboutUs}</h2>
             <p className="text-gray-700 text-lg md:text-xl leading-relaxed text-justify md:text-center tracking-wide mb-8">
                 {Array.isArray(translations.AboutUsContent)
