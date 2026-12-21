@@ -169,7 +169,15 @@
           "مشاوره و خدمات اخذ انواع ویزا",
           "مشاوره جامع و برنامه‌ریزی مسیرهای مهاجرتی"
         ],
-        "certificates": [],
+        "certificates": [
+          {
+            "title": "گواهی همکاری افیلیت — ایران جاب",
+            "issuer": "NovaNest Holding",
+            "issuedAt": "2026-10-07",
+            "thumbnail": "/static/images/affiliates/certificates/iran-job-certificate-of-affiliation-thumbnail.webp",
+            "file": "/static/images/affiliates/certificates/iran-job-certificate-of-affiliation.webp"
+          }
+        ],
         "primaryEmail": "iranjobco.info@gmail.com"
       }
     ],

@@ -169,7 +169,15 @@
           "Visa consulting and application services (work, study, business, investment, tourist)",
           "Comprehensive immigration pathway planning"
         ],
-        "certificates": [],
+        "certificates": [
+          {
+            "title": "Certificate of Affiliation — Iran Job",
+            "issuer": "NovaNest Holding",
+            "issuedAt": "2026-10-07",
+            "thumbnail": "/static/images/affiliates/certificates/iran-job-certificate-of-affiliation-thumbnail.webp",
+            "file": "/static/images/affiliates/certificates/iran-job-certificate-of-affiliation.webp"
+          }
+        ],
         "primaryEmail": "iranjobco.info@gmail.com"
       }
     ],
