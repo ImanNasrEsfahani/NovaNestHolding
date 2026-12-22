@@ -23,7 +23,8 @@ from .email_service import render_standard_email
 from .models import PnpAssessment
 
 logger = logging.getLogger(__name__)
-COMPANY_EMAIL = 'info@novanestholding.com'
+from .notification_lock import lock_notification
+from .notification_service import admin_addresses, company_email, deliver_pending
 
 
 class PnpAssessmentSerializer(AffiliateApplicationSerializer):
@@ -69,10 +70,10 @@ def build_assessment_email(assessment, role):
         title = 'New Entrepreneur PNP assessment request'
         intro = 'A prospective client submitted a direct eligibility assessment request on the NovaNest Holding website. Review the information below and contact the applicant regarding the next steps.'
         note = 'For authorized internal review only. Handle applicant information confidentially. The responses are self-reported and do not establish immigration eligibility.'
-        recipient, reply_to = COMPANY_EMAIL, assessment.email
+        recipient, reply_to = company_email(), assessment.email
     elif role == 'applicant':
         language = assessment.submission_language
-        recipient, reply_to = assessment.email, COMPANY_EMAIL
+        recipient, reply_to = assessment.email, company_email()
         if language == 'fa':
             subject = f'نووانست هلدینگ | دریافت درخواست ارزیابی کارآفرینی استانی {reference}'
             title = 'درخواست ارزیابی شرایط شما دریافت شد'
@@ -92,31 +93,17 @@ def build_assessment_email(assessment, role):
     )
     email = EmailMultiAlternatives(
         subject=subject, body=plain, from_email=settings.DEFAULT_FROM_EMAIL,
-        to=[recipient], reply_to=[reply_to],
+        to=admin_addresses() if role == 'admin' else [recipient], reply_to=[reply_to],
     )
     email.attach_alternative(html, 'text/html')
     return email
 
 
+@lock_notification
 def notify_assessment(assessment):
-    """Serialize admin retries and send only roles not accepted previously."""
-    for field, role in (('applicant_notified', 'applicant'), ('admin_notified', 'admin')):
-        # A separate lock/transaction per role preserves the other delivery flag.
-        with transaction.atomic():
-            current = PnpAssessment.objects.select_for_update().get(pk=assessment.pk)
-            if getattr(current, field):
-                continue
-            try:
-                if build_assessment_email(current, role).send(fail_silently=False) != 1:
-                    raise RuntimeError('Email provider did not accept PNP notification')
-            except Exception:
-                logger.exception('PNP assessment %s: %s notification failed', current.pk, role)
-            else:
-                setattr(current, field, True)
-            current.notification_error = ','.join(name for name in ('applicant_notified', 'admin_notified') if not getattr(current, name))
-            current.save(update_fields=[field, 'notification_error'])
-    assessment.refresh_from_db()
-    return assessment.applicant_notified and assessment.admin_notified
+    return deliver_pending(assessment, (
+        ('applicant_notified', 'applicant'), ('admin_notified', 'admin'),
+    ), build_assessment_email)
 
 
 class PnpAssessmentThrottle(PublicFormThrottle):

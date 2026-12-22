@@ -12,27 +12,15 @@ from django.conf import settings
 from django.core.mail import EmailMultiAlternatives
 from django.core.validators import validate_email
 
+from .notification_lock import lock_notification
+from .notification_service import admin_addresses, company_email, deliver_pending
 from .email_service import render_standard_email
 
 logger = logging.getLogger(__name__)
 
 
 def admin_recipients():
-    # Company inbox is mandatory even when extra admins are configured.
-    configured = os.getenv('AFFILIATE_MEMBERSHIP_ADMIN_EMAILS', '')
-    extras = [item.strip() for item in configured.split(',') if item.strip()]
-    addresses = ['info@novanestholding.com']
-    for address in extras:
-        if address.lower().endswith('@novanestventure.com'):
-            continue
-        try:
-            validate_email(address)
-        except Exception:
-            logger.warning('Ignoring invalid extra affiliate admin recipient')
-            continue
-        if address not in addresses:
-            addresses.append(address)
-    return addresses
+    return admin_addresses('AFFILIATE_MEMBERSHIP_ADMIN_EMAILS')
 
 
 AFFILIATE_FIELDS = (
@@ -102,7 +90,7 @@ def build_registration_email(entry, role, addresses):
             title = 'Affiliate registration received'
             intro = f'Dear {full_name}, we received your affiliate registration ({reference}) and will review it.'
             note = 'This confirms receipt only, not acceptance.'
-        reply_to = ['info@novanestholding.com']
+        reply_to = [company_email()]
     else:
         raise ValueError('Unknown affiliate registration email role')
 
@@ -118,11 +106,12 @@ def build_registration_email(entry, role, addresses):
     return email
 
 
+@lock_notification
 def notify_partner_membership(entry):
-    """Return True only if Microsoft Graph accepted both messages.
+    """Return True only if the email provider accepted both messages.
 
     The request record exists before this function is called. Preserve it even
-    when Microsoft Graph is unavailable. Existing 'sent' flags survive retry.
+    when the email provider is unavailable. Existing 'sent' flags survive retry.
     """
     try:
         admins = admin_recipients()
@@ -133,21 +122,4 @@ def notify_partner_membership(entry):
         ('applicant_notified', 'applicant', [entry.email]),
         ('admin_notified', 'admin', admins),
     )
-    failed = []
-    for field, role, addresses in messages:
-        if getattr(entry, field):
-            continue
-        try:
-            if not addresses:
-                raise ValueError('Affiliate registration email has no recipient')
-            count = build_registration_email(entry, role, addresses).send(fail_silently=False)
-            if count != 1:
-                raise RuntimeError('Email provider did not accept affiliate registration notification')
-            setattr(entry, field, True)
-            entry.save(update_fields=[field])
-        except Exception:
-            logger.exception('Affiliate registration %s: %s notification pending', entry.pk, role)
-            failed.append(field)
-    entry.notification_error = ','.join(failed)
-    entry.save(update_fields=['notification_error'])
-    return not failed
+    return deliver_pending(entry, messages, build_registration_email)

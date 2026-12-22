@@ -10,10 +10,11 @@ from pathlib import PurePosixPath
 from django.conf import settings
 from django.core.mail import EmailMultiAlternatives
 
+from .notification_lock import lock_notification
+from .notification_service import admin_addresses, company_email, deliver_pending
 from .email_service import render_standard_email
 
 logger = logging.getLogger(__name__)
-ADMIN_EMAIL = 'info@novanestholding.com'
 
 # The public form offers distinct form sections. Preserve their actual field
 # values in the manager's message without claiming any missing field was filled.
@@ -164,27 +165,11 @@ def startup_validation_email(startup, role, recipients):
     return mail
 
 
+@lock_notification
 def notify_startup_validation(startup):
     """Save acceptance for each recipient independently; retry only unsent roles."""
     targets = (
         ('applicant_notified', 'applicant', [startup.email]),
-        ('admin_notified', 'admin', [ADMIN_EMAIL]),
+        ('admin_notified', 'admin', admin_addresses()),
     )
-    pending = []
-    for flag, role, recipients in targets:
-        if getattr(startup, flag):
-            continue
-        try:
-            if not recipients or not all(recipients):
-                raise ValueError('Missing email recipient')
-            accepted = startup_validation_email(startup, role, recipients).send(fail_silently=False)
-            if accepted != 1:
-                raise RuntimeError('Mail provider did not accept the message')
-            setattr(startup, flag, True)
-            startup.save(update_fields=[flag])
-        except Exception:
-            logger.exception('Startup Validation #%s: %s email not accepted', startup.pk, role)
-            pending.append(flag)
-    startup.notification_error = ','.join(pending)
-    startup.save(update_fields=['notification_error'])
-    return not pending
+    return deliver_pending(startup, targets, startup_validation_email)

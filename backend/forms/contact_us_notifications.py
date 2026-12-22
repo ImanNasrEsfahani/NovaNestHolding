@@ -10,6 +10,8 @@ from django.conf import settings
 from django.core.mail import EmailMultiAlternatives
 from django.core.validators import validate_email
 
+from .notification_lock import lock_notification
+from .notification_service import admin_addresses, company_email, deliver_pending
 from .email_service import render_standard_email
 
 logger = logging.getLogger(__name__)
@@ -74,27 +76,10 @@ def build_contact_us_email(contact, role, recipients):
 
 
 def contact_admin_recipients():
-    """Always notify the live company mailbox, ignoring the retired domain.
-
-    Extra explicitly configured admin mailboxes are retained. Invalid extras
-    are skipped so one stale configuration cannot suppress the company alert.
-    """
-    primary = getattr(settings, 'COMPANY_NOTIFICATION_EMAIL', 'info@novanestholding.com')
-    recipients = [primary]
-    for address in getattr(settings, 'MAILGUN_ADMIN_RECIPIENTS', []) or []:
-        address = str(address).strip()
-        if not address or address.lower().endswith('@novanestventure.com'):
-            continue
-        try:
-            validate_email(address)
-        except Exception:
-            logger.warning('Contact Us: invalid additional admin email ignored')
-            continue
-        if address.lower() not in [value.lower() for value in recipients]:
-            recipients.append(address)
-    return recipients
+    return admin_addresses(contact_legacy=True)
 
 
+@lock_notification
 def notify_contact_us(contact):
     """Attempt both roles independently, retrying only unsent messages.
 
@@ -104,21 +89,4 @@ def notify_contact_us(contact):
         ('visitor_notified', 'visitor', [contact.email]),
         ('admin_notified', 'admin', contact_admin_recipients()),
     )
-    failed = []
-    for field, role, addresses in deliveries:
-        if getattr(contact, field):
-            continue
-        try:
-            if not addresses:
-                raise ValueError('No Contact Us recipient configured')
-            accepted = build_contact_us_email(contact, role, addresses).send(fail_silently=False)
-            if accepted != 1:
-                raise RuntimeError('Email provider did not accept the Contact Us message')
-            setattr(contact, field, True)
-            contact.save(update_fields=[field])
-        except Exception:
-            logger.exception('Contact Us message %s: %s notification failed', contact.pk, role)
-            failed.append(field)
-    contact.notification_error = ','.join(failed)
-    contact.save(update_fields=['notification_error'])
-    return not failed
+    return deliver_pending(contact, deliveries, build_contact_us_email)

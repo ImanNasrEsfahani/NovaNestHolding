@@ -18,6 +18,8 @@ from django.db import transaction
 from rest_framework import serializers, status
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
+from .notification_lock import lock_notification
+from .notification_service import admin_addresses, company_email, deliver_pending
 from .throttles import PublicFormThrottle
 from rest_framework.views import APIView
 
@@ -82,7 +84,7 @@ def email_content(request, role):
         ]
         note = 'این ایمیل صرفاً تأیید دریافت درخواست است و به معنای تأیید رزرو زمان مشاوره یا پذیرش نهایی نیست.'
         language = 'fa'
-        reply_to = ['info@novanestholding.com']
+        reply_to = [company_email()]
     elif role == 'visitor':
         subject = f'[NovaNest Holding] Your {service_en} consultation request was received {reference}'
         title = 'We received your consultation request'
@@ -97,7 +99,7 @@ def email_content(request, role):
         note = ('This email only confirms that we received your request. '
                 'No consultation appointment or final approval has been confirmed.')
         language = 'en'
-        reply_to = ['info@novanestholding.com']
+        reply_to = [company_email()]
     else:
         raise ValueError('Unknown consultation email role')
     plain, html = render_standard_email(
@@ -118,18 +120,10 @@ def build_consultation_email(request, role, recipients):
 
 
 def consultation_admin_recipients():
-    """The recipient is server-owned, and defaults to the NovaNest inbox.
-
-    No .env change is necessary. CONSULTATION_ADMIN_EMAILS can be used to
-    configure additional authorized administrators later.
-    """
-    configured = os.getenv('CONSULTATION_ADMIN_EMAILS', 'info@novanestholding.com')
-    addresses = list(dict.fromkeys(v.strip() for v in configured.split(',') if v.strip()))
-    for address in addresses:
-        validate_email(address)
-    return addresses
+    return admin_addresses('CONSULTATION_ADMIN_EMAILS')
 
 
+@lock_notification
 def notify_consultation(request):
     """Send both roles independently and resend ONLY a previously failed role."""
     try:
@@ -141,24 +135,7 @@ def notify_consultation(request):
         ('visitor_notified', 'visitor', [request.email]),
         ('admin_notified', 'admin', admins),
     )
-    failed = []
-    for field, role, addresses in deliveries:
-        if getattr(request, field):
-            continue
-        try:
-            if not addresses:
-                raise ValueError('No configured recipient for consultation email')
-            sent = build_consultation_email(request, role, addresses).send(fail_silently=False)
-            if sent != 1:
-                raise RuntimeError('Email provider did not accept the consultation email')
-            setattr(request, field, True)
-            request.save(update_fields=[field])
-        except Exception:
-            logger.exception('Consultation %s: %s notification failed', request.pk, role)
-            failed.append(field)
-    request.notification_error = ','.join(failed)
-    request.save(update_fields=['notification_error'])
-    return not failed
+    return deliver_pending(request, deliveries, build_consultation_email)
 
 
 class ConsultationThrottle(PublicFormThrottle):

@@ -17,6 +17,8 @@ from django.core.validators import validate_email
 from rest_framework import serializers, status
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
+from .notification_lock import lock_notification
+from .notification_service import admin_addresses, company_email, deliver_pending
 from .throttles import PublicFormThrottle
 from rest_framework.views import APIView
 
@@ -224,35 +226,17 @@ def build_email(application, recipient_type, addresses, reply_to):
     return email
 
 
+@lock_notification
 def notify_application(application):
     """Send three independent messages with per-recipient flags and safe retries."""
-    admins = [v.strip() for v in os.getenv(
-        'AFFILIATE_APPLICATION_ADMIN_EMAILS', 'info@novanestholding.com'
-    ).split(',') if v.strip()]
+    admins = admin_addresses('AFFILIATE_APPLICATION_ADMIN_EMAILS')
     # Every role receives its own message. Never include applicants as CC/BCC.
     recipients = [
         ('admin_notified', 'admin', admins, [application.email]),
         ('partner_notified', 'partner', [application.partner_primary_email], [application.email]),
-        ('applicant_notified', 'applicant', [application.email], admins[:1] or ['info@novanestholding.com']),
+        ('applicant_notified', 'applicant', [application.email], admins[:1] or [company_email()]),
     ]
-    failed = []
-    for field, recipient_type, addresses, reply_to in recipients:
-        if getattr(application, field):
-            continue
-        try:
-            if not addresses:
-                raise ValueError('No recipient configured')
-            sent = build_email(application, recipient_type, addresses, reply_to).send(fail_silently=False)
-            if sent != 1:
-                raise RuntimeError('SMTP did not accept the message')
-            setattr(application, field, True)
-            application.save(update_fields=[field])
-        except Exception:
-            logger.exception('Affiliate application %s notification to %s failed', application.pk, field)
-            failed.append(field)
-    application.notification_error = ','.join(failed)
-    application.save(update_fields=['notification_error'])
-    return not failed
+    return deliver_pending(application, recipients, build_email)
 
 
 class AffiliateApplicationThrottle(PublicFormThrottle):

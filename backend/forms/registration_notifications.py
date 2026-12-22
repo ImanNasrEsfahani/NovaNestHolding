@@ -13,6 +13,8 @@ from django.core.mail import EmailMultiAlternatives
 from django.core.validators import validate_email
 from django.db.models.fields.files import FieldFile
 
+from .notification_lock import lock_notification
+from .notification_service import admin_addresses, company_email, deliver_pending
 from .email_service import render_standard_email
 from .profile_mentor_recipients import profile_mentor_recipient
 
@@ -63,20 +65,7 @@ def registration_rows(instance):
 
 
 def admin_recipients():
-    """The current company inbox is mandatory for ALL public registrations."""
-    recipients = ['info@novanestholding.com']
-    for extra in os.getenv('REGISTRATION_ADMIN_EMAILS', '').split(','):
-        address = extra.strip()
-        if not address or address.lower().endswith('@novanestventure.com'):
-            continue
-        try:
-            validate_email(address)
-        except Exception:
-            log.warning('Skipping invalid additional registration admin recipient')
-            continue
-        if address.lower() not in [item.lower() for item in recipients]:
-            recipients.append(address)
-    return recipients
+    return admin_addresses('REGISTRATION_ADMIN_EMAILS')
 
 
 
@@ -138,7 +127,7 @@ def investor_email_content(instance, role, kind='Investor Registration'):
             title = f'{noun.capitalize()} registration received'
             intro = f'Dear {full_name}, we received your registration ({reference}) and will review it.'
             note = 'This confirms receipt only, not approval.'
-        reply_to = ['info@novanestholding.com']
+        reply_to = [company_email()]
     return subject, title, intro, note, language, reply_to, rows
 
 
@@ -176,14 +165,14 @@ def build_registration_email(instance, kind, role, recipients):
         intro = f'{first} عزیز، درخواست شما با شماره پیگیری {reference} ثبت شده و در انتظار بررسی است.'
         note = 'این پیام صرفاً تأیید دریافت اطلاعات است و به معنی تأیید یا پذیرش نهایی نیست.'
         language = 'fa'
-        reply_to = ['info@novanestholding.com']
+        reply_to = [company_email()]
     else:
         subject = f'[NovaNest Holding] Your {kind} was received {reference}'
         title = 'We received your submission'
         intro = f'Dear {first}, we have recorded your {kind} submission as {reference}. Our team will review it.'
         note = 'This confirms receipt only, not acceptance or an appointment booking.'
         language = 'en'
-        reply_to = ['info@novanestholding.com']
+        reply_to = [company_email()]
     # Investor and Entrepreneur registrations share localized, role-specific copy.
     # Other public forms retain their existing email content and recipients.
     if kind in ('Investor Registration', 'Entrepreneur Registration'):
@@ -212,20 +201,10 @@ def build_registration_email(instance, kind, role, recipients):
     return mail
 
 
+@lock_notification
 def notify_registration(instance, kind):
-    if kind in ('Entrepreneur Registration', 'Join Our Team application',
-                'Mentor registration', 'Trainee registration',
-                'Profile contact inquiry', 'Work With Us application'):
-        # Serialize initial sends and retries; refresh flags under the row lock.
-        # The API has already persisted the submission before entering this block.
-        from django.db import transaction
-        with transaction.atomic():
-            current = type(instance).objects.select_for_update().get(pk=instance.pk)
-            if kind == 'Entrepreneur Registration' and current.createdAt is None:
-                return False  # Historical records must never trigger mail.
-            result = _notify_registration(current, kind)
-            instance.refresh_from_db()
-            return result
+    if kind == 'Entrepreneur Registration' and instance.createdAt is None:
+        return False  # Historical records must never trigger mail.
     return _notify_registration(instance, kind)
 
 
@@ -235,7 +214,6 @@ def _notify_registration(instance, kind):
     except Exception:
         log.exception('Invalid REGISTRATION_ADMIN_EMAILS for %s %s', kind, instance.pk)
         administrators = []
-    failed = []
     tasks = [
         ('admin_notified', 'admin', administrators),
         ('applicant_notified', 'applicant', [instance.email]),
@@ -244,20 +222,4 @@ def _notify_registration(instance, kind):
         # Destination is read from a server-owned allowlist, never form input.
         mentor = profile_mentor_recipient(instance.profileSlug)
         tasks.append(('mentor_notified', 'mentor', [mentor[1]] if mentor else []))
-    for column, role, addresses in tasks:
-        if getattr(instance, column):
-            continue
-        try:
-            if not addresses:
-                raise ValueError('No destination for registration notification')
-            count = build_registration_email(instance, kind, role, addresses).send(fail_silently=False)
-            if count != 1:
-                raise RuntimeError('Provider did not accept the registration email')
-            setattr(instance, column, True)
-            instance.save(update_fields=[column])
-        except Exception:
-            log.exception('%s %s: %s email failed', kind, instance.pk, role)
-            failed.append(column)
-    instance.notification_error = ','.join(failed)
-    instance.save(update_fields=['notification_error'])
-    return not failed
+    return deliver_pending(instance, tasks, lambda obj, role, addresses: build_registration_email(obj, kind, role, addresses))

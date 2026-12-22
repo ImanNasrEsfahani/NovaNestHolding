@@ -15,6 +15,8 @@ from django.core.mail import EmailMultiAlternatives
 from rest_framework import serializers, status
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
+from .notification_lock import lock_notification
+from .notification_service import admin_addresses, company_email, deliver_pending
 from .throttles import PublicFormThrottle
 from rest_framework.views import APIView
 
@@ -124,34 +126,16 @@ def build_inquiry_email(inquiry, role, addresses):
     return email
 
 
+@lock_notification
 def notify_inquiry(inquiry):
     """Send each role only once on retry, maintaining flags for successful sends."""
-    admins = [item.strip() for item in os.getenv(
-        'AFFILIATE_APPLICATION_ADMIN_EMAILS', 'info@novanestholding.com'
-    ).split(',') if item.strip()]
+    admins = admin_addresses('AFFILIATE_APPLICATION_ADMIN_EMAILS')
     recipients = (
         ('admin_notified', 'admin', admins),
         ('partner_notified', 'partner', [inquiry.partner_primary_email]),
         ('applicant_notified', 'applicant', [inquiry.email]),
     )
-    failures = []
-    for field, role, addresses in recipients:
-        if getattr(inquiry, field):
-            continue
-        try:
-            if not addresses:
-                raise ValueError('No recipient configured for inquiry role')
-            count = build_inquiry_email(inquiry, role, addresses).send(fail_silently=False)
-            if count != 1:
-                raise RuntimeError('Email delivery provider did not accept the message')
-            setattr(inquiry, field, True)
-            inquiry.save(update_fields=[field])
-        except Exception:
-            logger.exception('Affiliate inquiry %s: %s notification failed', inquiry.pk, role)
-            failures.append(field)
-    inquiry.notification_error = ','.join(failures)
-    inquiry.save(update_fields=['notification_error'])
-    return not failures
+    return deliver_pending(inquiry, recipients, build_inquiry_email)
 
 
 class AffiliateInquiryThrottle(PublicFormThrottle):
