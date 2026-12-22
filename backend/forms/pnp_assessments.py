@@ -125,10 +125,30 @@ class PnpAssessmentThrottle(PublicFormThrottle):
 
 def assessment_response(assessment, duplicate=False):
     delivered = assessment.applicant_notified and assessment.admin_notified
+    # Report persistence separately from notification acceptance. Replays
+    # acknowledge the original request without implying that mail was resent.
+    if assessment.submission_language == 'fa':
+        if duplicate:
+            message = ('درخواست ارزیابی PNP قبلاً ثبت شده است؛ ایمیل تکراری ارسال نشد.'
+                       if delivered else
+                       'درخواست ارزیابی PNP قبلاً ثبت شده است؛ برخی ایمیل‌ها همچنان در انتظار ارسال هستند. دوباره ثبت نکنید.')
+        else:
+            message = ('درخواست ارزیابی PNP ثبت شد و هر دو ایمیل پذیرفته شدند.'
+                       if delivered else
+                       'درخواست ارزیابی PNP ثبت شد؛ ارسال برخی ایمیل‌ها در انتظار است. دوباره ثبت نکنید.')
+    elif duplicate:
+        message = ('PNP assessment was already saved; no duplicate emails were sent.'
+                   if delivered else
+                   'PNP assessment was already saved; some notifications are still pending. Do not resubmit.')
+    else:
+        message = ('PNP assessment saved and both notifications accepted.'
+                   if delivered else
+                   'PNP assessment saved; some notifications are pending. Do not resubmit.')
     return Response({
         'reference': assessment.pk,
         'notifications_sent': delivered,
         'already_processed': duplicate,
+        'message': message,
     }, status=status.HTTP_201_CREATED if delivered else status.HTTP_202_ACCEPTED)
 
 

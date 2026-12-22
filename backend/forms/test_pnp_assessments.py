@@ -36,6 +36,48 @@ class PnpAssessmentTests(TestCase):
         return self.client.post(self.URL, {**self.payload, **changes},
                                 content_type='application/json')
 
+    def assert_receipt(self, response, code, duplicate):
+        self.assertEqual(response.status_code, code, response.content)
+        body = response.json()
+        self.assertEqual(set(body), {
+            'reference', 'notifications_sent', 'message', 'already_processed',
+        })
+        self.assertIs(type(body['reference']), int)
+        self.assertGreater(body['reference'], 0)
+        self.assertIs(body['notifications_sent'], code == 201)
+        self.assertIs(body['already_processed'], duplicate)
+        self.assertIsInstance(body['message'], str)
+        self.assertTrue(body['message'].strip())
+        return body
+
+    def test_response_contract_in_both_languages_for_new_and_replayed_receipts(self):
+        for language in ('en', 'fa'):
+            for delivered in (True, False):
+                with self.subTest(language=language, delivered=delivered):
+                    self.payload['language'] = language
+                    self.payload['idempotency_key'] = str(uuid4())
+                    code = 201 if delivered else 202
+                    with patch.object(EmailMultiAlternatives, 'send',
+                                      side_effect=[1, 1 if delivered else 0]) as sender:
+                        first = self.assert_receipt(self.submit(), code, False)
+                        replay = self.assert_receipt(self.submit(), code, True)
+                        self.assertEqual(sender.call_count, 2)
+                    self.assertEqual(first['reference'], replay['reference'])
+                    self.assertNotEqual(first['message'], replay['message'])
+                    if language == 'fa':
+                        self.assertIn('ثبت شد', first['message'])
+                        self.assertIn('قبلاً ثبت شده', replay['message'])
+                        if not delivered:
+                            self.assertIn('دوباره ثبت نکنید', first['message'])
+                            self.assertIn('دوباره ثبت نکنید', replay['message'])
+                    else:
+                        self.assertIn('PNP assessment saved', first['message'])
+                        self.assertIn('already saved', replay['message'])
+                        if not delivered:
+                            self.assertIn('Do not resubmit', first['message'])
+                            self.assertIn('Do not resubmit', replay['message'])
+        self.assertEqual(PnpAssessment.objects.count(), 4)
+
     def test_english_request_saves_all_answers_and_sends_only_two_emails(self):
         response = self.submit(affiliate_slug='sama-owj-middle-east',
                                partner_primary_email='untrusted@example.com',

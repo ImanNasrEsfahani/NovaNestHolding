@@ -40,11 +40,25 @@ class ConsultationIdempotencyTests(TestCase):
         return self.client.post(self.URL, {**self.data, **changes},
                                 content_type='application/json')
 
+    def assert_receipt(self, response, code, duplicate):
+        self.assertEqual(response.status_code, code, response.content)
+        body = response.json()
+        self.assertEqual(set(body), {
+            'reference', 'notifications_sent', 'message', 'already_processed',
+        })
+        self.assertIs(type(body['reference']), int)
+        self.assertGreater(body['reference'], 0)
+        self.assertIs(body['notifications_sent'], code == 201)
+        self.assertIs(body['already_processed'], duplicate)
+        self.assertIsInstance(body['message'], str)
+        self.assertTrue(body['message'].strip())
+        return body
+
     def test_retry_returns_same_reference_without_second_email(self):
         first = self.submit()
-        self.assertEqual(first.status_code, 201, first.content)
+        self.assert_receipt(first, 201, False)
         second = self.submit()
-        self.assertEqual(second.status_code, 201, second.content)
+        self.assert_receipt(second, 201, True)
         self.assertEqual(second.json()['reference'], first.json()['reference'])
         self.assertTrue(second.json()['already_processed'])
         self.assertEqual(ConsultationRequest.objects.count(), 1)
@@ -63,10 +77,10 @@ class ConsultationIdempotencyTests(TestCase):
     def test_unaccepted_mail_keeps_reference_and_does_not_resend_on_retry(self):
         with patch.object(EmailMultiAlternatives, 'send', side_effect=[1, RuntimeError('Graph offline')]):
             first = self.submit()
-        self.assertEqual(first.status_code, 202)
+        self.assert_receipt(first, 202, False)
         reference = first.json()['reference']
         retry = self.submit()
-        self.assertEqual(retry.status_code, 202)
+        self.assert_receipt(retry, 202, True)
         self.assertEqual(retry.json()['reference'], reference)
         self.assertEqual(ConsultationRequest.objects.count(), 1)
         # Original applicant notification was already accepted and is not
@@ -89,6 +103,6 @@ class ConsultationIdempotencyTests(TestCase):
         legacy = dict(self.data)
         legacy.pop('idempotency_key')
         response = self.client.post(self.URL, legacy, content_type='application/json')
-        self.assertEqual(response.status_code, 201)
+        self.assert_receipt(response, 201, False)
         self.assertEqual(ConsultationRequest.objects.count(), 1)
         self.assertEqual(ConsultationIdempotencyRecord.objects.count(), 0)

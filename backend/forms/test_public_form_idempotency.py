@@ -57,7 +57,15 @@ class PublicFormIdempotencyTests(TestCase):
 
     def assert_saved(self, response, code=201):
         self.assertEqual(response.status_code, code, response.content)
+        self.assertEqual(set(response.data), {
+            'reference', 'notifications_sent', 'message', 'already_processed',
+        })
+        self.assertIs(type(response.data['reference']), int)
         self.assertGreater(response.data['reference'], 0)
+        self.assertIs(response.data['notifications_sent'], code == 201)
+        self.assertIs(type(response.data['already_processed']), bool)
+        self.assertIsInstance(response.data['message'], str)
+        self.assertTrue(response.data['message'].strip())
         return response.data['reference']
 
     def test_all_twelve_form_endpoints_replay_same_reference_and_do_not_send_email(self):
@@ -99,6 +107,7 @@ class PublicFormIdempotencyTests(TestCase):
                 key = uuid4()
                 first = self.post(path, payload, key, fmt)
                 reference = self.assert_saved(first)
+                self.assertIs(first.data['already_processed'], False)
                 self.assertEqual(len(mail.outbox), email_count)
                 second = self.post(path, dict(reversed(list(payload.items()))), key, fmt)
                 self.assertEqual(self.assert_saved(second), reference)
@@ -136,8 +145,10 @@ class PublicFormIdempotencyTests(TestCase):
             first = self.post('/investor-registration', INVESTOR, key)
             reference = self.assert_saved(first, 202)
             self.assertFalse(first.data['notifications_sent'])
+            self.assertIs(first.data['already_processed'], False)
             second = self.post('/investor-registration', INVESTOR, key)
             self.assertEqual(self.assert_saved(second, 202), reference)
+            self.assertIs(second.data['already_processed'], True)
             self.assertEqual(sender.call_count, 2)
         # An administrator may still explicitly retry a failed role, as before.
         entry = models.InvestorRegistration.objects.get(pk=reference)
@@ -191,8 +202,10 @@ class PublicFormIdempotencyTests(TestCase):
         self.assertEqual(len(mail.outbox), 2)
 
     def test_legacy_client_without_key_retains_existing_behavior(self):
-        self.assert_saved(self.post('/investor-registration', INVESTOR))
-        self.assert_saved(self.post('/investor-registration', INVESTOR))
+        for _ in range(2):
+            response = self.post('/investor-registration', INVESTOR)
+            self.assert_saved(response)
+            self.assertIs(response.data['already_processed'], False)
         self.assertEqual(models.InvestorRegistration.objects.count(), 2)
         self.assertFalse(PublicFormIdempotencyRecord.objects.exists())
 

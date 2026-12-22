@@ -109,6 +109,6 @@ def notifications_accepted(instance):
 
 
 def mark_replay(response, created):
-    if not created:
-        response.data['already_processed'] = True
+    """Expose the same boolean receipt field for new submissions and replays."""
+    response.data['already_processed'] = not created
     return response
