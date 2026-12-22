@@ -65,7 +65,7 @@ export default function SmallReservationFormClient({ lang, translations, subject
       first_name: values.firstName.trim(),
       last_name: values.lastName.trim(),
       email: values.email.trim(),
-      phone_number: values.phoneNumber.trim(),
+      phone_number: values.phoneNumber,
       language: locale,
     };
     try {

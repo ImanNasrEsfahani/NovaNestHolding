@@ -38,7 +38,7 @@ export default function AffiliateContactForm({ affiliateName, affiliateSlug, lab
     const base = (process.env.NEXT_PUBLIC_DJANGO_HOST_URL || 'https://back.novanestholding.com').replace(/\/+$/, '');
     const payload = {
       first_name: form.firstName.trim(), last_name: form.lastName.trim(),
-      email: form.email.trim(), phone_number: form.phoneNumber.trim(),
+      email: form.email.trim(), phone_number: form.phoneNumber,
       message: form.message.trim(), language,
     };
     try {

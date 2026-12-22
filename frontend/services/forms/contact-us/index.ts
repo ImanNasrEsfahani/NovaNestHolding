@@ -10,7 +10,7 @@ export async function submitContactForm(sendFormData: FormData, lang: string = '
   payload.append('lastName', lastName);
   payload.append('name', [firstName, lastName].filter(Boolean).join(' '));
   payload.append('email', String(sendFormData.get('email') ?? '').trim());
-  payload.append('number', String(sendFormData.get('phoneNumber') ?? '').trim());
+  payload.append('number', String(sendFormData.get('phoneNumber') ?? ''));
   payload.append('subject', 'Contact Us');
   payload.append('message', String(sendFormData.get('message') ?? '').trim());
   payload.append('language', lang === 'fa' ? 'fa' : 'en');

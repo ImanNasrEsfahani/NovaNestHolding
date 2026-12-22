@@ -10,6 +10,7 @@ from rest_framework.response import Response
 from .throttles import PublicFormThrottle
 from rest_framework.views import APIView
 
+from .phone_fields import PhoneTextField
 from .models import (JoinOurTeamApplication, MentorRegistration,
                      TraineeRegistration, ProfileContact, WorkWithUsRegistration)
 from .registration_notifications import notify_registration
@@ -24,7 +25,7 @@ class PublicFormSerializer(serializers.ModelSerializer):
     firstName = serializers.CharField(max_length=150, trim_whitespace=True)
     lastName = serializers.CharField(max_length=150, trim_whitespace=True)
     email = serializers.EmailField()
-    phoneNumber = serializers.CharField(max_length=50, trim_whitespace=True)
+    phoneNumber = PhoneTextField()
     language = serializers.ChoiceField(choices=('en', 'fa'), required=False,
                                        default='en', write_only=True)
 
@@ -91,7 +92,8 @@ class WorkWithUsSerializer(serializers.ModelSerializer):
     your_first_name = serializers.CharField(max_length=150, trim_whitespace=True)
     your_last_name = serializers.CharField(max_length=150, trim_whitespace=True)
     email = serializers.EmailField()
-    phone_number = serializers.CharField(max_length=50, trim_whitespace=True)
+    phone_number = PhoneTextField()
+    phoneNumber = PhoneTextField(required=False, allow_blank=True)
     cvFile = serializers.FileField(required=False, allow_null=True)
     language = serializers.ChoiceField(choices=('en', 'fa'), required=False,
                                        default='en', write_only=True)

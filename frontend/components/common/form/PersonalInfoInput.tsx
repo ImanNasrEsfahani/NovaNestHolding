@@ -169,9 +169,8 @@ export default function PersonalInfoInput({
             register={register}
             errors={errors}
             nameInput={nameInputs.phoneNumber}
-            type="text"
+            type="tel"
             required={translations.phoneNumberRequired}
-            // patternValue="^\+?[1-9]\d{1,14}$"
             patternValue=""
             patternMessage={translations.phoneNumberErrorMessage}
             placeholder={translations.phoneNumberPlaceholder}

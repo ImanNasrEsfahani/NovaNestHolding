@@ -4,6 +4,7 @@ import logging
 from django.db import transaction
 from rest_framework import serializers
 
+from .phone_fields import PhoneTextField
 from .models import ContactUs, Entrepreneur, InvestorRegistration, PartnerMembership, StartUpsForm
 from submission_audit.models import ContactUsIdentity
 
@@ -19,7 +20,7 @@ class StartupFormSerializer(serializers.ModelSerializer):
     firstName = serializers.CharField(max_length=300, trim_whitespace=True)
     lastName = serializers.CharField(max_length=300, trim_whitespace=True)
     email = serializers.EmailField()
-    phoneNumber = serializers.CharField(max_length=50, trim_whitespace=True)
+    phoneNumber = PhoneTextField()
     startupType = serializers.CharField(max_length=100, trim_whitespace=True)
     language = serializers.ChoiceField(choices=('en', 'fa'), required=False,
                                        default='en', write_only=True)
@@ -45,7 +46,7 @@ class ContactUsSerializer(serializers.ModelSerializer):
     lastName = serializers.CharField(max_length=250, trim_whitespace=True,
                                      required=False, write_only=True)
     email = serializers.EmailField()
-    number = serializers.CharField(max_length=250, trim_whitespace=True)
+    number = PhoneTextField()
     message = serializers.CharField(trim_whitespace=True)
     subject = serializers.CharField(max_length=500, required=False, allow_blank=True)
     language = serializers.ChoiceField(choices=('en', 'fa'), required=False,
@@ -78,7 +79,7 @@ class PartnerMembershipSerializer(serializers.ModelSerializer):
     firstName = serializers.CharField(max_length=500, trim_whitespace=True)
     lastName = serializers.CharField(max_length=500, trim_whitespace=True)
     email = serializers.EmailField()
-    phoneNumber = serializers.CharField(max_length=50, trim_whitespace=True)
+    phoneNumber = PhoneTextField()
     language = serializers.ChoiceField(
         choices=('en', 'fa'), required=False, default='en', write_only=True,
     )
@@ -101,7 +102,7 @@ class InvestorRegistrationSerializer(serializers.ModelSerializer):
     firstName = serializers.CharField(max_length=500, trim_whitespace=True)
     lastName = serializers.CharField(max_length=500, trim_whitespace=True)
     email = serializers.EmailField()
-    phoneNumber = serializers.CharField(max_length=50, trim_whitespace=True)
+    phoneNumber = PhoneTextField()
     language = serializers.ChoiceField(choices=('en', 'fa'), required=False,
                                        default='en', write_only=True)
 

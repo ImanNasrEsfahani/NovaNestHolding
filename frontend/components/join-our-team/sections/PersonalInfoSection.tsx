@@ -165,10 +165,10 @@ export default function PersonalInfoSection({
             register={register}
             errors={errors}
             nameInput="phone_number"
-            type="text"
+            type="tel"
             label={translations.phoneNumber}
             required={translations.phoneNumberRequired}
-            patternValue="^[0-9]{11}$"
+            patternValue=""
             patternMessage={translations.phoneNumberErrorMessage}
             placeholder={translations.phoneNumberPlaceholder}
             className="input"

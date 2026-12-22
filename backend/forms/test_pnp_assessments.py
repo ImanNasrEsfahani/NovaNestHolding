@@ -129,7 +129,7 @@ class PnpAssessmentTests(TestCase):
             data.pop(field)
             result = self.client.post(self.URL, data, content_type='application/json')
             self.assertEqual(result.status_code, 400, result.content)
-        for invalid in ({'phone_number': '123'}, {'position': 'unknown'},
+        for invalid in ({'phone_number': ''}, {'position': 'unknown'},
                         {'industry_field': '   '}, {'language': 'de'},
                         {'email': 'not-an-email'}, {'idempotency_key': 'bad'}):
             self.assertEqual(self.submit(**invalid).status_code, 400)

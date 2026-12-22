@@ -41,7 +41,7 @@ export default function AffiliateApplicationForm(props: Props) {
       const payload = {
         ...values,
         ...(isPnp ? { full_name: values.full_name.trim(), email: values.email.trim() } : {}),
-        phone_number: values.phone_number.replace(/[\s()-]/g, ''),
+        phone_number: values.phone_number,
         traveled_to_canada: values.traveled_to_canada === 'true',
         visa_rejected: values.visa_rejected === 'true',
         industry_field: values.industry_field.trim(),
@@ -124,8 +124,7 @@ export default function AffiliateApplicationForm(props: Props) {
             <label htmlFor="aff-phone" className={labelClass}>{t.phone}<Required isFa={isFa} /></label>
             <input id="aff-phone" autoComplete="tel" type="tel" inputMode="tel" dir="ltr"
               placeholder={t.phonePlaceholder} className={fieldClass} aria-invalid={!!errors.phone_number}
-              {...register('phone_number', { required: t.phoneRequired,
-                validate: v => /^\+[1-9]\d{7,14}$/.test(v.replace(/[\s()-]/g, '')) || t.phoneInvalid })} />
+              {...register('phone_number', { required: t.phoneRequired })} />
             <FieldError id="phone_number-error" text={errors.phone_number?.message} />
           </div>
           <div>

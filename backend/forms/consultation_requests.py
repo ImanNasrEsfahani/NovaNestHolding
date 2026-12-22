@@ -25,6 +25,7 @@ from rest_framework.views import APIView
 
 from submission_audit.models import ConsultationIdempotencyRecord
 from .email_service import render_standard_email
+from .phone_fields import PhoneTextField
 from .models import ConsultationRequest
 
 logger = logging.getLogger(__name__)
@@ -43,7 +44,7 @@ class ConsultationRequestSerializer(serializers.Serializer):
     first_name = serializers.CharField(max_length=150, trim_whitespace=True)
     last_name = serializers.CharField(max_length=150, trim_whitespace=True)
     email = serializers.EmailField(max_length=254)
-    phone_number = serializers.CharField(max_length=50, trim_whitespace=True)
+    phone_number = PhoneTextField()
     language = serializers.ChoiceField(choices=('en', 'fa'), default='en', required=False)
     # Optional for older clients. A UUID stabilizes retries after timeouts.
     idempotency_key = serializers.UUIDField(required=False, write_only=True)

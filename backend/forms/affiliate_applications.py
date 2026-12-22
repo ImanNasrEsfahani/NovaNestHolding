@@ -23,6 +23,7 @@ from .throttles import PublicFormThrottle
 from rest_framework.views import APIView
 
 from .email_service import render_standard_email
+from .phone_fields import PhoneTextField
 from .models import AffiliateApplication
 from .idempotency import save_once, notifications_accepted, mark_replay
 
@@ -52,10 +53,7 @@ def resolve_affiliate(slug):
 
 class AffiliateApplicationSerializer(serializers.Serializer):
     full_name = serializers.CharField(max_length=180, trim_whitespace=True)
-    phone_number = serializers.RegexField(
-        r'^\+[1-9]\d{7,14}$', max_length=16,
-        error_messages={'invalid': 'Use international format, e.g. +14165550123.'},
-    )
+    phone_number = PhoneTextField()
     email = serializers.EmailField(max_length=254)
     position = serializers.ChoiceField(choices=AffiliateApplication.POSITION_CHOICES)
     years_of_experience = serializers.ChoiceField(choices=AffiliateApplication.EXPERIENCE_CHOICES)
