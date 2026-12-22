@@ -40,11 +40,7 @@ services:
       DB_PASSWORD: ${DB_PASSWORD:-change-this-database-password}
       DB_HOST: db
       DB_PORT: 3306
-      # Microsoft Graph OAuth2 app-only: no SMTP basic credentials.
-      MS365_TENANT_ID: ${MS365_TENANT_ID:-}
-      MS365_CLIENT_ID: ${MS365_CLIENT_ID:-}
-      MS365_CLIENT_SECRET: ${MS365_CLIENT_SECRET:-}
-      MS365_SENDER_EMAIL: ${MS365_SENDER_EMAIL:-}
+      # Google Workspace relay uses the server public IP and STARTTLS.
       # Legacy setting name; the only company mailbox is on novanestholding.com.
       MAILGUN_ADMIN_RECIPIENTS: ${MAILGUN_ADMIN_RECIPIENTS:-info@novanestholding.com}
       AFFILIATE_APPLICATION_ADMIN_EMAILS: ${AFFILIATE_APPLICATION_ADMIN_EMAILS:-info@novanestholding.com}

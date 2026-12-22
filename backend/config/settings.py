@@ -4,14 +4,17 @@ import os
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# All transactional mail, including Affiliate notifications, is sent by
-# Microsoft Graph OAuth2. SMTP basic passwords and Brevo are not used.
-EMAIL_BACKEND = 'forms.microsoft365.Microsoft365EmailBackend'
-MS365_TENANT_ID = os.getenv('MS365_TENANT_ID', '').strip()
-MS365_CLIENT_ID = os.getenv('MS365_CLIENT_ID', '').strip()
-MS365_CLIENT_SECRET = os.getenv('MS365_CLIENT_SECRET', '').strip()
-MS365_SENDER_EMAIL = os.getenv('MS365_SENDER_EMAIL', '').strip()
-DEFAULT_FROM_EMAIL = MS365_SENDER_EMAIL
+# Google Workspace SMTP relay: IP allowlist, mandatory STARTTLS, no password.
+EMAIL_BACKEND = 'forms.google_workspace.GoogleWorkspaceEmailBackend'
+EMAIL_HOST = 'smtp-relay.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_USE_SSL = False
+EMAIL_HOST_USER = ''
+EMAIL_HOST_PASSWORD = ''
+EMAIL_TIMEOUT = 30
+DEFAULT_FROM_EMAIL = 'info@novanestholding.com'
+SERVER_EMAIL = DEFAULT_FROM_EMAIL
 
 # Legacy variable name retained for backwards compatibility. The retired
 # novanestventure.com mailbox is NEVER a recipient, including when a server's

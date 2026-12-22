@@ -1,7 +1,7 @@
 """One presentation layer for every NovaNest Holding transactional email.
 
 All backend email flows render the same Django template: default_email.html.
-Keep SMTP/Mailgun transport separate from the email's appearance.
+Keep SMTP transport separate from the email's appearance.
 """
 from __future__ import annotations
 
@@ -65,7 +65,7 @@ def send_branded_email(
     preheader: str = '',
     from_email: Optional[str] = None,
 ) -> bool:
-    """Send HTML + plain text via the configured Microsoft 365 Graph backend."""
+    """Send HTML + plain text via the configured Google Workspace SMTP relay."""
     plain, html = render_standard_email(
         title=title, intro=intro, message=message, rows=rows,
         note=note, language=language, preheader=preheader,
