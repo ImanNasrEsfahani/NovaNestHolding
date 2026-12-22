@@ -107,13 +107,19 @@ class Entrepreneur(models.Model):
   firstName=models.CharField(max_length=500,blank=True)
   lastName=models.CharField(max_length=500,blank=True)
   email=models.EmailField(blank=True)
-  birthDate=models.DateField(blank=True)
+  birthDate=models.DateField(blank=True,null=True)
   countryOfResidence=models.CharField(max_length=500,blank=True)
   provinceOfResidence=models.CharField(max_length=500,blank=True)
   companyName=models.CharField(max_length=500,blank=True)
   investmentCeiling=models.CharField(max_length=500,blank=True)
   preferredAreas=models.CharField(max_length=500,blank=True)
   howDidYouKnowUs=models.CharField(max_length=500,blank=True)
+  submission_language=models.CharField(max_length=2,choices=[('en','English'),('fa','Persian')],default='en',blank=True)
+  applicant_notified=models.BooleanField(default=False)
+  admin_notified=models.BooleanField(default=False)
+  notification_error=models.CharField(max_length=200,blank=True)
+  # NULL identifies historical records whose original creation time is unknown.
+  createdAt=models.DateTimeField(auto_now_add=True,null=True)
 
 class AffiliateApplication(models.Model):
   EDUCATION_CHOICES = [('high_school','High school'), ('bachelor','Bachelor'), ('master','Master'), ('phd','PhD')]

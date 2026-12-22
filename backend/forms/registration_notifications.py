@@ -99,10 +99,13 @@ INVESTOR_FA_LABELS = {
 }
 
 
-def investor_email_content(instance, role):
+def investor_email_content(instance, role, kind='Investor Registration'):
     """Return concise role-specific wording and every nonempty saved input."""
     if role not in ('admin', 'applicant'):
-        raise ValueError('Unknown investor registration email role')
+        raise ValueError('Unknown registration email role')
+    entrepreneur = kind == 'Entrepreneur Registration'
+    noun = 'entrepreneur' if entrepreneur else 'investor'
+    noun_fa = 'کارآفرین' if entrepreneur else 'سرمایه‌گذار'
     reference = f'#{instance.pk}'
     language = 'fa' if instance.submission_language == 'fa' else 'en'
     fa = language == 'fa'
@@ -114,25 +117,25 @@ def investor_email_content(instance, role):
     ]
     if role == 'admin':
         if fa:
-            subject = f'[NovaNest Holding] درخواست جدید ثبت سرمایه‌گذار {reference}'
-            title = 'ثبت‌نام جدید سرمایه‌گذار'
-            intro = 'یک ثبت‌نام سرمایه‌گذار دریافت شد. مشخصات ثبت‌شده در ادامه آمده است.'
+            subject = f'[NovaNest Holding] درخواست جدید ثبت {noun_fa} {reference}'
+            title = f'ثبت‌نام جدید {noun_fa}'
+            intro = f'یک ثبت‌نام {noun_fa} دریافت شد. مشخصات ثبت‌شده در ادامه آمده است.'
             note = 'فقط برای بررسی داخلی.'
         else:
-            subject = f'[NovaNest Holding] New investor registration {reference}'
-            title = 'New investor registration'
-            intro = 'A new investor registration was received. Submitted details follow.'
+            subject = f'[NovaNest Holding] New {noun} registration {reference}'
+            title = f'New {noun} registration'
+            intro = f'A new {noun} registration was received. Submitted details follow.'
             note = 'For internal review only.'
         reply_to = [instance.email]
     else:
         if fa:
-            subject = f'نووانست هلدینگ | تأیید دریافت ثبت‌نام سرمایه‌گذار {reference}'
-            title = 'ثبت‌نام سرمایه‌گذار دریافت شد'
+            subject = f'نووانست هلدینگ | تأیید دریافت ثبت‌نام {noun_fa} {reference}'
+            title = f'ثبت‌نام {noun_fa} دریافت شد'
             intro = f'{full_name} گرامی، درخواست شما با شماره پیگیری {reference} ثبت شد و بررسی خواهد شد.'
             note = 'این پیام صرفاً تأیید دریافت درخواست است و به معنی تأیید نهایی نیست.'
         else:
-            subject = f'NovaNest Holding | Investor registration received {reference}'
-            title = 'Investor registration received'
+            subject = f'NovaNest Holding | {noun.capitalize()} registration received {reference}'
+            title = f'{noun.capitalize()} registration received'
             intro = f'Dear {full_name}, we received your registration ({reference}) and will review it.'
             note = 'This confirms receipt only, not approval.'
         reply_to = ['info@novanestholding.com']
@@ -181,10 +184,10 @@ def build_registration_email(instance, kind, role, recipients):
         note = 'This confirms receipt only, not acceptance or an appointment booking.'
         language = 'en'
         reply_to = ['info@novanestholding.com']
-    # Scope this wording change to the Investor Registration form. All other
-    # public forms keep the existing email content and recipient behaviour.
-    if kind == 'Investor Registration':
-        subject, title, intro, note, language, reply_to, rows = investor_email_content(instance, role)
+    # Investor and Entrepreneur registrations share localized, role-specific copy.
+    # Other public forms retain their existing email content and recipients.
+    if kind in ('Investor Registration', 'Entrepreneur Registration'):
+        subject, title, intro, note, language, reply_to, rows = investor_email_content(instance, role, kind)
     else:
         rows = registration_rows(instance)
     plain, html = render_standard_email(title=title, intro=intro, rows=rows,
@@ -210,6 +213,21 @@ def build_registration_email(instance, kind, role, recipients):
 
 
 def notify_registration(instance, kind):
+    if kind == 'Entrepreneur Registration':
+        # Serialize retries for this form only; refresh flags under the row lock.
+        # The API has already persisted the submission before entering this block.
+        from django.db import transaction
+        with transaction.atomic():
+            current = type(instance).objects.select_for_update().get(pk=instance.pk)
+            if current.createdAt is None:
+                return False  # Historical records must never trigger mail.
+            result = _notify_registration(current, kind)
+            instance.refresh_from_db()
+            return result
+    return _notify_registration(instance, kind)
+
+
+def _notify_registration(instance, kind):
     try:
         administrators = admin_recipients()
     except Exception:

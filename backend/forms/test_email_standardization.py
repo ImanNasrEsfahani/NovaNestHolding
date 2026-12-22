@@ -72,26 +72,17 @@ class RegistrationSerializerEmailTests(TestCase):
             companyName='Demo Company', pk=3,
         )
 
-    def test_investor_and_affiliate_serializers_save_without_sending(self):
+    def test_registration_serializers_save_without_sending(self):
         """The API views, not the serializers, send independently tracked emails."""
-        for serializer_class in (PartnerMembershipSerializer, InvestorRegistrationSerializer):
+        for serializer_class in (PartnerMembershipSerializer, InvestorRegistrationSerializer, EntrepreneurSerializer):
             with self.subTest(serializer=serializer_class.__name__):
                 with patch('rest_framework.serializers.ModelSerializer.create', return_value=self.example) as saved:
-                    with patch('forms.serializers.send_branded_email') as sender:
+                    with patch('django.core.mail.EmailMultiAlternatives.send') as sender:
                         instance = serializer_class().create({'language': 'fa'})
                         self.assertIs(instance, self.example)
                         self.assertEqual(saved.call_count, 1)
                         self.assertEqual(saved.call_args.args[0]['submission_language'], 'fa')
                         sender.assert_not_called()
-
-    def test_entrepreneur_still_uses_shared_sender(self):
-        with patch('rest_framework.serializers.ModelSerializer.create', return_value=self.example):
-            with patch('forms.serializers.send_branded_email', return_value=True) as sender:
-                EntrepreneurSerializer().create({})
-                sender.assert_called_once()
-                self.assertTrue(sender.call_args.kwargs['subject'])
-                self.assertTrue(sender.call_args.kwargs['title'])
-                self.assertNotIn('html', sender.call_args.kwargs)
 
     def test_contact_serializer_uses_dual_recipient_notifier(self):
         with patch('rest_framework.serializers.ModelSerializer.create', return_value=self.example):

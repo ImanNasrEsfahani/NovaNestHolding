@@ -4,7 +4,6 @@ import logging
 from django.db import transaction
 from rest_framework import serializers
 
-from .email_service import send_branded_email
 from .contact_us_notifications import notify_contact_us
 from .startup_validation_notifications import notify_startup_validation
 from .models import ContactUs, Entrepreneur, InvestorRegistration, PartnerMembership, StartUpsForm
@@ -123,21 +122,19 @@ class InvestorRegistrationSerializer(serializers.ModelSerializer):
 
 
 class EntrepreneurSerializer(serializers.ModelSerializer):
+    """Save the registration before the view attempts either notification."""
+    firstName = serializers.CharField(max_length=500, trim_whitespace=True)
+    lastName = serializers.CharField(max_length=500, trim_whitespace=True)
+    email = serializers.EmailField()
+    language = serializers.ChoiceField(choices=('en', 'fa'), required=False,
+                                       default='en', write_only=True)
+
     class Meta:
         model = Entrepreneur
         fields = '__all__'
-        read_only_fields = ['id', 'createdAt']
+        read_only_fields = ['id', 'createdAt', 'submission_language',
+                            'applicant_notified', 'admin_notified', 'notification_error']
 
     def create(self, validated_data):
-        instance = super().create(validated_data)
-        send_branded_email(
-            instance.email,
-            subject='Thank you for registering as an entrepreneur',
-            title='Entrepreneur registration received',
-            intro=f'Hello {instance.firstName}, thank you for registering as an entrepreneur with NovaNest Holding.',
-            message='Our team will review your registration and follow up when appropriate.',
-            rows=[('Applicant', f'{instance.firstName} {instance.lastName}'.strip()),
-                  ('Email', instance.email), ('Company', instance.companyName)],
-            note='This message confirms receipt of your registration, not approval.',
-        )
-        return instance
+        language = validated_data.pop('language', 'en')
+        return super().create({**validated_data, 'submission_language': language})

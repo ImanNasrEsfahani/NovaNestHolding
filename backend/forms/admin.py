@@ -1,6 +1,6 @@
 from django.contrib import admin
 from .models import InvestorRegistration, StartUpsForm, PartnerMembership, ContactUs, AffiliateApplication, AffiliateInquiry, ConsultationRequest
-from .models import PnpAssessment
+from .models import PnpAssessment, Entrepreneur
 from .pnp_assessments import notify_assessment
 from .affiliate_applications import notify_application
 from .affiliate_inquiries import notify_inquiry
@@ -174,3 +174,25 @@ class PnpAssessmentAdmin(admin.ModelAdmin):
             return
         complete = sum(1 for item in queryset if notify_assessment(item))
         self.message_user(request, f'Both emails accepted for {complete} of {queryset.count()} selected PNP assessments.')
+
+
+@admin.register(Entrepreneur)
+class EntrepreneurAdmin(admin.ModelAdmin):
+    list_display = ('id', 'createdAt', 'firstName', 'lastName', 'email',
+                    'submission_language', 'applicant_notified', 'admin_notified')
+    list_filter = ('submission_language', 'applicant_notified', 'admin_notified', 'createdAt')
+    search_fields = ('firstName', 'lastName', 'email', 'companyName')
+    readonly_fields = [field.name for field in Entrepreneur._meta.fields]
+    actions = ['retry_pending_emails']
+
+    def has_add_permission(self, request):
+        return False
+
+    @admin.action(description='Retry pending Entrepreneur Registration emails (new records only)')
+    def retry_pending_emails(self, request, queryset):
+        if not self.has_change_permission(request):
+            return
+        eligible = queryset.filter(createdAt__isnull=False)
+        skipped = queryset.count() - eligible.count()
+        complete = sum(1 for entry in eligible if notify_registration(entry, 'Entrepreneur Registration'))
+        self.message_user(request, f'Both emails accepted for {complete} of {eligible.count()} eligible registrations; {skipped} historical records skipped.')

@@ -99,7 +99,24 @@ class InvestorRegistrationView(CreateAPIView):
 class EntrepreneurView(CreateAPIView):
     queryset = Entrepreneur.objects.all()
     serializer_class = EntrepreneurSerializer
-    http_method_names = ['post']
+    throttle_classes = [RegistrationThrottle]
+    http_method_names = ['post', 'options']
+
+    def create(self, request, *args, **kwargs):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        self.perform_create(serializer)
+        entry = serializer.instance
+        delivered = notify_registration(entry, 'Entrepreneur Registration')
+        if entry.submission_language == 'fa':
+            message = ('ثبت‌نام کارآفرین ذخیره شد.' if delivered else
+                       'ثبت‌نام ذخیره شد؛ ارسال برخی ایمیل‌ها در انتظار است. دوباره ثبت نکنید.')
+        else:
+            message = ('Entrepreneur registration saved.' if delivered else
+                       'Entrepreneur registration saved; some notifications pending. Do not resubmit.')
+        return Response({'reference': entry.pk, 'notifications_sent': delivered,
+                         'message': message},
+                        status=status.HTTP_201_CREATED if delivered else status.HTTP_202_ACCEPTED)
 
 # csrf token 
 class CSRFTokenView(APIView):
