@@ -22,6 +22,7 @@ from rest_framework.views import APIView
 
 from .email_service import render_standard_email
 from .models import AffiliateApplication
+from .idempotency import save_once, notifications_accepted, mark_replay
 
 logger = logging.getLogger(__name__)
 SLUG_RE = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
@@ -279,16 +280,19 @@ class AffiliateApplicationView(APIView):
         serializer.is_valid(raise_exception=True)
         values = dict(serializer.validated_data)
         language = values.pop('language', 'en')
-        application = AffiliateApplication.objects.create(
-            affiliate_slug=affiliate['slug'], affiliate_name=affiliate['name'],
-            partner_primary_email=affiliate['primary_email'],
-            submission_language=language, **values,
+        application, created = save_once(
+            request, AffiliateApplication, {**values, 'language': language},
+            lambda: AffiliateApplication.objects.create(
+                affiliate_slug=affiliate['slug'], affiliate_name=affiliate['name'],
+                partner_primary_email=affiliate['primary_email'],
+                submission_language=language, **values,
+            ), target=affiliate['slug'],
         )
-        delivered = notify_application(application)
+        delivered = notify_application(application) if created else notifications_accepted(application)
         # Keep the valid application even if email delivery fails; never prompt resubmission.
-        return Response({
+        return mark_replay(Response({
             'reference': application.pk,
             'message': ('Application received. Notifications sent.' if delivered
                         else 'Application received. Email notifications are pending; please do not submit again.'),
             'notifications_sent': delivered,
-        }, status=status.HTTP_201_CREATED if delivered else status.HTTP_202_ACCEPTED)
+        }, status=status.HTTP_201_CREATED if delivered else status.HTTP_202_ACCEPTED), created)

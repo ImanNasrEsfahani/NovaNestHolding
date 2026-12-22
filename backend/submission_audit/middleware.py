@@ -86,7 +86,9 @@ class SubmissionAuditMiddleware:
                 return response
             form_key = path.strip('/').split('/')[0]
             context = parse_context(request)
-            SubmissionAudit.objects.update_or_create(
+            persist = (SubmissionAudit.objects.get_or_create if data.get('already_processed')
+                       else SubmissionAudit.objects.update_or_create)
+            persist(
                 form_key=form_key, record_id=reference,
                 defaults=context,
             )

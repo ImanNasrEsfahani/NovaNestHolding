@@ -74,7 +74,7 @@ class RegistrationSerializerEmailTests(TestCase):
 
     def test_registration_serializers_save_without_sending(self):
         """The API views, not the serializers, send independently tracked emails."""
-        for serializer_class in (PartnerMembershipSerializer, InvestorRegistrationSerializer, EntrepreneurSerializer):
+        for serializer_class in (PartnerMembershipSerializer, InvestorRegistrationSerializer, EntrepreneurSerializer, StartupFormSerializer, ContactUsSerializer):
             with self.subTest(serializer=serializer_class.__name__):
                 with patch('rest_framework.serializers.ModelSerializer.create', return_value=self.example) as saved:
                     with patch('django.core.mail.EmailMultiAlternatives.send') as sender:
@@ -84,14 +84,3 @@ class RegistrationSerializerEmailTests(TestCase):
                         self.assertEqual(saved.call_args.args[0]['submission_language'], 'fa')
                         sender.assert_not_called()
 
-    def test_contact_serializer_uses_dual_recipient_notifier(self):
-        with patch('rest_framework.serializers.ModelSerializer.create', return_value=self.example):
-            with patch('forms.serializers.notify_contact_us', return_value=True) as notifier:
-                ContactUsSerializer().create({'language': 'en', 'subject': 'Contact Us'})
-                notifier.assert_called_once_with(self.example)
-
-    def test_startup_serializer_uses_dual_recipient_notifier(self):
-        with patch('rest_framework.serializers.ModelSerializer.create', return_value=self.example):
-            with patch('forms.serializers.notify_startup_validation', return_value=True) as notifier:
-                StartupFormSerializer().create({'language': 'fa'})
-                notifier.assert_called_once_with(self.example)

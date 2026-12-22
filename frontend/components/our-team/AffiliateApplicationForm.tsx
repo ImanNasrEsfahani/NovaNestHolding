@@ -1,9 +1,10 @@
 'use client';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { en, fa } from './AffiliateApplicationTranslations';
 import { UnifiedFormSubmit, UnifiedFormStatus } from '@/components/common/form/UnifiedFormSubmit';
 import { submissionContextHeader } from '@/utils/formContext';
+import { prepareFormRetry } from '@/utils/formIdempotency';
 
 type Answers = {
   full_name: string; phone_number: string; email: string; position: string;
@@ -26,8 +27,6 @@ export default function AffiliateApplicationForm(props: Props) {
   const isFa = props.lang === 'fa';
   const t = isFa ? fa : en;
   const isPnp = props.variant === 'pnp';
-  // Keep the same retry key for the same PNP payload until a receipt arrives.
-  const retry = useRef<{ payload: string; key: string } | null>(null);
   const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm<Answers>({
     mode: 'onBlur', reValidateMode: 'onChange', shouldFocusError: true,
     defaultValues: { position: '', years_of_experience: '', industry_field: '', assets_range: '',
@@ -48,21 +47,17 @@ export default function AffiliateApplicationForm(props: Props) {
         industry_field: values.industry_field.trim(),
         language: isFa ? 'fa' : 'en',
       };
-      let endpoint: string;
-      let body = JSON.stringify(payload);
-      if (props.variant === 'pnp') {
-        endpoint = '/pnp-assessments';
-        if (retry.current?.payload !== body) {
-          retry.current = { payload: body, key: crypto.randomUUID() };
-        }
-        body = JSON.stringify({ ...payload, idempotency_key: retry.current.key });
-      } else {
-        endpoint = `/affiliate-applications/${encodeURIComponent(props.slug)}`;
-      }
+      const endpoint = props.variant === 'pnp'
+        ? '/pnp-assessments' : `/affiliate-applications/${encodeURIComponent(props.slug)}`;
+      const retry = await prepareFormRetry(endpoint, payload);
+      // Preserve the existing required body UUID for PNP; affiliate uses a header.
+      const body = JSON.stringify(props.variant === 'pnp'
+        ? { ...payload, idempotency_key: retry.key } : payload);
       const context = submissionContextHeader();
       const response = await fetch(`${base}${endpoint}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json',
+          ...(props.variant === 'pnp' ? {} : { 'Idempotency-Key': retry.key }),
           ...(context ? { 'X-Submission-Context': context } : {}) },
         body,
       });
@@ -73,7 +68,7 @@ export default function AffiliateApplicationForm(props: Props) {
         throw new Error(t.unable);
       }
       reset();
-      retry.current = null;
+      retry.confirm(response.status, data);
       const pending = response.status === 202 || data.notifications_sent !== true;
       if (props.variant === 'pnp') {
         const reference = `#PNP-${data.reference}`;

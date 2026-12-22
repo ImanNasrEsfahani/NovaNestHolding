@@ -9,7 +9,7 @@ from submission_audit.models import ContactUsIdentity
 
 
 class ContactUsIdentityTests(TestCase):
-    @patch('forms.serializers.notify_contact_us', return_value=False)
+    @patch('forms.views.notify_contact_us', return_value=False)
     def test_name_components_and_ui_language_are_saved(self, _send):
         response = self.client.post(reverse('forms:contactus-form'), {
             'firstName': 'Nadia', 'lastName': 'Rostami',
@@ -24,7 +24,7 @@ class ContactUsIdentityTests(TestCase):
         self.assertEqual(identity.first_name, 'Nadia')
         self.assertEqual(identity.last_name, 'Rostami')
 
-    @patch('forms.serializers.notify_contact_us', return_value=False)
+    @patch('forms.views.notify_contact_us', return_value=False)
     def test_existing_legacy_clients_remain_compatible(self, _send):
         response = self.client.post(reverse('forms:contactus-form'), {
             'name': 'Old Customer', 'email': 'old@example.org',

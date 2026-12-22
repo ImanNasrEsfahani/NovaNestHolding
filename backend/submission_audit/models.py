@@ -60,3 +60,22 @@ class ConsultationIdempotencyRecord(models.Model):
 
     def __str__(self):
         return f'Consultation request #{self.consultation_id}'
+
+
+class PublicFormIdempotencyRecord(models.Model):
+    """Atomic key-to-reference mapping for public forms without native keys.
+
+    Keys are scoped by the server-owned model label, not by a client URL.
+    No submitted PII or file contents are duplicated into this table. A mapping
+    survives deletion of the submission, preventing accidental recreation.
+    """
+    form_key = models.CharField(max_length=60, editable=False)
+    key = models.UUIDField(editable=False)
+    payload_digest = models.CharField(max_length=64, editable=False)
+    record_id = models.PositiveBigIntegerField(null=True, editable=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(
+            fields=['form_key', 'key'], name='unique_public_form_retry_key',
+        )]

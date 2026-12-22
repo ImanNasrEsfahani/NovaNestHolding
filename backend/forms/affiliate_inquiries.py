@@ -21,6 +21,7 @@ from rest_framework.views import APIView
 from .affiliate_applications import resolve_affiliate
 from .email_service import render_standard_email
 from .models import AffiliateInquiry
+from .idempotency import save_once, notifications_accepted, mark_replay
 
 logger = logging.getLogger(__name__)
 
@@ -178,15 +179,18 @@ class AffiliateInquiryView(APIView):
         serializer.is_valid(raise_exception=True)
         data = dict(serializer.validated_data)
         language = data.pop('language', 'en')
-        inquiry = AffiliateInquiry.objects.create(
-            affiliate_slug=affiliate['slug'], affiliate_name=affiliate['name'],
-            partner_primary_email=affiliate['primary_email'],
-            submission_language=language, **data,
+        inquiry, created = save_once(
+            request, AffiliateInquiry, {**data, 'language': language},
+            lambda: AffiliateInquiry.objects.create(
+                affiliate_slug=affiliate['slug'], affiliate_name=affiliate['name'],
+                partner_primary_email=affiliate['primary_email'],
+                submission_language=language, **data,
+            ), target=affiliate['slug'],
         )
-        all_sent = notify_inquiry(inquiry)
-        return Response({
+        all_sent = notify_inquiry(inquiry) if created else notifications_accepted(inquiry)
+        return mark_replay(Response({
             'reference': inquiry.pk,
             'notifications_sent': all_sent,
             'message': ('Inquiry received. Notifications sent.' if all_sent else
                         'Inquiry received. Some notifications are pending; please do not submit again.'),
-        }, status=status.HTTP_201_CREATED if all_sent else status.HTTP_202_ACCEPTED)
+        }, status=status.HTTP_201_CREATED if all_sent else status.HTTP_202_ACCEPTED), created)

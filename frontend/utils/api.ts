@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { submissionContextHeader } from '@/utils/formContext';
+import { prepareFormRetry, type FormRetry } from '@/utils/formIdempotency';
 
 // Keep the existing API origin, timeouts and rejection behavior.
 const baseURL = process.env.NEXT_PUBLIC_DJANGO_HOST_URL || 'https://back.novanestholding.com';
@@ -20,13 +21,21 @@ const publicFormPaths = new Set([
   'contactUs-form', 'small-reservation', 'investor-registration',
   'partner-membership', 'startups-form', 'join-as-mentor',
   'join-as-a-trainee', 'join-our-team', 'work-with-us', 'contact-profile',
+  'entrepreneur-form', 'entrepreuneur-form',
 ]);
+// Consultation already has a body UUID contract. Do not replace it with a header.
+const retries = new WeakMap<object, FormRetry>();
 apiClient.interceptors.request.use(
-  (config) => {
+  async (config) => {
     const path = (config.url || '').replace(/^\/+/, '').split('?')[0].replace(/\/+$/, '');
     if (config.method?.toLowerCase() === 'post' && publicFormPaths.has(path)) {
       const context = submissionContextHeader();
       if (context) config.headers.set('X-Submission-Context', context);
+      if (path !== 'small-reservation' && typeof window !== 'undefined' && !config.headers.has('Idempotency-Key')) {
+        const retry = await prepareFormRetry(path, config.data);
+        config.headers.set('Idempotency-Key', retry.key);
+        retries.set(config, retry);
+      }
     }
     return config;
   },
@@ -37,7 +46,10 @@ apiClient.interceptors.request.use(
 );
 
 apiClient.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    retries.get(response.config)?.confirm(response.status, response.data);
+    return response;
+  },
   (error) => {
     console.error('Response error:', {
       message: error.message,

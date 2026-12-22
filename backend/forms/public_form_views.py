@@ -13,6 +13,7 @@ from rest_framework.views import APIView
 from .models import (JoinOurTeamApplication, MentorRegistration,
                      TraineeRegistration, ProfileContact, WorkWithUsRegistration)
 from .registration_notifications import notify_registration
+from .idempotency import save_once, notifications_accepted, mark_replay
 
 
 class PublicFormsThrottle(AnonRateThrottle):
@@ -141,14 +142,14 @@ class PublicRegistrationView(APIView):
         serializer.is_valid(raise_exception=True)
         # Save before contacting Microsoft 365. A broken mail service is not
         # an unsuccessful registration and should not induce duplicate retries.
-        instance = serializer.save()
-        delivered = notify_registration(instance, self.email_kind)
-        return Response({
+        instance, created = save_once(request, serializer.Meta.model, serializer.validated_data, serializer.save)
+        delivered = notify_registration(instance, self.email_kind) if created else notifications_accepted(instance)
+        return mark_replay(Response({
             'reference': instance.pk,
             'notifications_sent': delivered,
             'message': ('Submission saved and both notifications accepted.' if delivered
                         else 'Submission saved; some emails are pending. Do not resubmit.'),
-        }, status=status.HTTP_201_CREATED if delivered else status.HTTP_202_ACCEPTED)
+        }, status=status.HTTP_201_CREATED if delivered else status.HTTP_202_ACCEPTED), created)
 
 
 class JoinOurTeamView(PublicRegistrationView):

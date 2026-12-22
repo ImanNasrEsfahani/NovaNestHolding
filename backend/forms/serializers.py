@@ -4,8 +4,6 @@ import logging
 from django.db import transaction
 from rest_framework import serializers
 
-from .contact_us_notifications import notify_contact_us
-from .startup_validation_notifications import notify_startup_validation
 from .models import ContactUs, Entrepreneur, InvestorRegistration, PartnerMembership, StartUpsForm
 from submission_audit.models import ContactUsIdentity
 
@@ -36,9 +34,7 @@ class StartupFormSerializer(serializers.ModelSerializer):
 
     def create(self, validated_data):
         language = validated_data.pop('language', 'en')
-        instance = super().create({**validated_data, 'submission_language': language})
-        notify_startup_validation(instance)
-        return instance
+        return super().create({**validated_data, 'submission_language': language})
 
 
 class ContactUsSerializer(serializers.ModelSerializer):
@@ -74,7 +70,6 @@ class ContactUsSerializer(serializers.ModelSerializer):
                 ContactUsIdentity.objects.create(
                     contact=instance, first_name=first_name, last_name=last_name,
                 )
-        notify_contact_us(instance)
         return instance
 
 

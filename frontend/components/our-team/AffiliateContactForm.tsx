@@ -6,6 +6,7 @@ import { UnifiedFormSubmit, UnifiedFormStatus } from '@/components/common/form/U
 import FormTitle from '@/components/common/form/FormTitle';
 import Input from '@/components/common/form/Input';
 import { submissionContextHeader } from '@/utils/formContext';
+import { prepareFormRetry } from '@/utils/formIdempotency';
 
 type Fields = { firstName: string; lastName: string; email: string; phoneNumber: string; message: string };
 type Labels = {
@@ -42,9 +43,12 @@ export default function AffiliateContactForm({ affiliateName, affiliateSlug, lab
     };
     try {
       const context = submissionContextHeader();
-      const response = await fetch(`${base}/affiliate-inquiries/${encodeURIComponent(affiliateSlug)}`, {
+      const endpoint = `/affiliate-inquiries/${encodeURIComponent(affiliateSlug)}`;
+      const retry = await prepareFormRetry(endpoint, payload);
+      const response = await fetch(`${base}${endpoint}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json',
+          'Idempotency-Key': retry.key,
           ...(context ? { 'X-Submission-Context': context } : {}) },
         body: JSON.stringify(payload),
       });
@@ -66,6 +70,7 @@ export default function AffiliateContactForm({ affiliateName, affiliateSlug, lab
       if (![201, 202].includes(response.status) || !Number.isInteger(data.reference) || data.reference <= 0) {
         throw new Error(labels.failedMessage);
       }
+      retry.confirm(response.status, data);
       reset();
       if (response.status === 202 || data.notifications_sent !== true) {
         setResult({ kind: 'pending', message: language === 'fa'
