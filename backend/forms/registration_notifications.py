@@ -213,13 +213,15 @@ def build_registration_email(instance, kind, role, recipients):
 
 
 def notify_registration(instance, kind):
-    if kind == 'Entrepreneur Registration':
-        # Serialize retries for this form only; refresh flags under the row lock.
+    if kind in ('Entrepreneur Registration', 'Join Our Team application',
+                'Mentor registration', 'Trainee registration',
+                'Profile contact inquiry', 'Work With Us application'):
+        # Serialize initial sends and retries; refresh flags under the row lock.
         # The API has already persisted the submission before entering this block.
         from django.db import transaction
         with transaction.atomic():
             current = type(instance).objects.select_for_update().get(pk=instance.pk)
-            if current.createdAt is None:
+            if kind == 'Entrepreneur Registration' and current.createdAt is None:
                 return False  # Historical records must never trigger mail.
             result = _notify_registration(current, kind)
             instance.refresh_from_db()

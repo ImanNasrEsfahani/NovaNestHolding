@@ -1,6 +1,9 @@
 from django.contrib import admin
+from django.db import transaction
 from .models import InvestorRegistration, StartUpsForm, PartnerMembership, ContactUs, AffiliateApplication, AffiliateInquiry, ConsultationRequest
 from .models import PnpAssessment, Entrepreneur
+from .models import (JoinOurTeamApplication, MentorRegistration, TraineeRegistration,
+                     ProfileContact, WorkWithUsRegistration)
 from .pnp_assessments import notify_assessment
 from .affiliate_applications import notify_application
 from .affiliate_inquiries import notify_inquiry
@@ -196,3 +199,85 @@ class EntrepreneurAdmin(admin.ModelAdmin):
         skipped = queryset.count() - eligible.count()
         complete = sum(1 for entry in eligible if notify_registration(entry, 'Entrepreneur Registration'))
         self.message_user(request, f'Both emails accepted for {complete} of {eligible.count()} eligible registrations; {skipped} historical records skipped.')
+
+
+class PublicRegistrationAdmin(admin.ModelAdmin):
+    """Inspect saved submissions and retry only outstanding notification roles."""
+    name_fields = ('firstName', 'lastName')
+    phone_field = 'phoneNumber'
+    notification_fields = ('applicant_notified', 'admin_notified')
+    email_kind = None
+    ordering = ('-created_at', '-pk')
+    actions = ['retry_pending_emails']
+
+    def get_list_display(self, request):
+        return ('id', 'created_at', *self.name_fields, 'email',
+                'submission_language', *self.notification_fields, 'notification_error')
+
+    def get_list_filter(self, request):
+        return ('submission_language', *self.notification_fields, 'created_at')
+
+    def get_search_fields(self, request):
+        return (*self.name_fields, 'email', self.phone_field, '=id')
+
+    def get_readonly_fields(self, request, obj=None):
+        return tuple(field.name for field in self.model._meta.fields)
+
+    def has_add_permission(self, request):
+        return False
+
+    @admin.action(permissions=['change'], description='Retry pending email notifications only')
+    def retry_pending_emails(self, request, queryset):
+        if not self.has_change_permission(request):
+            return
+        complete = pending = skipped = 0
+        for pk in queryset.values_list('pk', flat=True).iterator():
+            # Refresh under a row lock so concurrent admin retries cannot use
+            # stale notification flags. The existing service owns mail routing.
+            with transaction.atomic():
+                entry = self.model.objects.select_for_update().filter(pk=pk).first()
+                if entry is None or not self.has_change_permission(request, entry):
+                    skipped += 1
+                    continue
+                if all(getattr(entry, field) for field in self.notification_fields):
+                    skipped += 1
+                    continue
+                if notify_registration(entry, self.email_kind):
+                    complete += 1
+                else:
+                    pending += 1
+        self.message_user(request, f'Notifications complete: {complete}; still pending: {pending}; skipped: {skipped}.')
+
+
+@admin.register(JoinOurTeamApplication)
+class JoinOurTeamApplicationAdmin(PublicRegistrationAdmin):
+    email_kind = 'Join Our Team application'
+
+
+@admin.register(MentorRegistration)
+class MentorRegistrationAdmin(PublicRegistrationAdmin):
+    email_kind = 'Mentor registration'
+
+
+@admin.register(TraineeRegistration)
+class TraineeRegistrationAdmin(PublicRegistrationAdmin):
+    email_kind = 'Trainee registration'
+
+
+@admin.register(ProfileContact)
+class ProfileContactAdmin(PublicRegistrationAdmin):
+    email_kind = 'Profile contact inquiry'
+    notification_fields = (*PublicRegistrationAdmin.notification_fields, 'mentor_notified')
+
+    def get_list_display(self, request):
+        return (*super().get_list_display(request), 'profileSlug')
+
+    def get_search_fields(self, request):
+        return (*super().get_search_fields(request), 'profileSlug', 'subject')
+
+
+@admin.register(WorkWithUsRegistration)
+class WorkWithUsRegistrationAdmin(PublicRegistrationAdmin):
+    email_kind = 'Work With Us application'
+    name_fields = ('your_first_name', 'your_last_name')
+    phone_field = 'phone_number'
