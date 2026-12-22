@@ -146,4 +146,7 @@ MEDIA_URL = '/media/'
 
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': ['knox.auth.TokenAuthentication'],
+    # Public form views opt in explicitly; do not throttle unrelated account APIs.
+    # Individual existing scopes may override this default in this mapping.
+    'DEFAULT_THROTTLE_RATES': {'public_form': '20/hour'},
 }

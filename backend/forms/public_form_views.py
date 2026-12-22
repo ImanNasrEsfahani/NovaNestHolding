@@ -7,7 +7,7 @@ from rest_framework import serializers, status
 from rest_framework.parsers import FormParser, MultiPartParser
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
-from rest_framework.throttling import AnonRateThrottle
+from .throttles import PublicFormThrottle
 from rest_framework.views import APIView
 
 from .models import (JoinOurTeamApplication, MentorRegistration,
@@ -16,8 +16,8 @@ from .registration_notifications import notify_registration
 from .idempotency import save_once, notifications_accepted, mark_replay
 
 
-class PublicFormsThrottle(AnonRateThrottle):
-    rate = '20/hour'
+class PublicFormsThrottle(PublicFormThrottle):
+    scope = 'anon'
 
 
 class PublicFormSerializer(serializers.ModelSerializer):

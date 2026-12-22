@@ -6,6 +6,7 @@ from unittest.mock import patch
 
 from django.core import mail
 from django.core.mail.message import EmailMultiAlternatives
+from django.core.cache import cache
 from django.test import TestCase, override_settings
 
 from .contact_us_notifications import notify_contact_us
@@ -21,6 +22,8 @@ class ContactUsNotificationTests(TestCase):
     URL = '/contactUs-form'
 
     def setUp(self):
+        cache.clear()
+        self.addCleanup(cache.clear)
         self.payload = {
             'name': 'Mina Karimi',
             'email': 'mina@example.com',

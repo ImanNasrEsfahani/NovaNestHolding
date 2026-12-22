@@ -3,6 +3,7 @@ from unittest.mock import patch
 
 from django.core import mail
 from django.core.mail.message import EmailMultiAlternatives
+from django.core.cache import cache
 from django.test import TestCase, override_settings
 
 from .models import StartUpsForm
@@ -20,6 +21,8 @@ class StartupValidationNotificationTests(TestCase):
     URL = '/startups-form'
 
     def setUp(self):
+        cache.clear()
+        self.addCleanup(cache.clear)
         self.payload = {
             'firstName': 'Nadia', 'lastName': 'Rostami',
             'email': 'nadia@example.com', 'phoneNumber': '+17785550124',

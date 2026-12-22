@@ -15,7 +15,7 @@ from rest_framework import serializers, status
 from rest_framework.parsers import JSONParser
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
-from rest_framework.throttling import AnonRateThrottle
+from .throttles import PublicFormThrottle
 from rest_framework.views import APIView
 
 from .affiliate_applications import AffiliateApplicationSerializer, FA_VALUES
@@ -119,9 +119,8 @@ def notify_assessment(assessment):
     return assessment.applicant_notified and assessment.admin_notified
 
 
-class PnpAssessmentThrottle(AnonRateThrottle):
+class PnpAssessmentThrottle(PublicFormThrottle):
     scope = 'pnp_assessment'
-    rate = '20/hour'
 
 
 def assessment_response(assessment, duplicate=False):

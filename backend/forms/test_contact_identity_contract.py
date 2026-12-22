@@ -1,6 +1,7 @@
 """Verify the complete Contact Us frontend -> serializer -> database contract."""
 from unittest.mock import patch
 
+from django.core.cache import cache
 from django.test import TestCase
 from django.urls import reverse
 
@@ -9,6 +10,10 @@ from submission_audit.models import ContactUsIdentity
 
 
 class ContactUsIdentityTests(TestCase):
+    def setUp(self):
+        cache.clear()
+        self.addCleanup(cache.clear)
+
     @patch('forms.views.notify_contact_us', return_value=False)
     def test_name_components_and_ui_language_are_saved(self, _send):
         response = self.client.post(reverse('forms:contactus-form'), {

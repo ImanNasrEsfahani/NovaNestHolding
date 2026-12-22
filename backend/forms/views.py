@@ -4,7 +4,7 @@ from rest_framework.views import APIView
 from django.middleware.csrf import get_token
 from rest_framework.response import Response
 from rest_framework.parsers import FormParser,MultiPartParser
-from rest_framework.throttling import AnonRateThrottle
+from .throttles import PublicFormThrottle, StartupValidationThrottle, ContactUsThrottle
 from rest_framework import status
 from .models import StartUpsForm,ContactUs,PartnerMembership,InvestorRegistration, Entrepreneur
 from .serializers import StartupFormSerializer,ContactUsSerializer,PartnerMembershipSerializer,InvestorRegistrationSerializer, EntrepreneurSerializer
@@ -13,15 +13,16 @@ from .registration_notifications import notify_registration
 from .contact_us_notifications import notify_contact_us
 from .startup_validation_notifications import notify_startup_validation
 from .idempotency import save_once, notifications_accepted, mark_replay
-# Rate-limit the two older public registration routes just like newer forms.
-class RegistrationThrottle(AnonRateThrottle):
-    rate = '20/hour'
+# Preserve the shared anonymous quota of the existing registration routes.
+class RegistrationThrottle(PublicFormThrottle):
+    scope = 'anon'
 
 # Create your views here.
 
 class StartUpsFormView(CreateAPIView):
     queryset = StartUpsForm.objects.all()
     serializer_class = StartupFormSerializer
+    throttle_classes = [StartupValidationThrottle]
     parser_classes = [FormParser, MultiPartParser]
     http_method_names = ['post']
 
@@ -42,6 +43,7 @@ class StartUpsFormView(CreateAPIView):
 class ContactUsView(CreateAPIView):
     queryset = ContactUs.objects.all()
     serializer_class = ContactUsSerializer
+    throttle_classes = [ContactUsThrottle]
     http_method_names = ['post']
 
     def create(self, request, *args, **kwargs):

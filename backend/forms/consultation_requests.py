@@ -18,7 +18,7 @@ from django.db import transaction
 from rest_framework import serializers, status
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
-from rest_framework.throttling import AnonRateThrottle
+from .throttles import PublicFormThrottle
 from rest_framework.views import APIView
 
 from submission_audit.models import ConsultationIdempotencyRecord
@@ -161,9 +161,8 @@ def notify_consultation(request):
     return not failed
 
 
-class ConsultationThrottle(AnonRateThrottle):
+class ConsultationThrottle(PublicFormThrottle):
     scope = 'consultation_request'
-    rate = '20/hour'
 
 
 def _payload_digest(fields):

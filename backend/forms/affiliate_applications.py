@@ -17,7 +17,7 @@ from django.core.validators import validate_email
 from rest_framework import serializers, status
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
-from rest_framework.throttling import AnonRateThrottle
+from .throttles import PublicFormThrottle
 from rest_framework.views import APIView
 
 from .email_service import render_standard_email
@@ -255,10 +255,9 @@ def notify_application(application):
     return not failed
 
 
-class AffiliateApplicationThrottle(AnonRateThrottle):
+class AffiliateApplicationThrottle(PublicFormThrottle):
     # Independent per-IP quota for affiliate application submissions.
     scope = 'affiliate_application'
-    rate = '20/hour'
 
 
 class AffiliateApplicationView(APIView):

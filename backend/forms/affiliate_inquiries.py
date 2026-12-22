@@ -15,7 +15,7 @@ from django.core.mail import EmailMultiAlternatives
 from rest_framework import serializers, status
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
-from rest_framework.throttling import AnonRateThrottle
+from .throttles import PublicFormThrottle
 from rest_framework.views import APIView
 
 from .affiliate_applications import resolve_affiliate
@@ -154,10 +154,9 @@ def notify_inquiry(inquiry):
     return not failures
 
 
-class AffiliateInquiryThrottle(AnonRateThrottle):
+class AffiliateInquiryThrottle(PublicFormThrottle):
     # Separate per-IP quota for the short affiliate profile contact form.
     scope = 'affiliate_inquiry'
-    rate = '20/hour'
 
 
 class AffiliateInquiryView(APIView):
