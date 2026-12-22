@@ -6,3 +6,4 @@ django-filter
 django-rest-knox
 mysqlclient
 requests
+whitenoise==6.9.0
