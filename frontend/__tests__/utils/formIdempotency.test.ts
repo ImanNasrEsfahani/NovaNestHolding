@@ -1,11 +1,28 @@
 import { TextEncoder } from 'util';
 import { webcrypto } from 'crypto';
+import { Buffer } from 'buffer';
 import { prepareFormRetry, hasSavedReference } from '@/utils/formIdempotency';
 
 beforeEach(() => {
   window.sessionStorage.clear();
   Object.defineProperty(globalThis, 'TextEncoder', { configurable: true, value: TextEncoder });
-  Object.defineProperty(globalThis, 'crypto', { configurable: true, value: webcrypto });
+  // FileReader returns a JSDOM-realm ArrayBuffer. Node Web Crypto rejects
+  // that realm's raw buffers, so copy the exact bytes into a native Buffer.
+  // Keep real SHA-256 and UUID generation; do not mock the hash result.
+  Object.defineProperty(globalThis, 'crypto', {
+    configurable: true,
+    value: {
+      randomUUID: webcrypto.randomUUID.bind(webcrypto),
+      subtle: {
+        digest(algorithm: string, input: BufferSource) {
+          const bytes = ArrayBuffer.isView(input)
+            ? new Uint8Array(input.buffer, input.byteOffset, input.byteLength)
+            : new Uint8Array(input);
+          return webcrypto.subtle.digest(algorithm, Buffer.from(bytes));
+        },
+      },
+    },
+  });
 });
 
 const payload = { email: 'retry@example.org', firstName: 'Nadia', language: 'en' };
@@ -45,15 +62,17 @@ it('uses the same key for concurrently prepared identical submissions', async ()
 });
 
 it('hashes actual file bytes and retains repeated FormData field order', async () => {
-  const make = (content: string) => {
+  const make = (content: string, interests = ['a', 'b']) => {
     const form = new FormData();
     form.append('email', 'file@example.org');
+    interests.forEach(value => form.append('interests', value));
     form.append('cvFile', new File([content], 'cv.pdf', { type: 'application/pdf' }));
     return form;
   };
   const first = await prepareFormRetry('/work-with-us', make('abc'));
   expect((await prepareFormRetry('/work-with-us', make('abc'))).key).toBe(first.key);
   expect((await prepareFormRetry('/work-with-us', make('xyz'))).key).not.toBe(first.key);
+  expect((await prepareFormRetry('/work-with-us', make('abc', ['b', 'a']))).key).not.toBe(first.key);
 });
 
 it('only recognizes a confirmed 201 or 202 with a positive integer reference', () => {
