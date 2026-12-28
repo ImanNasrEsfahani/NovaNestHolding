@@ -1,11 +1,19 @@
 import type { Metadata } from 'next';
 import { SITE_URL } from '@/utils/site';
 
-/** The single source of truth for share-preview fallbacks. */
+/** Site-wide share-preview fallbacks; do not assign a page URL to the layout. */
 export const DEFAULT_SITE_TITLE = 'NovaNest Holding';
 export const DEFAULT_SITE_DESCRIPTION =
   'NovaNest Holding connects entrepreneurs, startups, investors, and partners through investment, acceleration, entrepreneurship, and business development opportunities.';
 export const DEFAULT_SOCIAL_IMAGE = '/static/images/novanest-holding.png';
+
+export function metadataLanguage(lang?: string): 'en' | 'fa' {
+  return lang === 'fa' ? 'fa' : 'en';
+}
+
+export function metadataBrand(lang?: string): string {
+  return metadataLanguage(lang) === 'fa' ? 'نووانست هلدینگ' : DEFAULT_SITE_TITLE;
+}
 
 type SocialImage = {
   url: string;
@@ -14,20 +22,17 @@ type SocialImage = {
   alt?: string;
 };
 
-/**
- * Page-level metadata. Every optional field falls back independently, so a page
- * may provide only a title, only an image, or any other combination.
- *
- * `socialTitle` and `socialDescription` customize link previews without changing
- * the ordinary browser/SEO title and meta description.
- */
 export type PageMetadataOptions = {
   title?: string | null;
   description?: string | null;
   socialTitle?: string | null;
   socialDescription?: string | null;
   image?: string | SocialImage | null;
+  /** Canonical localized path, without query string or fragment. */
   path?: string;
+  lang?: string;
+  /** Only include languages whose URLs are actually publicly available. */
+  languageAlternates?: Record<string, string>;
   twitterCard?: 'summary' | 'summary_large_image';
   robots?: Metadata['robots'];
 };
@@ -36,54 +41,79 @@ function withFallback(value: string | null | undefined, fallback: string): strin
   return value?.trim() || fallback;
 }
 
-function resolveSocialImage(image: PageMetadataOptions['image'], alt: string): SocialImage {
-  if (!image) {
-    return {
-      url: DEFAULT_SOCIAL_IMAGE,
-      width: 1000,
-      height: 1000,
-      alt: DEFAULT_SITE_TITLE,
-    };
-  }
-
-  if (typeof image === 'string') {
-    return image.trim()
-      ? { url: image.trim(), alt }
-      : resolveSocialImage(null, alt);
-  }
-
-  return image.url?.trim()
-    ? { ...image, url: image.url.trim(), alt: image.alt || alt }
-    : resolveSocialImage(null, alt);
+/** Clean and bound long biography/partner descriptions, not visible page text. */
+export function summarizeMetadataText(value?: string | null, limit = 180): string {
+  const text = (value || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&').replace(/&quot;/gi, '"').replace(/&apos;|&#39;|&rsquo;/gi, '’')
+    .replace(/\s+/g, ' ').trim();
+  if (text.length <= limit) return text;
+  const prefix = text.slice(0, limit - 1);
+  const boundary = prefix.lastIndexOf(' ');
+  return `${(boundary > limit * 0.65 ? prefix.slice(0, boundary) : prefix).trimEnd()}…`;
 }
 
-/**
- * Set page-specific Open Graph and Twitter tags explicitly. In Next.js 13,
- * nested metadata objects are shallow-merged; changing a page's `title`
- * alone does NOT replace its inherited `openGraph.title`.
- *
- * Pages without their own metadata inherit the defaults from [lang]/layout.tsx.
- * Pages using this function inherit missing individual values from above.
- */
+// Verified dimensions of the current, dedicated affiliate sharing assets.
+// New partner assets can supply their own dimensions, or omit them safely.
+const AFFILIATE_IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
+  '/static/images/affiliates/sama-owj-novanest-social-20261014.png': { width: 1200, height: 1200 },
+  '/static/images/affiliates/gohar-afarinan-farda-novanest-social.png': { width: 1200, height: 1200 },
+  '/static/images/affiliates/iran-job-logo.webp': { width: 1024, height: 1024 },
+};
+
+function resolveSocialImage(image: PageMetadataOptions['image'], alt: string, brand: string): SocialImage {
+  const candidate = typeof image === 'string' ? { url: image, alt } : image;
+  const url = candidate?.url?.trim();
+  if (url) {
+    try {
+      const absolute = new URL(url, `${SITE_URL}/`);
+      if (absolute.protocol === 'http:' || absolute.protocol === 'https:') {
+        const knownDimensions = absolute.origin === new URL(SITE_URL).origin
+          ? AFFILIATE_IMAGE_DIMENSIONS[absolute.pathname]
+          : undefined;
+        return { ...knownDimensions, ...candidate, url: absolute.toString(), alt: candidate?.alt || alt };
+      }
+    } catch { /* fall back to the existing brand image */ }
+  }
+  return {
+    url: new URL(DEFAULT_SOCIAL_IMAGE, `${SITE_URL}/`).toString(),
+    width: 963,
+    height: 963,
+    alt: brand,
+  };
+}
+
+/** Generate aligned SEO, Open Graph, Twitter and canonical metadata per URL. */
 export function createPageMetadata(options: PageMetadataOptions = {}): Metadata {
-  const title = withFallback(options.title, DEFAULT_SITE_TITLE);
-  const description = withFallback(options.description, DEFAULT_SITE_DESCRIPTION);
+  const lang = metadataLanguage(options.lang || options.path?.split('/')[1]);
+  const brand = metadataBrand(lang);
+  const fallbackDescription = lang === 'fa'
+    ? 'نووانست هلدینگ با خدمات سرمایه‌گذاری، شتاب‌دهی، کارآفرینی و توسعه کسب‌وکار، کارآفرینان، استارتاپ‌ها، سرمایه‌گذاران و شرکای تجاری را به یکدیگر متصل می‌کند.'
+    : DEFAULT_SITE_DESCRIPTION;
+  const title = withFallback(options.title, brand);
+  const description = withFallback(options.description, fallbackDescription);
   const socialTitle = withFallback(options.socialTitle, title);
   const socialDescription = withFallback(options.socialDescription, description);
-  const image = resolveSocialImage(options.image, socialTitle);
-
-  // Do not incorrectly identify an arbitrary page as the home page.
-  // Pages with a known route can supply their actual localized path.
+  const image = resolveSocialImage(options.image, socialTitle, brand);
   const pageUrl = options.path ? new URL(options.path, `${SITE_URL}/`).toString() : undefined;
+  const languages = options.languageAlternates && Object.fromEntries(
+    Object.entries(options.languageAlternates).map(([key, path]) => [key, new URL(path, `${SITE_URL}/`).toString()]),
+  );
+  const alternateLocale = languages
+    ? (['en', 'fa'] as const).filter((key) => key !== lang && key in languages)
+        .map((key) => key === 'fa' ? 'fa_IR' : 'en_CA')
+    : [];
 
   return {
     title,
     description,
+    ...(pageUrl ? { alternates: { canonical: pageUrl, ...(languages ? { languages } : {}) } } : {}),
     openGraph: {
       title: socialTitle,
       description: socialDescription,
-      siteName: DEFAULT_SITE_TITLE,
+      siteName: brand,
       type: 'website',
+      locale: lang === 'fa' ? 'fa_IR' : 'en_CA',
+      ...(alternateLocale.length ? { alternateLocale } : {}),
       ...(pageUrl ? { url: pageUrl } : {}),
       images: [image],
     },
@@ -91,15 +121,28 @@ export function createPageMetadata(options: PageMetadataOptions = {}): Metadata 
       card: options.twitterCard || 'summary',
       title: socialTitle,
       description: socialDescription,
-      images: [image.url],
+      images: [{ url: image.url, alt: image.alt }],
     },
     ...(options.robots !== undefined ? { robots: options.robots } : {}),
   };
 }
 
-/** Restrict schema-controlled affiliate social images to local public image assets. */
+/** Restrict schema-controlled affiliate social images to local public assets. */
 export function safeSocialImage(path?: string | null): string | undefined {
   return path && /^\/static\/images\/[a-z0-9/_-]+\.(png|jpe?g|webp|svg)$/i.test(path) && !path.includes('..')
     ? path
     : undefined;
+}
+
+/** Prefer raster images for social crawlers, which may not render SVG logos. */
+export function safeRasterSocialImage(path?: string | null): string | undefined {
+  const safe = safeSocialImage(path);
+  return safe && !/\.svg$/i.test(safe) ? safe : undefined;
+}
+
+/** These are the only bilingual affiliate profiles allowed by middleware.ts. */
+export function affiliateProfileAlternates(slug: string): Record<string, string> | undefined {
+  if (slug !== 'sama-owj-middle-east' && slug !== 'gohar-afarinan-farda') return undefined;
+  const path = `/affiliate/${encodeURIComponent(slug)}`;
+  return { en: `/en${path}`, fa: `/fa${path}`, 'x-default': `/en${path}` };
 }

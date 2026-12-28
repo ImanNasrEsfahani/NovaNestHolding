@@ -1,15 +1,14 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
+import { getStaticPageMetadata } from '@/utils/pageMetadata';
 import { getServerTranslation } from 'app/i18n';
 import Banner from '@/components/common/Banner';
 import StartupFormForm from '@/components/startups-form/StartupFormForm';
 import CallToAction from '@/components/common/CallToAction';
 import Intro from '@/components/common/Intro';
 
-export const metadata: Metadata = {
-  title: 'NovaNest Venture | Startups',
-  description:
-    'Explore the NovaNest Venture Startup Form and share your innovative ideas with us. We are interested in hearing from startups and entrepreneurs. Lets work together to bring your vision to life.'
-};
+export function generateMetadata({ params: { lang } }: { params: { lang: string } }): Metadata {
+  return getStaticPageMetadata('startups-validation', lang);
+}
 
 export default function StartupValidationPage({
   params: { lang }

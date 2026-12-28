@@ -1,5 +1,6 @@
 import React from 'react';
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
+import { getStaticPageMetadata } from '@/utils/pageMetadata';
 import { getServerTranslation } from 'app/i18n';
 
 import Banner from '@/components/common/Banner';
@@ -10,11 +11,9 @@ import Priority from '@/components/home/Priority';
 // import InvestorRegistrationForm from '@/components/investor-registration/InvestorRegistrationForm';
 import SmallReservationForm from '@/components/common/form/SmallReservationForm';
 
-export const metadata: Metadata = {
-  title: 'NovaNest Venture | Investment',
-  description:
-    'Welcome to NovaNest Venture, where innovation meets excellence. Explore our diverse portfolio, discover our commitment to sustainable growth, and join us on a journey towards a brighter future.'
-};
+export function generateMetadata({ params: { lang } }: { params: { lang: string } }): Metadata {
+  return getStaticPageMetadata('investment', lang);
+}
 
 export default function Page({
   params: { lang }
@@ -48,7 +47,7 @@ export default function Page({
       />
 
       <InvestmentSection lang={lang} />
-      
+
       <WhyChoose lang={lang} />
 
       <Priority

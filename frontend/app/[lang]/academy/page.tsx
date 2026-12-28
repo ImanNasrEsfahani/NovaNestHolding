@@ -1,4 +1,5 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
+import { getStaticPageMetadata } from '@/utils/pageMetadata';
 import Image from 'next/image';
 import { getServerTranslation } from 'app/i18n';
 import Banner from '@/components/common/Banner';
@@ -11,11 +12,9 @@ import Procedure from '@/components/academy/procedure';
 
 // const base = process.env.NEXT_PUBLIC_BASE_URL || "";
 
-export const metadata: Metadata = {
-    title: 'NovaNest Venture | Academy',
-    description:
-        'Welcome to NovaNest Venture, where innovation meets excellence. Explore our diverse portfolio, discover our commitment to sustainable growth, and join us on a journey towards a brighter future.'
-};
+export function generateMetadata({ params: { lang } }: { params: { lang: string } }): Metadata {
+  return getStaticPageMetadata('academy', lang);
+}
 
 export default function Page({
     params: { lang }

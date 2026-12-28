@@ -9,12 +9,12 @@ import { dir } from 'i18next';
 import { languages } from 'app/i18n/setting';
 import './globals.css';
 
-// The site-wide fallback. A route can override each part separately using
-// createPageMetadata in its own page.tsx / generateMetadata.
+// Site-wide fallbacks have no canonical or Open Graph URL. Every page supplies
+// its own localized metadata instead of inheriting the home page's URL.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: DEFAULT_SITE_TITLE,
-  ...createPageMetadata({ path: '/' }),
+  ...createPageMetadata(),
 };
 
 export async function generateStaticParams() {

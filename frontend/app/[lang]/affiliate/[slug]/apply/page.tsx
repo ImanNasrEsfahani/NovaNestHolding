@@ -3,8 +3,7 @@ import { notFound } from 'next/navigation';
 import { getServerTranslation } from 'app/i18n';
 import AffiliateProfile from '@/components/our-team/AffiliateProfile';
 import type { AffiliatePartner, AffiliatesContent } from '@/components/our-team/AffiliateTypes';
-import { createPageMetadata, safeSocialImage } from '@/utils/socialMetadata';
-import { SITE_URL } from '@/utils/site';
+import { createPageMetadata, metadataBrand, metadataLanguage, safeRasterSocialImage } from '@/utils/socialMetadata';
 
 type Params = { params: { lang: string; slug: string } };
 
@@ -26,36 +25,41 @@ function findPartner(lang: string, slug: string) {
 }
 
 export function generateMetadata({ params: { lang, slug } }: Params): Metadata {
+  const locale = metadataLanguage(lang);
+  const isFa = locale === 'fa';
+  const brand = metadataBrand(locale);
   const partner = supportedLanguage(lang, slug) ? findPartner(lang, slug).partner : undefined;
   if (!partner) {
     return createPageMetadata({
-      title: 'Affiliate application | NovaNest Holding',
+      lang: locale,
+      title: isFa ? `فرم درخواست یافت نشد | ${brand}` : `Affiliate application not found | ${brand}`,
       robots: { index: false, follow: false },
     });
   }
 
-  const isFa = lang === 'fa';
   const social = partner.social?.application;
-  const socialImage = safeSocialImage(social?.image);
+  const customImage = safeRasterSocialImage(social?.image);
+  const socialImage = customImage || safeRasterSocialImage(partner.logo);
+  const description = isFa
+    ? `درخواست خود را از طریق ${partner.name}، شریک تجاری نووانست هلدینگ، با تکمیل فرم اختصاصی ثبت کنید.`
+    : `Submit your application to NovaNest Holding through ${partner.name}, using the affiliate partner's dedicated application form.`;
   return createPageMetadata({
-    title: isFa ? `درخواست از طریق ${partner.name} | نووانست هلدینگ` : `Apply with ${partner.name} | NovaNest Holding`,
-    description: isFa ? `ثبت درخواست از طریق ${partner.name}.` : `Submit your application through ${partner.name}.`,
+    lang: locale,
+    title: isFa ? `درخواست از طریق ${partner.name} | ${brand}` : `Apply with ${partner.name} | ${brand}`,
+    description: social?.description || description,
     socialTitle: social?.title || (isFa
-      ? `نووانست هلدینگ × ${partner.name} | فرم درخواست افیلیت`
-      : `NovaNest Holding × ${partner.name} | Affiliate Application`),
-    socialDescription: social?.description || (isFa
-      ? `درخواست خود را از طریق افیلیت ${partner.name} در نووانست هلدینگ ثبت کنید.`
-      : `Apply to NovaNest Holding through our affiliate partner ${partner.name}. Complete your application using the secure partner form.`),
-    image: socialImage
-      ? {
-          url: new URL(socialImage, SITE_URL).toString(),
-          width: 1200,
-          height: 1200,
-          alt: isFa ? `لوگوی نووانست هلدینگ و ${partner.name}` : `NovaNest Holding and ${partner.name} affiliate logos`,
-        }
-      : undefined,
+      ? `${brand} × ${partner.name} | فرم درخواست افیلیت`
+      : `${brand} × ${partner.name} | Affiliate Application`),
+    socialDescription: social?.description || description,
+    image: socialImage ? {
+      url: socialImage,
+      alt: customImage
+        ? (isFa ? `لوگوی نووانست هلدینگ و ${partner.name}` : `NovaNest Holding and ${partner.name} affiliate logos`)
+        : (isFa ? `لوگوی ${partner.name}` : `${partner.name} logo`),
+    } : undefined,
     twitterCard: 'summary_large_image',
-    path: `/${lang}/affiliate/${encodeURIComponent(slug)}/apply`,
+    path: `/${locale}/affiliate/${encodeURIComponent(slug)}/apply`,
+    // Sharing previews remain available, but these forms must not be indexed.
     robots: { index: false, follow: false },
   });
 }

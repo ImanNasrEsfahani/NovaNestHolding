@@ -1,15 +1,14 @@
 import Banner from '@/components/common/Banner';
 import JoinAsaPartnerForm from '@/components/partner-membership/JoinAsaPartnerForm';
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
+import { getStaticPageMetadata } from '@/utils/pageMetadata';
 import { getServerTranslation } from 'app/i18n';
 // import CallToAction from '@/components/common/CallToAction';
 import Intro from '@/components/common/Intro';
 
-export const metadata: Metadata = {
-  title: 'NovaNest Venture | Affiliate',
-  description:
-    'Explore the NovaNest Venture Affiliate Form and discover opportunities for collaboration and partnership. Join us in shaping the future of business together.'
-};
+export function generateMetadata({ params: { lang } }: { params: { lang: string } }): Metadata {
+  return getStaticPageMetadata('affiliate-registration-form', lang);
+}
 
 export default async function AffiliateFormPage({
   params: { lang }

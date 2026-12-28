@@ -1,15 +1,14 @@
 import Banner from '@/components/common/Banner';
 import InvestorRegistrationForm from '@/components/investor-registration/InvestorRegistrationForm';
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
+import { getStaticPageMetadata } from '@/utils/pageMetadata';
 import { getServerTranslation } from 'app/i18n';
 import CallToAction from '@/components/common/CallToAction';
 import Intro from '@/components/common/Intro';
 
-export const metadata: Metadata = {
-  title: 'NovaNest Venture | Investors',
-  description:
-    'Explore the NovaNest Venture Investor Center, your gateway to comprehensive financial information, reports, and updates. Stay informed about our financial performance and investment opportunities.',
-};
+export function generateMetadata({ params: { lang } }: { params: { lang: string } }): Metadata {
+  return getStaticPageMetadata('investor-registration', lang);
+}
 
 export default function InvestorRegistrationPage({
   params: { lang },

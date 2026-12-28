@@ -1,4 +1,5 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
+import { getStaticPageMetadata } from '@/utils/pageMetadata';
 import { getServerTranslation } from 'app/i18n';
 import Banner from '@/components/common/Banner';
 import AboutUs from '@/components/home/AboutUs';
@@ -9,11 +10,9 @@ import Founder from '@/components/about/Founder';
 import ContactUsForm from '@/components/common/form/ContactUsForm';
 import ContactUsDescription from '@/components/common/ContactUsDescription';
 
-export const metadata: Metadata = {
-  title: 'NovaNest Venture | About',
-  description:
-    'Learn about NovaNest Venture, a forward-thinking company dedicated to innovation and excellence. Discover our mission, values, and the team behind our success. Join us on our journey towards a brighter future.',
-};
+export function generateMetadata({ params: { lang } }: { params: { lang: string } }): Metadata {
+  return getStaticPageMetadata('about-us', lang);
+}
 
 export default function Page({
   params: { lang },
@@ -49,11 +48,8 @@ export default function Page({
         />
 
         <StoryLine lang={lang} />
-
         <VisionMission lang={lang} />
-
         <Differentiators lang={lang} />
-
         <Founder lang={lang} />
 
         <div id="contact" className='w-full max-w-responsive mx-auto grid grid-cols-1 gap-12 px-5 py-8 md:flex items-center md:flex-row md:justify-between scroll-mt-20'>

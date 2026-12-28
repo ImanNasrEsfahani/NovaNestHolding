@@ -3,8 +3,7 @@ import { notFound } from 'next/navigation';
 import { getServerTranslation } from 'app/i18n';
 import AffiliateProfile from '@/components/our-team/AffiliateProfile';
 import type { AffiliatePartner, AffiliatesContent } from '@/components/our-team/AffiliateTypes';
-import { createPageMetadata, safeSocialImage } from '@/utils/socialMetadata';
-import { SITE_URL } from '@/utils/site';
+import { affiliateProfileAlternates, createPageMetadata, metadataBrand, metadataLanguage, safeRasterSocialImage, summarizeMetadataText } from '@/utils/socialMetadata';
 
 type Params = { params: { lang: string; slug: string } };
 
@@ -20,25 +19,44 @@ function findPartner(lang: string, slug: string) {
 }
 
 export function generateMetadata({ params: { lang, slug } }: Params): Metadata {
-  const { partner } = findPartner(lang, slug);
-  if (!partner) return createPageMetadata({ title: 'Affiliate | NovaNest Holding' });
+  const locale = metadataLanguage(lang);
+  const isFa = locale === 'fa';
+  const brand = metadataBrand(locale);
+  const { partner } = findPartner(locale, slug);
+  if (!partner || (lang !== 'en' && lang !== 'fa')) {
+    return createPageMetadata({
+      lang: locale,
+      title: isFa ? `شریک تجاری یافت نشد | ${brand}` : `Affiliate not found | ${brand}`,
+      robots: { index: false, follow: false },
+    });
+  }
 
+  // Preserve partner-specific social copy and artwork already defined in the
+  // localized registry. A raster partner logo is the next best fallback.
   const social = partner.social?.profile;
-  const socialImage = safeSocialImage(social?.image);
+  const customImage = safeRasterSocialImage(social?.image);
+  const socialImage = customImage || safeRasterSocialImage(partner.logo);
+  const description = summarizeMetadataText(partner.description || partner.category);
+  const fallbackDescription = isFa
+    ? `با همکاری نووانست هلدینگ و ${partner.name}، خدمات این شریک تجاری و فرصت‌های ارتباط با شبکه افیلیت نووانست آشنا شوید.`
+    : `Discover the collaboration between NovaNest Holding and ${partner.name}. Explore the affiliate partner profile and services.`;
   return createPageMetadata({
-    title: `${partner.name} | NovaNest Holding`,
-    description: partner.description || partner.category,
-    socialTitle: social?.title || `NovaNest Holding × ${partner.name} | Affiliate Partnership`,
-    socialDescription: social?.description ||
-      `Discover the collaboration between NovaNest Holding and ${partner.name}. Explore the affiliate partner profile and services.`,
+    lang: locale,
+    title: `${partner.name} | ${brand}`,
+    description: description || fallbackDescription,
+    socialTitle: social?.title || (isFa
+      ? `${brand} × ${partner.name} | همکاری تجاری`
+      : `${brand} × ${partner.name} | Affiliate Partnership`),
+    socialDescription: social?.description || description || fallbackDescription,
     image: socialImage ? {
-      url: new URL(socialImage, SITE_URL).toString(),
-      width: 1200,
-      height: 1200,
-      alt: `NovaNest Holding and ${partner.name} affiliate logos`,
+      url: socialImage,
+      alt: customImage
+        ? (isFa ? `لوگوی نووانست هلدینگ و ${partner.name}` : `NovaNest Holding and ${partner.name} affiliate logos`)
+        : (isFa ? `لوگوی ${partner.name}` : `${partner.name} logo`),
     } : undefined,
     twitterCard: 'summary_large_image',
-    path: `/${lang}/affiliate/${encodeURIComponent(slug)}`,
+    path: `/${locale}/affiliate/${encodeURIComponent(slug)}`,
+    languageAlternates: affiliateProfileAlternates(slug),
   });
 }
 

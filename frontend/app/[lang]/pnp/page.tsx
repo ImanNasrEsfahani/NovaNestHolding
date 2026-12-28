@@ -1,3 +1,5 @@
+import type { Metadata } from 'next';
+import { getStaticPageMetadata } from '@/utils/pageMetadata';
 import { getServerTranslation } from 'app/i18n';
 import Banner from '@/components/common/Banner';
 import Intro from '@/components/common/Intro';
@@ -13,6 +15,10 @@ import ProvinceComparison from '@/components/pnp/ProvinceComparison';
 import GovernmentFeeSchedule from '@/components/pnp/GovernmentFeeSchedule';
 import PnpEntrepreneurTimeline from '@/components/pnp/PnpEntrepreneurTimeline';
 import Link from 'next/link';
+
+export function generateMetadata({ params: { lang } }: { params: { lang: string } }): Metadata {
+  return getStaticPageMetadata('pnp', lang);
+}
 
 export default function pnp({ params: { lang } }: { params: { lang: string } }) {
   const { t } = getServerTranslation(lang, 'pnp');

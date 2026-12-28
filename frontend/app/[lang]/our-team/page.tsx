@@ -1,5 +1,6 @@
 import Banner from '@/components/common/Banner';
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
+import { getStaticPageMetadata } from '@/utils/pageMetadata';
 import { getServerTranslation } from 'app/i18n';
 import '../../[lang]/globals.css';
 
@@ -10,11 +11,9 @@ import type { TeamsContent } from '@/components/our-team/TeamsSection';
 import AffiliatesSection from '@/components/our-team/AffiliatesSection';
 import type { AffiliatesContent } from '@/components/our-team/AffiliateTypes';
 
-export const metadata: Metadata = {
-  title: 'NovaNest Venture | Our Team',
-  description:
-    'Meet the dedicated and talented individuals who make up the NovaNest Venture team. Learn about their expertise, passion, and commitment to excellence. Get to know the driving force behind our success.'
-};
+export function generateMetadata({ params: { lang } }: { params: { lang: string } }): Metadata {
+  return getStaticPageMetadata('our-team', lang);
+}
 
 export default function TeamPage({
   params: { lang }

@@ -1,6 +1,7 @@
 import Accordions from '@/components/startup/Accordions';
 import Image from 'next/image';
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
+import { getStaticPageMetadata } from '@/utils/pageMetadata';
 import { getServerTranslation } from 'app/i18n';
 import Banner from '@/components/common/Banner';
 import JoinOurTeamForm from '@/components/job-form/JoinOurTeamForm';
@@ -8,11 +9,9 @@ import CallToAction from '@/components/common/CallToAction';
 import Intro from "@/components/common/Intro";
 import AboutUs from '@/components/home/AboutUs';
 
-export const metadata: Metadata = {
-  title: 'NovaNest Venture | Join as a Team Member',
-  description:
-    'Explore the NovaNest Venture Apply Form and take the first step towards exciting opportunities. Share your qualifications and interests with us as you apply for roles within our organization. Join us in shaping a brighter future together.'
-};
+export function generateMetadata({ params: { lang } }: { params: { lang: string } }): Metadata {
+  return getStaticPageMetadata('join-our-team', lang);
+}
 
 export default function ApplyFormPage({
   params: { lang }
@@ -48,7 +47,7 @@ export default function ApplyFormPage({
         }}
         href={`${base}/about-us`}
       />
-      
+
       <Intro
         title={t('join-our-team.title', { returnObjects: true })}
         subtitle={t('join-our-team.subtitle', { returnObjects: true })}

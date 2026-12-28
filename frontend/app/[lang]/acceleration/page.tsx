@@ -1,4 +1,5 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
+import { getStaticPageMetadata } from '@/utils/pageMetadata';
 import { getServerTranslation } from 'app/i18n';
 // import AccelerationCard from '@/components/acceleration/AccelerationCard';
 import Banner from '@/components/common/Banner';
@@ -11,11 +12,9 @@ import SmallReservationForm from '@/components/common/form/SmallReservationForm'
 
 // const base = process.env.NEXT_PUBLIC_BASE_URL || "";
 
-export const metadata: Metadata = {
-  title: 'NovaNest Academy | Acceleration',
-  description:
-    'Welcome to NovaNest Academy, where innovation meets excellence. Explore our diverse portfolio, discover our commitment to sustainable growth, and join us on a journey towards a brighter future.'
-};
+export function generateMetadata({ params: { lang } }: { params: { lang: string } }): Metadata {
+  return getStaticPageMetadata('acceleration', lang);
+}
 
 export default function Page({
   params: { lang }
@@ -50,7 +49,7 @@ export default function Page({
       <Why lang={lang} />
       <Impact lang={lang} />
       <Process lang={lang} />
-      
+
 
       <CallToAction text={t("callToAction", { returnObjects: true })} />
 

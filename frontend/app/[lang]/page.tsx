@@ -1,4 +1,5 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
+import { getStaticPageMetadata } from '@/utils/pageMetadata';
 import Hero from '@/components/home/Hero';
 import SpecialFeatures from '@/components/home/SpecialFeatures';
 import Differentiators from '@/components/about/Differentiators';
@@ -13,10 +14,9 @@ import { getServerTranslation } from 'app/i18n';
 import ButtonRefactor from '@/components/common/ButtonRefactor';
 import Intro from '@/components/common/Intro';
 
-export const metadata: Metadata = {
-  title: 'NovaNest Holding',
-  description: 'NovaNest Holding connects entrepreneurs, startups, investors, and partners through investment, acceleration, entrepreneurship, and business development opportunities.'
-};
+export function generateMetadata({ params: { lang } }: { params: { lang: string } }): Metadata {
+  return getStaticPageMetadata('home', lang);
+}
 
 export default function Page({ params }: { params: { lang: string } }) {
   const { t } = getServerTranslation(params.lang, 'mainPage');

@@ -1,5 +1,6 @@
 import Banner from '@/components/common/Banner';
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
+import { getStaticPageMetadata } from '@/utils/pageMetadata';
 import { getServerTranslation } from 'app/i18n';
 // import CallToAction from '@/components/common/CallToAction';
 import Intro from '@/components/common/Intro';
@@ -11,11 +12,9 @@ import TraineeRegistrationForm from '@/components/join-as-a-trainee/TraineeRegis
 import Priority from '@/components/home/Priority';
 import Procedure from '@/components/academy/procedure';
 
-export const metadata: Metadata = {
-  title: 'NovaNest Venture | Join as a Trainee',
-  description:
-    'Meet the future leaders at NovaNest Venture by joining as a trainee. Our comprehensive trainee program is designed to nurture talent and provide hands-on experience in a dynamic work environment. Apply now to kickstart your career with us and be part of an innovative team shaping the future.',
-};
+export function generateMetadata({ params: { lang } }: { params: { lang: string } }): Metadata {
+  return getStaticPageMetadata('join-as-a-trainee', lang);
+}
 
 export default function TraineePage({
   params: { lang }

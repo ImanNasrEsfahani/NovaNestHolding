@@ -2,17 +2,16 @@ import Banner from '@/components/common/Banner';
 import MentorRegistrationForm from '@/components/join-as-mentor/MentorRegistrationForm';
 import Accordions from '@/components/startup/Accordions';
 import Image from 'next/image';
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
+import { getStaticPageMetadata } from '@/utils/pageMetadata';
 import { getServerTranslation } from 'app/i18n';
 import Intro from '@/components/common/Intro';
 import AboutUs from '@/components/home/AboutUs';
 import TwoColumnsRole from '@/components/common/TwoColumnsRole';
 
-export const metadata: Metadata = {
-  title: 'NovaNest Venture | Join as a Mentor',
-  description:
-    'Explore the NovaNest Venture Join as Mentor Form and take the first step towards exciting opportunities. Share your qualifications and interests with us as you apply for roles within our organization. Join us in shaping a brighter future together.',
-};
+export function generateMetadata({ params: { lang } }: { params: { lang: string } }): Metadata {
+  return getStaticPageMetadata('join-as-a-mentor', lang);
+}
 
 export default function JoinAsMentorPage({
   params: { lang },
