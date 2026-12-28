@@ -36,6 +36,7 @@ export default function TraineePage({
     <>
       <div className="hidden md:inline">
         <Banner
+          brand="academy"
           image="/static/images/join-as-a-trainee/header.png"
           title={t('joinAsATrainee', { returnObjects: true }).banner}
           lang={lang}
@@ -45,6 +46,7 @@ export default function TraineePage({
       </div>
       <div className="inline md:hidden">
         <Banner
+          brand="academy"
           image="/static/images/join-as-a-trainee/header-mobile.jfif"
           title={t('joinAsATrainee', { returnObjects: true }).banner}
           lang={lang}

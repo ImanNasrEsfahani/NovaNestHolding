@@ -53,7 +53,7 @@ export default function StoryOfUs({ lang }: { lang: string }) {
               <Image
                 className="h-[1200px] hidden md:block w-full object-cover rounded-xl"
                 src="/static/images/about/story/aboutus.webp"
-                alt="story of NovaNest Venture"
+                alt="story of NovaNest Holding"
                 layout="fill"
               // sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               />
@@ -71,7 +71,7 @@ export default function StoryOfUs({ lang }: { lang: string }) {
           <Image
             className="hidden md:block object-cover w-full rounded-xl"
             src="/static/images/about/story/about-us.webp"
-            alt="story of NovaNest Venture"
+            alt="story of NovaNest Holding"
             layout="fill"
           />
         </div>

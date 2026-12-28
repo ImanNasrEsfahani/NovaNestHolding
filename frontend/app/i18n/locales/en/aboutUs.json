@@ -1,14 +1,14 @@
 {
   "lng": "en",
   "banner": "About Us",
-  "NovaNestVenture": "NovaNest Academy",
+  "NovaNestVenture": "NovaNest Holding",
   "certificate": "Certificate of Incorporation",
   "buttonTitle": "Federal Canada Corporation Information",
-  "focusText": "NovaNest Academy companies are primarily focused on ownership control and do not engage in manufacturing, sales of products or services, or any other operational activities. Their main purpose is to possess majority stock or membership interests in other companies, giving rise to the term &apos;pure holding company.&apos; In contrast, some holding companies not only hold ownership stakes in subsidiaries but also conduct their own business operations. These are known as &apos;mixed holding companies. Additionally, there are other categories of holding companies, such as immediate and intermediate holding companies. These types of holding companies are themselves owned by other holding companies or larger businesses.",
+  "focusText": "NovaNest Holding companies are primarily focused on ownership control and do not engage in manufacturing, sales of products or services, or any other operational activities. Their main purpose is to possess majority stock or membership interests in other companies, giving rise to the term &apos;pure holding company.&apos; In contrast, some holding companies not only hold ownership stakes in subsidiaries but also conduct their own business operations. These are known as &apos;mixed holding companies. Additionally, there are other categories of holding companies, such as immediate and intermediate holding companies. These types of holding companies are themselves owned by other holding companies or larger businesses.",
   "readMore": "Read More",
   "readLess": "Read Less",
   "AboutUsNovaNest": {
-      "title": "About NovaNest Academy",
+      "title": "About NovaNest Holding",
       "text": [
         "NovaNest is the result of years of experience in investment, acceleration, and entrepreneurial education.",
         "Our journey began in 2017 with a focus on youth education and skill development. Over the years, through the establishment of companies and accelerators, investments in startups, and collaborations with universities and technology parks, we have gained valuable experience in business growth and development.",
@@ -22,7 +22,7 @@
   "TheStoryOfLanda": [
     {
       "title": "The story of NovaNest",
-      "text": "NovaNest Venture started its activity in Canada in 2017 as a company in the field of investment in startup planning, business planning, and collecting resources to develop pioneering startup businesses. After years of success and many successful projects, in 2021, NovaNest Venture was identified as a federal company, certified and verified in both Canada and Iran. This aim has been pursued since then even more thoroughly and passionately than ever.",
+      "text": "NovaNest Holding started its activity in Canada in 2017 as a company in the field of investment in startup planning, business planning, and collecting resources to develop pioneering startup businesses. After years of success and many successful projects, in 2021, NovaNest Holding was identified as a federal company, certified and verified in both Canada and Iran. This aim has been pursued since then even more thoroughly and passionately than ever.",
       "reverse": true,
       "show": true,
       "index": 2,
@@ -31,8 +31,8 @@
   ],
   "subsids": [
     {
-      "title": "Subsidiary companies of NovaNest Venture",
-      "text": "NovaNest Venture consists of 10 active companies operating in Canada and Iran, with offices in the cities of Toronto, Vancouver, Tehran, and Isfahan. Our mission is to invest in creative entrepreneurs, supporting them from the very beginning, starting with ideation, all the way to launching an international startup.",
+      "title": "Subsidiary companies of NovaNest Holding",
+      "text": "NovaNest Holding consists of 10 active companies operating in Canada and Iran, with offices in the cities of Toronto, Vancouver, Tehran, and Isfahan. Our mission is to invest in creative entrepreneurs, supporting them from the very beginning, starting with ideation, all the way to launching an international startup.",
       "reverse": true,
       "show": true,
       "index": 2,
@@ -41,7 +41,7 @@
   ],
   "VisionOfTheLanaHolding": [
     {
-      "title": "VISION OF THE NovaNest Venture",
+      "title": "VISION OF THE NovaNest Holding",
       "text": "NovaNest offers a diverse range of services, including support for entrepreneurs and innovative startups, as well as investments in scalable startups in global markets. The members of the NovaNest Investors Association consist of successful senior executives, business leaders, and serial entrepreneurs who come together to capitalize on the best investment opportunities in emerging companies from around the world.",
       "reverse": true,
       "show": true,
@@ -51,8 +51,8 @@
   ],
   "Our mission and purpose": [
     {
-      "title": "The Mission of NovaNest Venture",
-      "text": "Our goal is to strengthen the confidence of the investors who have trusted us by carefully evaluating and selecting the most innovative startup proposals. At NovaNest Venture, we are committed to providing our clients with comprehensive resources and expertise to ensure all parties' success.",
+      "title": "The Mission of NovaNest Holding",
+      "text": "Our goal is to strengthen the confidence of the investors who have trusted us by carefully evaluating and selecting the most innovative startup proposals. At NovaNest Holding, we are committed to providing our clients with comprehensive resources and expertise to ensure all parties' success.",
       "reverse": true,
       "show": true,
       "index": 2,
@@ -78,7 +78,7 @@
   ],
   "LANDAStartups": [
     {
-      "title": "NovaNest Venture Startups",
+      "title": "NovaNest Holding Startups",
       "LandaTrip": "Landa Trip is an innovative company providing a platform for individuals to engage in diverse training courses worldwide, leveraging a skilled team and artificial intelligence. This intelligent platform serves as the ultimate choice for travel enthusiasts to connect and share their memorable experiences and courses with others, acting as a social network tailored to their interests.",
       "DiacoCenter": "The Diaco Center startup is an AI-driven platform serving as a bridge between technology seekers and providers. It aims to address industry and technological needs by utilizing an intelligent recommendation system, facilitating solutions to various challenges and requirements.",
       "VisionRaft": "With the rising growth and spread of technology in everyday life, it is time to teach children in new and innovative ways that will replace old approaches. The startup Vision Raft began working with the specific goal of integrating augmented reality with education to spark a revolution in this field.",
@@ -108,16 +108,16 @@
     "Collaboration with Other Investment Centers: We welcome collaboration with other investment centers and investment communities. Entrepreneurs seeking capital from multiple investor groups benefit from this collaboration."
   ],
   "SubsidiaryCompanies": {
-    "title": "Subsidiary companies of NovaNest Venture",
-    "text": "NovaNest Venture consists of 10 active companies operating in Canada and Iran, with offices in the cities of Toronto, Vancouver, Tehran, and Isfahan. Our mission is to invest in creative entrepreneurs, supporting them from the very beginning, starting with ideation, all the way to launching international startups."
+    "title": "Subsidiary companies of NovaNest Holding",
+    "text": "NovaNest Holding consists of 10 active companies operating in Canada and Iran, with offices in the cities of Toronto, Vancouver, Tehran, and Isfahan. Our mission is to invest in creative entrepreneurs, supporting them from the very beginning, starting with ideation, all the way to launching international startups."
   },
   "VISIONMission": {
     "title": "Vision & Mission",
-    "text": "NovaNest offers a diverse range of services, including support for entrepreneurs and innovative startups, as well as investments in scalable startups in global markets. The members of the NovaNest Venture Investors Association consist of successful senior executives, business leaders, and serial entrepreneurs who come together to capitalize on the best investment opportunities in emerging companies from around the world. Our goal is to strengthen the confidence of the investors who have trusted us by carefully evaluating and selecting the most innovative startup proposals. At NovaNest Venture, we are committed to providing our clients with comprehensive resources and expertise to ensure all parties' success."
+    "text": "NovaNest offers a diverse range of services, including support for entrepreneurs and innovative startups, as well as investments in scalable startups in global markets. The members of the NovaNest Holding Investors Association consist of successful senior executives, business leaders, and serial entrepreneurs who come together to capitalize on the best investment opportunities in emerging companies from around the world. Our goal is to strengthen the confidence of the investors who have trusted us by carefully evaluating and selecting the most innovative startup proposals. At NovaNest Holding, we are committed to providing our clients with comprehensive resources and expertise to ensure all parties' success."
   },
   "companies": [
     {
-      "name": "NovaNest Venture",
+      "name": "NovaNest Holding",
       "logo": "acadmy.png",
       "link": "https://novanestholding.com/"
     },
@@ -157,7 +157,7 @@
       ],
       "image": {
         "src": "/static/images/about/story/2017-our-story-nova-nest-venture.png",
-        "alt": "story of NovaNest Venture",
+        "alt": "story of NovaNest Holding",
         "width": 661,
         "height": 404
       }
@@ -171,7 +171,7 @@
       ],
       "image": {
         "src": "/static/images/about/story/2019-our-story-nova-nest-venture.png",
-        "alt": "story of NovaNest Venture",
+        "alt": "story of NovaNest Holding",
         "width": 661,
         "height": 404
       }
@@ -185,7 +185,7 @@
       ],
       "image": {
         "src": "/static/images/about/story/2021-our-story-nova-nest-venture.png",
-        "alt": "story of NovaNest Venture",
+        "alt": "story of NovaNest Holding",
         "width": 661,
         "height": 404
       }
@@ -194,12 +194,12 @@
       "year": "2025",
       "title": "Official Establishment of NovaNest in Canada",
       "description": [
-        "The year 2025 marked the beginning of a new chapter in our journey, where all our experiences, learnings, and achievements from previous years came together under a unified and global brand: NovaNest Academy. Today, NovaNest stands as the result of seven years of continuous work in education, entrepreneurship, acceleration, and investment a brand that sees its mission beyond borders.",
+        "The year 2025 marked the beginning of a new chapter in our journey, where all our experiences, learnings, and achievements from previous years came together under a unified and global brand: NovaNest Holding. Today, NovaNest stands as the result of seven years of continuous work in education, entrepreneurship, acceleration, and investment a brand that sees its mission beyond borders.",
         "At this stage, our focus is on international expansion and building bridges between talents, startups, and investors around the world. Our goal is to create a global network of entrepreneurs, creative youth, and innovative startups a community where learning, growth, and investment opportunities come together."
       ],
       "image": {
         "src": "/static/images/about/story/2025-our-story-nova-nest-venture.png",
-        "alt": "story of NovaNest Venture",
+        "alt": "story of NovaNest Holding",
         "width": 661,
         "height": 404
       }
@@ -241,7 +241,7 @@
     "name": "Dr. Rasoul Moradimehr",
     "image": {
       "src": "/static/images/about/founder-rasoul-moradimehr.png",
-      "alt": "Founder of NovaNest Venture - Rasoul Moradimehr"
+      "alt": "Founder of NovaNest Holding - Rasoul Moradimehr"
     },
     "paragraphs": [
       "Rasoul is an entrepreneur, investor, and startup mentor with over a decade of experience in business development, investment, and guiding startups. He began his professional journey in Iran, founding and managing several successful Academy, gaining valuable expertise in entrepreneurship and innovation — including Landa Investment Holding, Landa Teen Business Academy, and the knowledge-based accelerator Forough.",

@@ -17,7 +17,7 @@ export default function Founder({ lang }: { lang: string }) {
             <div className="size-full aspect-square relative rounded-lg overflow-hidden ring-2 ring-primary/20">
               <Image
                 src={founder.image?.src ?? '/static/images/about/founder-rasoul-moradimehr.png'}
-                alt={founder.image?.alt ?? 'Founder of NovaNest Venture - Rasoul Moradimehr'}
+                alt={founder.image?.alt ?? 'Founder of NovaNest Holding - Rasoul Moradimehr'}
                 fill
                 sizes="(max-width: 1024px) 40vw, 240px"
                 className="object-cover object-top "

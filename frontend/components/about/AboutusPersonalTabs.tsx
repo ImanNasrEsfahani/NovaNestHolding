@@ -28,7 +28,7 @@ export default function AboutusPersonalTabs({
       <Image
         className="object-cover"
         src={image}
-        alt="NovaNest Venture Directors"
+        alt="NovaNest Holding Directors"
         layout="fill"
         // sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         quality={90}

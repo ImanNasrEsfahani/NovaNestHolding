@@ -1,4 +1,4 @@
-# NovaNest Venture
+# NovaNest Holding
 
 NovaNest is maintained as a single monorepo. The repository contains the
 Next.js frontend, the Django API, and one root Docker Compose definition that

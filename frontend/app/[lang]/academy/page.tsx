@@ -32,6 +32,7 @@ export default function Page({
         <>
             <div className="hidden md:inline">
                 <Banner
+                    brand="academy"
                     image="/static/images/acceleration/accleration-hero.png"
                     title={tAcademy('banner')}
                     lang={lang}
@@ -41,6 +42,7 @@ export default function Page({
             </div>
             <div className="inline md:hidden">
                 <Banner
+                    brand="academy"
                     image="/static/images/acceleration/accleration-heromob.png"
                     title={tAcademy('banner')}
                     lang={lang}

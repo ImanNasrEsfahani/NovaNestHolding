@@ -80,7 +80,7 @@
   "ApplyJob": "APPLY JOB",
   "NovaNest": "NovaNest",
   "PartnersTitle": "Join Our affiliates",
-  "PartnersDescription": "At NovaNest Venture, we welcome strategic affiliations with international firms and qualified influencers alike. As an approved affiliate, you will receive co-branded support and future representations that wield substantial influence within the business landscape. To become an affiliate, please complete our free questionnaire for our confidential review.",
+  "PartnersDescription": "At NovaNest Holding, we welcome strategic affiliations with international firms and qualified influencers alike. As an approved affiliate, you will receive co-branded support and future representations that wield substantial influence within the business landscape. To become an affiliate, please complete our free questionnaire for our confidential review.",
   "LatestStartups": "Latest Starups",
   "Priorities": "Investment Priorities",
   "businessTeamText": "What Our Cooperation Members Say",
@@ -211,7 +211,7 @@
       "roleInCompany": "Product Manager",
       "role": "Product Lead",
       "profileImage": "b669e3cb2e3c18d8ff0ec2b8216c00c1.jpg",
-      "commentDescription": "For me, my time spent working with NovaNest Venture with this extremely competent staff was an experience that I will never forget.",
+      "commentDescription": "For me, my time spent working with NovaNest Holding with this extremely competent staff was an experience that I will never forget.",
       "linkedinLink": "https://www.linkedin.com/in/janedoe",
       "personalWebsite": "https://www.janedoe.com",
       "email": "jane.doe@example.com"
@@ -221,7 +221,7 @@
       "roleInCompany": "UX Designer",
       "role": "Design Lead",
       "profileImage": "b669e3cb2e3c18d8ff0ec2b8216c00c1.jpg",
-      "commentDescription": "NovaNest Venture is home to a youthful and inventive workforce that is brimming with enthusiasm for all they do.",
+      "commentDescription": "NovaNest Holding is home to a youthful and inventive workforce that is brimming with enthusiasm for all they do.",
       "linkedinLink": "https://www.linkedin.com/in/bobsmith",
       "personalWebsite": "https://www.bobsmith.com",
       "email": "bob.smith@example.com"
@@ -267,7 +267,7 @@
   ],
   "register": "Register",
   "upcomingStartups": {
-    "NovaNestVenture": "NovaNest Venture",
+    "NovaNestVenture": "NovaNest Holding",
     "title": "Upcoming Startups",
     "cards": [
       {
