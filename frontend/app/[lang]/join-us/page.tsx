@@ -1,30 +1,20 @@
-import Banner from '@/components/common/Banner';
-import type { Metadata } from 'next';
-import { getStaticPageMetadata } from '@/utils/pageMetadata';
-import { getServerTranslation } from 'app/i18n';
-import JoinOurTeam from '@/components/join-our-team/JoinOurTeam';
+import { permanentRedirect } from 'next/navigation';
 
-export function generateMetadata({ params: { lang } }: { params: { lang: string } }): Metadata {
-  return getStaticPageMetadata('join-us', lang);
-}
-
-export default function ApplyFormPage({
-  params: { lang }
+// Legacy URL only: the active application lives at /en/join-our-team.
+// Keep existing bookmarks working without rendering a second form.
+export default function LegacyJoinUsPage({
+  searchParams,
 }: {
-  params: { lang: string };
+  searchParams?: Record<string, string | string[] | undefined>;
 }) {
-  const { t } = getServerTranslation(lang, 'formComponent');
-
-  return (
-    <div dir={t('dir')}>
-      <Banner
-        image="/static/images/work-with-us/header.png"
-        title={t('join-our-team', { returnObjects: true })['BannerTitle']}
-        lang={lang}
-      />
-      <div className="max-w-responsive mx-auto">
-        <JoinOurTeam lang={lang} />
-      </div>
-    </div>
-  );
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(searchParams || {})) {
+    if (Array.isArray(value)) {
+      for (const item of value) query.append(key, item);
+    } else if (typeof value === 'string') {
+      query.append(key, value);
+    }
+  }
+  const suffix = query.toString();
+  permanentRedirect(`/en/join-our-team${suffix ? `?${suffix}` : ''}`);
 }

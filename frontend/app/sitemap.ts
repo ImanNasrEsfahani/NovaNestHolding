@@ -6,7 +6,7 @@ import enAffiliates from './i18n/locales/en/ourTeamAffiliates.json';
 const publicRoutes = [
   '', '/about-us', '/academy', '/acceleration',
   '/affiliate-registration-form', '/investment', '/investor-registration',
-  '/join-as-a-mentor', '/join-as-a-trainee', '/join-our-team', '/join-us',
+  '/join-as-a-mentor', '/join-as-a-trainee', '/join-our-team',
   '/our-team', '/pnp', '/startups-validation',
 ];
 
