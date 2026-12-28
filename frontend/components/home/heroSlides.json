@@ -1,0 +1,5 @@
+[
+  { "id": "team", "desktop": "hero-01-team-desktop.webp", "tablet": "hero-01-team-tablet.webp", "mobile": "hero-01-team-mobile.webp", "alt": { "en": "NovaNest team group photo", "fa": "عکس گروهی تیم نووانست" } },
+  { "id": "networking", "desktop": "hero-02-networking-desktop.webp", "tablet": "hero-02-networking-tablet.webp", "mobile": "hero-02-networking-mobile.webp", "alt": { "en": "Business networking event", "fa": "رویداد شبکه‌سازی کسب‌وکار" } },
+  { "id": "franchise", "desktop": "hero-03-franchise-desktop.webp", "tablet": "hero-03-franchise-tablet.webp", "mobile": "hero-03-franchise-mobile.webp", "alt": { "en": "Franchise business event", "fa": "رویداد کسب‌وکار فرانچایز" } }
+]
