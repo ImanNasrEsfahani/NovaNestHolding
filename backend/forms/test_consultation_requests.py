@@ -1,4 +1,4 @@
-"""Shared consultation API: offline tests for three service pages plus Startup.
+"""Shared consultation API: offline tests for three active services and retirement.
 
 Django's locmem backend is used for every successful send. No real Microsoft
 Graph call is performed. A separate runtime-only harness is also provided in
@@ -85,11 +85,14 @@ class ConsultationRequestTests(TestCase):
         self.assertIn('New Entrepreneur PNP consultation', mail.outbox[1].subject)
         self.assertIn('/fa/pnp', mail.outbox[1].body)
 
-    def test_startup_page_still_works_with_same_form(self):
-        response = self.post(service='startup')
-        self.assertEqual(response.status_code, 201, response.content)
-        self.assertIn('Startup Visa', mail.outbox[1].subject)
-        self.assertIn('/en/startup', mail.outbox[1].body)
+    def test_retired_startup_service_rejects_new_requests(self):
+        for language in ('en', 'fa'):
+            with self.subTest(language=language):
+                response = self.post(service='startup', language=language)
+                self.assertEqual(response.status_code, 400, response.content)
+                self.assertIn('service', response.json())
+        self.assertEqual(ConsultationRequest.objects.count(), 0)
+        self.assertEqual(len(mail.outbox), 0)
 
     def test_rejects_invalid_service_and_fields_without_sending(self):
         invalid = (

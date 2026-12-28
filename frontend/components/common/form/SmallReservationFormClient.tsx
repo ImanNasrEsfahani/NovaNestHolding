@@ -40,7 +40,7 @@ type Labels = {
 
 type Props = { lang: string; translations: Labels; subject: string };
 type Result = { kind: SubmissionStatus; message: string };
-const knownServices = ['investment', 'acceleration', 'entrepreneur-pnp', 'startup'] as const;
+const knownServices = ['investment', 'acceleration', 'entrepreneur-pnp'] as const;
 function isService(value: string): value is ConsultationPayload['service'] {
   return knownServices.some(service => service === value);
 }

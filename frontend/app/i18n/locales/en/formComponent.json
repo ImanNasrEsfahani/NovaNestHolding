@@ -235,10 +235,8 @@
     "NovaNestVenture": "NovaNest Venture",
     "banner": "Join Our Team",
     "BannerTitle": "Work With us",
-
     "choseFile": "Choose File",
     "resumeQuestion": "Do you have an updated CV or resume?",
-    
     "formTitle": "Join Our Team Form",
     "formSubtitle": "Join the vision",
     "formSubtitleTop": "Join the vision, Build the future",
@@ -271,7 +269,7 @@
     "subtitle": "Together with you and a network of entrepreneurs, we build a successful future for startups and businesses.",
     "description": [
       "Are you talented, creative, and professional, and eager to contribute to the growth of innovative startups? NovaNest invites you to join our professional team and work alongside experienced mentors, sharing your skills and expertise to help startups achieve success."
-    ], 
+    ],
     "formDescription": [
       "Our team will review your submission and contact you if an initial conversation is appropriate.",
       "Our goal is to guide and support experienced and inspiring individuals in facilitating the growth of startups and entrepreneurial communities.",
@@ -625,18 +623,6 @@
         "label": "A complete and qualified system."
       }
     ]
-  },
-  "startupApplicantForm": {
-    "formTitle": "Apply for Startup Visa Program",
-    "formSubtitle": "Let’s Talk About Your Journey",
-    "formDescription": [
-      "If you&rsquo;re interested in applying for Canada’s Startup Visa program and securing permanent residency for yourself and your family",
-      "you can book a free consultation with our experts to evaluate your eligibility and explore the right path forward."
-    ],
-    "sendingButton": "Submitting ....",
-    "sendButton": "Send",
-    "successMessage": "Form Submitted Successfully.",
-    "failedMessage": "An error occurred. Please Contact Support."
   },
   "AccelerationApplicantForm": {
     "formTitle": "Apply for Acceleration Program",

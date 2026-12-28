@@ -30,17 +30,22 @@ from .models import ConsultationRequest
 
 logger = logging.getLogger(__name__)
 
-# This is also the authoritative allowlist for the submitted 'service' field.
+# Preserve historical labels for stored requests and authorised notification retries.
 SERVICE_LABELS = {
     'investment': ('Investment', 'مشاوره سرمایه‌گذاری'),
     'acceleration': ('Acceleration', 'مشاوره شتاب‌دهی کسب‌وکار'),
     'entrepreneur-pnp': ('Entrepreneur PNP', 'مشاوره برنامه کارآفرینی استانی کانادا (PNP)'),
-    'startup': ('Startup Visa', 'مشاوره استارتاپ ویزا'),  # Also uses the same component.
+    'startup': ('Startup Visa', 'مشاوره استارتاپ ویزا'),
 }
+# Only active services may be submitted through the public API.
+ACTIVE_SERVICE_CHOICES = tuple(
+    (value, label) for value, label in ConsultationRequest.SERVICE_CHOICES
+    if value in ('investment', 'acceleration', 'entrepreneur-pnp')
+)
 
 
 class ConsultationRequestSerializer(serializers.Serializer):
-    service = serializers.ChoiceField(choices=ConsultationRequest.SERVICE_CHOICES)
+    service = serializers.ChoiceField(choices=ACTIVE_SERVICE_CHOICES)
     first_name = serializers.CharField(max_length=150, trim_whitespace=True)
     last_name = serializers.CharField(max_length=150, trim_whitespace=True)
     email = serializers.EmailField(max_length=254)

@@ -62,13 +62,11 @@
     }
   ],
   "Acceleration": "Acceleration",
-  "Academy" : "Business Academy",
+  "Academy": "Business Academy",
   "AccelerationCenter": "Entrepreneurship CENTER",
   "investment": "Investment",
   "StartUp": "StartUp",
-  "StartUp Visa": "Startup-Visa",
   "Entrepreneurship - PNP": "Entrepreneurship-PNP",
-
   "HeroSubtitle": "Feel The Future",
   "NovaNestVenture": "NovaNest",
   "Home": "Home",
@@ -88,13 +86,11 @@
   "businessTeamText": "What Our Cooperation Members Say",
   "visit": "Visit Now",
   "Register": "Register",
-
   "AboutUs": "About us",
   "AboutUsContent": "We are a network of international investors, serial entrepreneurs, and skilled professionals who support startups and businesses in transforming their ideas into reality or scaling their existing ventures. Our goal is to help them scale up so they can offer their products or services on a global level",
-
   "cards": [
     {
-      "smallTitle" : "NovaNest",
+      "smallTitle": "NovaNest",
       "title": "Investment",
       "text": "At NovaNest Investment Center, we focus on investing in innovative and scalable startups with international market potential and a valuation of $5 million or less. As a network of experienced angel investors, we provide not only initial funding but also strategic support in capital raising and connections to a global network of investors. Our goal is to accelerate your growth, strengthen your presence in international markets, and enhance the overall value of your business.",
       "reverse": false,
@@ -115,7 +111,7 @@
       "buttonText": "Visit Now"
     },
     {
-      "smallTitle" : "NovaNest",
+      "smallTitle": "NovaNest",
       "title": "Acceleration",
       "text": "At NovaNest Acceleration Center, we empower innovative startups to grow from idea to global success. Our accelerator provides mentorship, training, networking, and access to investors, helping entrepreneurs develop products, enter new markets, and achieve rapid growth. We focus on sectors such as Artificial Intelligence, Tourism, and Education, supporting startups in creating lasting impact on a global scale.",
       "reverse": true,
@@ -136,10 +132,8 @@
       "buttonText": "Visit Now"
     }
   ],
-
   "NovaNestAcademy": "NovaNest Academy",
   "NovaNestAcademyInfo": "At NovaNest, we provide a nurturing place for individuals to discover and grow their interests and skills efficiently. Our academy operates as a dynamic environment that identifies and evaluates the potential of talented individuals, particularly the youth, and invests in their development and creative ideas. By providing comprehensive programs and resources, and through a combination of mentoring, skill-building workshops, and exposure to various opportunities, NovaNest Academy equips participants with the tools and knowledge necessary to thrive and succeed in their chosen fields.",
-
   "specialFeatureCards": [
     {
       "id": "mentorship",
@@ -176,7 +170,6 @@
       "buttonText": "Register"
     }
   ],
-
   "partners": {
     "title": "Our Business Affiliates",
     "logos": [
@@ -189,7 +182,7 @@
       {
         "number": 104,
         "title": "Dr. Nekui Educational Holding",
-        "description":"We are proud to cooperate with the educational holding of Dr. Nekui Academy of Business and Investment in the field of youth startups and we are moving forward for a bright future of youth startups and ideas.",
+        "description": "We are proud to cooperate with the educational holding of Dr. Nekui Academy of Business and Investment in the field of youth startups and we are moving forward for a bright future of youth startups and ideas.",
         "alt": "Dr. Nekui Educational Holding"
       },
       {
@@ -282,7 +275,7 @@
         "subTitle": "HANDI CRAFT",
         "text": "Using Artificial Intelligence, Augmented Reality, and NFT, Landa Handicrafts aims to build a safe communication bridge between makers and purchasers.",
         "goto": "https://novanestholding.com/",
-        "buttonText" : "Register",
+        "buttonText": "Register",
         "gene": false
       },
       {
@@ -290,7 +283,7 @@
         "subTitle": "AUTILAB",
         "text": "Otism is an art movement that highlights nature’s beauty and the human form through organic shapes, earthy tones, and fluid lines. Emerging in the 21st century, it evokes tranquility and connection, inviting viewers to reflect on their bond with the environment.",
         "goto": "#",
-        "buttonText" : "Register",
+        "buttonText": "Register",
         "gene": true
       },
       {
@@ -298,7 +291,7 @@
         "subTitle": "PREVENTI GENE",
         "text": "Using Artificial Intelligence, Augmented Reality, and NFT, Landa Handicrafts aims to build asafe communication bridge between makers and purchasers.",
         "goto": "http://preventigene.com/",
-        "buttonText" : "Register",
+        "buttonText": "Register",
         "gene": true
       }
     ]

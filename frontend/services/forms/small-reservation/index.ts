@@ -1,7 +1,7 @@
 import apiClient from '@/utils/api';
 
 export type ConsultationPayload = {
-  service: 'investment' | 'acceleration' | 'entrepreneur-pnp' | 'startup';
+  service: 'investment' | 'acceleration' | 'entrepreneur-pnp';
   first_name: string;
   last_name: string;
   email: string;

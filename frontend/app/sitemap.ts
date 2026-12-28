@@ -23,7 +23,7 @@ const affiliates = enAffiliates.affiliates.partners;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Partner-specific /apply routes explicitly declare noindex. Do not list
-  // these or the archived /startup route in the public indexable sitemap.
+  // these in the public indexable sitemap.
   const routes = [
     ...publicRoutes,
     ...profileSlugs.map((slug) => `/profile/${encodeURIComponent(slug)}`),

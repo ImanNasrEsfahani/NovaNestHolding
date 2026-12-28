@@ -19,7 +19,6 @@ import fAmagazine from '@/i18n/locales/fa/magazine.json'
 import fAmainPage from '@/i18n/locales/fa/mainPage.json'
 import fAourTeam from '@/i18n/locales/fa/ourTeam.json'
 import fApartnerMemberForm from '@/i18n/locales/fa/partnerMemberForm.json'
-import fAstartup from '@/i18n/locales/fa/startUp.json'
 
 import eNaboutUs from '@/i18n/locales/en/aboutUs.json'
 import eNacceleration from '@/i18n/locales/en/acceleration.json'
@@ -38,7 +37,6 @@ import eNmagazine from '@/i18n/locales/en/magazine.json'
 import eNmainPage from '@/i18n/locales/en/mainPage.json'
 import eNourTeam from '@/i18n/locales/en/ourTeam.json'
 import eNpartnerMemberForm from '@/i18n/locales/en/partnerMemberForm.json'
-import eNstartup from '@/i18n/locales/en/startUp.json'
 
 export const defaultNS = "mainPage";
 
@@ -60,8 +58,7 @@ export const resources = {
     fAmagazine,
     fAmainPage,
     fAourTeam,
-    fApartnerMemberForm,
-    fAstartup
+    fApartnerMemberForm
   },
   en: {
     eNaboutUs,
@@ -80,18 +77,17 @@ export const resources = {
     eNmagazine,
     eNmainPage,
     eNourTeam,
-    eNpartnerMemberForm,
-    eNstartup
+    eNpartnerMemberForm
   }
 } as const;
 
 i18n.use(initReactI18next).init({
   lng: "fa",
-  ns: ["aboutUs", 
-    "acceleration", 
-    "cardData", 
-    "contact", 
-    "countryInput", 
+  ns: ["aboutUs",
+    "acceleration",
+    "cardData",
+    "contact",
+    "countryInput",
     "events",
     "footer",
     "formComponent",
@@ -103,9 +99,7 @@ i18n.use(initReactI18next).init({
     "magazine",
     "mainPage",
     "ourTeam",
-    "partnerMemberForm",
-    "startup"
-],
+    "partnerMemberForm"],
   defaultNS,
   resources,
 });
