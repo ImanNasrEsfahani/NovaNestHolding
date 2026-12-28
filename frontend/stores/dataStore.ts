@@ -1,7 +1,6 @@
 import { createContext, useContext } from 'react';
 import { useStore } from 'zustand';
 import { createStore, type StoreApi } from 'zustand/vanilla';
-import type { MagazineData } from '@/types/global';
 
 export type SubmitState = {
   isSubmitting: boolean;
@@ -10,10 +9,6 @@ export type SubmitState = {
   showNotification: boolean;
   csrfToken: string;
   selectedRole: string;
-  cardsData: MagazineData[];
-  cardData: MagazineData;
-  categories: any[];
-  tags: any[];
   startupFormType: string;
   filesCounter: { pitch: boolean; business: boolean; financial: boolean };
   solutionsLevel: number;
@@ -28,10 +23,6 @@ export type SubmitActions = {
   handleNotifChange: (value: boolean) => void;
   handleTokenChange: (value: string) => void;
   updateRole: (role: string) => void;
-  setCardsData: (data: MagazineData[]) => void;
-  setCardData: (data: MagazineData) => void;
-  setCategories: (data: any[]) => void;
-  setTags: (data: any[]) => void;
   setStartUpFormType: (value: string) => void;
   handleFileCounterChange: (name: string) => void;
   handleSolutionsLevelChange: (value: number) => void;
@@ -47,12 +38,6 @@ export function createScopedSubmitStore(): StoreApi<SubmitStore> {
     showNotification: true,
     csrfToken: '',
     selectedRole: 'All',
-    cardsData: [],
-    cardData: {
-      title: '', description: '', thumbnail: '', slug: '', date: '', file: '',
-    },
-    categories: [],
-    tags: [],
     startupFormType: '',
     filesCounter: { pitch: false, business: false, financial: false },
     solutionsLevel: 0,
@@ -62,10 +47,6 @@ export function createScopedSubmitStore(): StoreApi<SubmitStore> {
     handleNotifChange: (value) => set({ showNotification: value }),
     handleTokenChange: (value) => set({ csrfToken: value }),
     updateRole: (role) => set({ selectedRole: role }),
-    setCardsData: (data) => set({ cardsData: data }),
-    setCardData: (data) => set({ cardData: data }),
-    setCategories: (data) => set({ categories: data }),
-    setTags: (data) => set({ tags: data }),
     setStartUpFormType: (value) => set({ startupFormType: value }),
     handleFileCounterChange: (name) => {
       if (name !== 'pitch' && name !== 'business' && name !== 'financial') return;

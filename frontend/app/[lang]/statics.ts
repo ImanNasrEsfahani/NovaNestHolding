@@ -1,32 +1,7 @@
 import {
-  SportsInterface,
   LogosInterface,
   ImagesInterface,
 } from '@/types/global';
-
-const cardData2: SportsInterface[] = [
-  {
-    title: 'Benefits of Spa Treatments',
-    image:
-      '/static/images/home/magazine/annie-spratt-hWJsOnaWTqs-unsplash 1.webp',
-    type: 'Acceleration',
-    date: 'apr 27'
-  },
-  {
-    title: 'Fitness Center',
-    image:
-      '/static/images/home/magazine/remy_loz-3S0INpfREQc-unsplash (1) 1.webp',
-    type: 'Investment',
-    date: 'apr 27'
-  },
-  {
-    title: 'Benefits of Spa Treatments',
-    image:
-      '/static/images/home/magazine/emile-perron-xrVDYZRGdw4-unsplash 1.webp',
-    type: 'Investment',
-    date: 'apr 27'
-  }
-];
 
 const partners1: LogosInterface[] = [
   {
@@ -185,7 +160,6 @@ const images: ImagesInterface[] = [
 ];
 
 export {
-  cardData2,
   partners1,
   partners2,
   partners3,

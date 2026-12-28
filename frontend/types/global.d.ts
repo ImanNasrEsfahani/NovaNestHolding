@@ -107,15 +107,6 @@ interface MentorRegistrationFormClientTranslations {
   };
 }
 
-interface MagazineData {
-  title: string;
-  description: string | TrustedHTML;
-  thumbnail: string;
-  slug: string;
-  date: string;
-  file: string;
-}
-
 interface ProfileContactLink {
   type: string;
   value: string;
@@ -336,13 +327,6 @@ interface CompanySectionsInterface {
   buttonText: string;
 }
 
-interface SportsInterface {
-  title: string;
-  image: string;
-  type: string;
-  date: string;
-}
-
 interface LogosInterface {
   number: number;
   alt: string;
@@ -364,13 +348,11 @@ export {
   MentorRegistrationFormClientTranslations,
   Person,
   ProfileContactLink,
-  MagazineData,
   ContactProfileFormDataType,
   ContactFormDataType,
   SmallReservationFormDataType,
   CompanySectionsInterface,
   ImagesInterface,
-  SportsInterface,
   LogosInterface,
   StartupsFormDataType,
   JoinAsaPartnerFormDataType,

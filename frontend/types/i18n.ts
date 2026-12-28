@@ -15,7 +15,6 @@ import fAinvestment from '@/i18n/locales/fa/investment.json'
 import fAinvestorForm from '@/i18n/locales/fa/investorForm.json'
 import fAlandaGene from '@/i18n/locales/fa/landaGene.json'
 import fAlayout from '@/i18n/locales/fa/layout.json'
-import fAmagazine from '@/i18n/locales/fa/magazine.json'
 import fAmainPage from '@/i18n/locales/fa/mainPage.json'
 import fAourTeam from '@/i18n/locales/fa/ourTeam.json'
 import fApartnerMemberForm from '@/i18n/locales/fa/partnerMemberForm.json'
@@ -33,7 +32,6 @@ import eNinvestment from '@/i18n/locales/en/investment.json'
 import eNinvestorForm from '@/i18n/locales/en/investorForm.json'
 import eNlandaGene from '@/i18n/locales/en/landaGene.json'
 import eNlayout from '@/i18n/locales/en/layout.json'
-import eNmagazine from '@/i18n/locales/en/magazine.json'
 import eNmainPage from '@/i18n/locales/en/mainPage.json'
 import eNourTeam from '@/i18n/locales/en/ourTeam.json'
 import eNpartnerMemberForm from '@/i18n/locales/en/partnerMemberForm.json'
@@ -55,7 +53,6 @@ export const resources = {
     fAinvestorForm,
     fAlandaGene,
     fAlayout,
-    fAmagazine,
     fAmainPage,
     fAourTeam,
     fApartnerMemberForm
@@ -74,7 +71,6 @@ export const resources = {
     eNinvestorForm,
     eNlandaGene,
     eNlayout,
-    eNmagazine,
     eNmainPage,
     eNourTeam,
     eNpartnerMemberForm
@@ -96,7 +92,6 @@ i18n.use(initReactI18next).init({
     "investorForm",
     "landaGene",
     "layout",
-    "magazine",
     "mainPage",
     "ourTeam",
     "partnerMemberForm"],

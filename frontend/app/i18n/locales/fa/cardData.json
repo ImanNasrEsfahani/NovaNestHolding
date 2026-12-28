@@ -33,26 +33,6 @@
       "image": "/static/images/home/priority/tourism-services.png"
     }
   ],
-  "cardData2": [
-    {
-      "image": "/static/images/home/magazine/annie-spratt-hWJsOnaWTqs-unsplash 1.webp",
-      "title": "فواید درمان‌های اسپا",
-      "type": "شتابدهنده",
-      "date": "آوریل ۲۷"
-    },
-    {
-      "title": "مرکز تناسب اندام",
-      "image": "/static/images/home/magazine/remy_loz-3S0INpfREQc-unsplash (1) 1.webp",
-      "type": "سرمایه‌گذاری",
-      "date": "آوریل ۲۷"
-    },
-    {
-      "title": "فواید درمان‌های اسپا",
-      "image": "/static/images/home/magazine/emile-perron-xrVDYZRGdw4-unsplash 1.webp",
-      "type": "سرمایه‌گذاری",
-      "date": "آوریل ۲۷"
-    }
-  ],
   "LatestStartups": [
     {
       "image": "/static/images/home/startups/landa-trip.png",
