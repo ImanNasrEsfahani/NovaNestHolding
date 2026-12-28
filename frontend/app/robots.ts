@@ -3,8 +3,8 @@ import { SITE_URL } from '@/utils/site';
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    // Let search crawlers fetch Next.js client assets so pages can render.
-    // Private backend routes are not linked from the public sitemap.
+    // Keep page assets and noindex application pages crawlable. robots.txt is
+    // not access control, and missing pages should return their actual 404.
     rules: [{ userAgent: '*', allow: '/', disallow: ['/api/', '/admin/'] }],
     sitemap: `${SITE_URL}/sitemap.xml`,
   };

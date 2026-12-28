@@ -1,37 +1,13 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/utils/site';
-import enTeam from './i18n/locales/en/ourTeam.json';
-import enAffiliates from './i18n/locales/en/ourTeamAffiliates.json';
-
-const publicRoutes = [
-  '', '/about-us', '/academy', '/acceleration',
-  '/affiliate-registration-form', '/investment', '/investor-registration',
-  '/join-as-a-mentor', '/join-as-a-trainee', '/join-our-team',
-  '/our-team', '/pnp', '/startups-validation',
-];
-
-const people = enTeam.roles as unknown as Record<string, {
-  people?: Array<{ slug?: string }>;
-}>;
-const profileSlugs = Array.from(new Set(
-  Object.values(people)
-    .flatMap((role) => role.people || [])
-    .map((p) => p.slug)
-    .filter((slug): slug is string => Boolean(slug)),
-));
-const affiliates = enAffiliates.affiliates.partners;
+import { englishIndexablePaths, persianIndexablePaths } from '@/utils/publicRoutes';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  // Partner-specific /apply routes explicitly declare noindex. Do not list
-  // these in the public indexable sitemap.
-  const routes = [
-    ...publicRoutes,
-    ...profileSlugs.map((slug) => `/profile/${encodeURIComponent(slug)}`),
-    ...affiliates.map((affiliate) => `/affiliate/${encodeURIComponent(affiliate.slug)}`),
-  ];
-  return routes.map((path) => ({
-    url: `${SITE_URL}/en${path}`,
-    changeFrequency: path === '' ? 'weekly' as const : 'monthly' as const,
-    priority: path === '' ? 1 : path.startsWith('/profile/') ? 0.5 : 0.7,
+  // Only canonical, publicly accessible, indexable pages. Application forms
+  // remain accessible but excluded because their metadata declares noindex.
+  return [...new Set([...englishIndexablePaths, ...persianIndexablePaths])].map(path => ({
+    url: `${SITE_URL}${path}`,
+    changeFrequency: path === '/en' ? 'weekly' as const : 'monthly' as const,
+    priority: path === '/en' ? 1 : path.startsWith('/en/profile/') ? 0.5 : 0.7,
   }));
 }
