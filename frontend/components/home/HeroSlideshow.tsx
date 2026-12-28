@@ -1,11 +1,13 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode, type TouchEvent } from 'react';
+import { useEffect, useRef, useState, type ReactNode, type PointerEvent } from 'react';
 import slides from './heroSlides.json';
 import styles from './HeroSlideshow.module.css';
 
 const BASE = '/static/images/home/hero';
-const INTERVAL = 7000;
+const INTERVAL = 4000;
+const SWIPE_THRESHOLD = 55;
+const INTERACTIVE = 'a, button, input, select, textarea, label, [role="button"], [role="link"], [contenteditable="true"]';
 const count = slides.length;
 const wrap = (index: number) => (index + count) % count;
 
@@ -16,11 +18,12 @@ export default function HeroSlideshow({ locale, children }: { locale: 'fa' | 'en
   const [loaded, setLoaded] = useState<number[]>([]);
   const [failed, setFailed] = useState<number[]>([]);
   const [playing, setPlaying] = useState(false);
-  const [hover, setHover] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const [manualRevision, setManualRevision] = useState(0);
   const [focused, setFocused] = useState(false);
   const [visible, setVisible] = useState(true);
   const stage = useRef<HTMLDivElement>(null);
-  const touch = useRef<{ x: number; y: number } | null>(null);
+  const drag = useRef<{ pointerId: number; x: number; y: number } | null>(null);
   const fa = locale === 'fa';
 
   useEffect(() => {
@@ -58,10 +61,11 @@ export default function HeroSlideshow({ locale, children }: { locale: 'fa' | 'en
     if (failed.includes(next)) return;
     setMounted(old => old.includes(next) ? old : [...old, next]);
     setRequested(next);
+    setManualRevision(value => value + 1);
   }
 
   useEffect(() => {
-    if (!playing || hover || focused || !visible || requested !== active || !loaded.includes(active)) return;
+    if (!playing || dragging || focused || !visible || requested !== active || !loaded.includes(active)) return;
     const next = Array.from({ length: count - 1 }, (_, i) => wrap(active + i + 1)).find(i => !failed.includes(i));
     if (next === undefined) return;
     const timer = window.setTimeout(() => {
@@ -69,25 +73,50 @@ export default function HeroSlideshow({ locale, children }: { locale: 'fa' | 'en
       setRequested(next);
     }, INTERVAL);
     return () => window.clearTimeout(timer);
-  }, [active, requested, loaded, failed, playing, hover, focused, visible]);
+  }, [active, requested, loaded, failed, playing, dragging, focused, visible, manualRevision]);
 
-  function swipeEnd(event: TouchEvent<HTMLDivElement>) {
-    const start = touch.current;
-    touch.current = null;
-    const end = event.changedTouches[0];
-    if (!start || !end) return;
-    const dx = end.clientX - start.x;
-    const dy = end.clientY - start.y;
-    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.5) select(requested + (dx < 0 ? (fa ? -1 : 1) : (fa ? 1 : -1)));
+  function cancelDrag(target: HTMLDivElement, pointerId: number) {
+    if (drag.current?.pointerId !== pointerId) return;
+    drag.current = null;
+    setDragging(false);
+    if (target.hasPointerCapture(pointerId)) target.releasePointerCapture(pointerId);
+  }
+
+  function swipeStart(event: PointerEvent<HTMLDivElement>) {
+    // A second touch cancels the swipe so native pinch-to-zoom stays available.
+    if (!event.isPrimary) {
+      if (drag.current) cancelDrag(event.currentTarget, drag.current.pointerId);
+      return;
+    }
+    if (event.button !== 0 || drag.current) return;
+    if (event.target instanceof Element && event.target.closest(INTERACTIVE)) return;
+    drag.current = { pointerId: event.pointerId, x: event.clientX, y: event.clientY };
+    event.currentTarget.setPointerCapture(event.pointerId);
+    setDragging(true);
+  }
+
+  function swipeEnd(event: PointerEvent<HTMLDivElement>) {
+    const start = drag.current;
+    if (!start || start.pointerId !== event.pointerId) return;
+    cancelDrag(event.currentTarget, event.pointerId);
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    if (Math.abs(dx) <= SWIPE_THRESHOLD || Math.abs(dx) <= Math.abs(dy) * 1.5) return;
+    const direction = (dx < 0 ? 1 : -1) * (fa ? -1 : 1);
+    const next = Array.from({ length: count - 1 }, (_, i) => wrap(requested + direction * (i + 1)))
+      .find(index => !failed.includes(index));
+    if (next !== undefined) select(next);
   }
 
   return (
     <div className="bg-neutral-900 pt-20 sm:pt-0">
-      <div ref={stage} className={styles.stage} role="region" aria-label={fa ? 'تصاویر نووانست' : 'NovaNest slideshow'}
-        onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
-        onFocusCapture={() => setFocused(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}
-        onTouchStart={event => { const p = event.touches[0]; touch.current = event.touches.length === 1 ? { x: p.clientX, y: p.clientY } : null; }}
-        onTouchCancel={() => { touch.current = null; }} onTouchEnd={swipeEnd}>
+      <div ref={stage} className={`${styles.stage} ${dragging ? styles.dragging : ''}`} role="region" aria-label={fa ? 'تصاویر نووانست' : 'NovaNest slideshow'}
+        onFocusCapture={event => setFocused(event.target.matches(':focus-visible'))}
+        onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}
+        onPointerDown={swipeStart}
+        onPointerUp={swipeEnd}
+        onPointerCancel={event => cancelDrag(event.currentTarget, event.pointerId)}
+        onLostPointerCapture={event => cancelDrag(event.currentTarget, event.pointerId)}>
         {slides.map((slide, index) => mounted.includes(index) && (
           <picture key={slide.id} className={`${styles.picture} ${index === active ? styles.active : ''}`} aria-hidden={index !== active}>
             <source media="(min-width: 1024px)" srcSet={`${BASE}/${slide.desktop}`} />
@@ -113,9 +142,6 @@ export default function HeroSlideshow({ locale, children }: { locale: 'fa' | 'en
           <button type="button" className={styles.control} onClick={() => select(requested - 1)} aria-label={fa ? 'اسلاید قبلی' : 'Previous slide'}>{fa ? '›' : '‹'}</button>
           {slides.map((slide, index) => <button key={slide.id} type="button" className={styles.dotButton} onClick={() => select(index)} disabled={failed.includes(index)} aria-label={fa ? `اسلاید ${index + 1}` : `Slide ${index + 1}`} aria-current={index === active ? 'true' : undefined}><span className={index === active ? styles.selectedDot : styles.dot} /></button>)}
           <button type="button" className={styles.control} onClick={() => select(requested + 1)} aria-label={fa ? 'اسلاید بعدی' : 'Next slide'}>{fa ? '‹' : '›'}</button>
-          <button type="button" className={styles.control} onClick={() => setPlaying(value => !value)} aria-label={playing ? (fa ? 'توقف پخش خودکار' : 'Pause autoplay') : (fa ? 'شروع پخش خودکار' : 'Start autoplay')}>
-            {playing ? 'Ⅱ' : '▶'}
-          </button>
         </div>
       </div>
     </div>

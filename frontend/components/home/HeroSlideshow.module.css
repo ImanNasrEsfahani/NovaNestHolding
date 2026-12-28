@@ -6,7 +6,12 @@
   background: #171717;
   touch-action: pan-y pinch-zoom;
   isolation: isolate;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
 }
+.stage.dragging { cursor: grabbing; }
+.stage a { cursor: pointer; }
 @media (min-width: 640px) { .stage { aspect-ratio: 3 / 2; } }
 @media (min-width: 1024px) { .stage { aspect-ratio: 64 / 27; } }
 .picture {
