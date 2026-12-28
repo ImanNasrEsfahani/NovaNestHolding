@@ -6,6 +6,8 @@ import persianTeam from '../../../i18n/locales/fa/ourTeam.json';
 import { notFound } from 'next/navigation';
 import { createPageMetadata, metadataBrand, metadataLanguage, safeRasterSocialImage, summarizeMetadataText } from '@/utils/socialMetadata';
 
+import { mentorMetadataCopy } from '@/utils/profileMetadata';
+
 type PageParams = { slug: string; lang: string };
 
 // Use the same source data as the Our Team cards. Importing the JSON directly
@@ -27,21 +29,22 @@ export function generateMetadata({ params: { slug, lang } }: { params: PageParam
     });
   }
 
-  // Do not duplicate bios, roles or portraits in another SEO data file.
-  // The exact localized person displayed by this route is the source of truth.
-  const position = person.position || person.job_title;
+  // Editorial copy is optional; the localized registry supplies names, images
+  // and a biography fallback for any newly added mentor.
+  const copy = mentorMetadataCopy(slug, locale);
+  const position = copy?.specialty || person.position || person.job_title;
   const biography = person.about?.find((paragraph) => typeof paragraph === 'string' && paragraph.trim());
-  const description = summarizeMetadataText(biography) || (locale === 'fa'
+  const description = copy?.description || summarizeMetadataText(biography) || (locale === 'fa'
     ? `با ${person.name}${position ? `، ${position}` : ''} در شبکه منتورهای نووانست آشنا شوید.`
     : `Meet ${person.name}${position ? `, ${position}` : ''}, in the NovaNest mentor network.`);
   const image = safeRasterSocialImage(person.image);
 
   return createPageMetadata({
     lang: locale,
-    title: `${person.name} | ${brand}`,
+    title: position ? `${person.name} – ${position} | ${brand}` : `${person.name} | ${brand}`,
     description,
-    socialTitle: position ? `${person.name} | ${position}` : `${person.name} | ${brand}`,
-    image: image ? { url: image, alt: person.name } : undefined,
+    socialTitle: position ? `${person.name} – ${position} | ${brand}` : `${person.name} | ${brand}`,
+    image: image ? { url: image, alt: locale === 'fa' ? `تصویر ${person.name}` : `Portrait of ${person.name}` } : undefined,
     path: `/${locale}/profile/${encodeURIComponent(slug)}`,
     twitterCard: 'summary',
   });

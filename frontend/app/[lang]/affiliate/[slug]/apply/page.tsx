@@ -5,6 +5,8 @@ import AffiliateProfile from '@/components/our-team/AffiliateProfile';
 import type { AffiliatePartner, AffiliatesContent } from '@/components/our-team/AffiliateTypes';
 import { createPageMetadata, metadataBrand, metadataLanguage, safeRasterSocialImage } from '@/utils/socialMetadata';
 
+import { affiliateMetadataCopy } from '@/utils/profileMetadata';
+
 type Params = { params: { lang: string; slug: string } };
 
 // Only the two reviewed affiliate applications are enabled in Persian.
@@ -37,6 +39,7 @@ export function generateMetadata({ params: { lang, slug } }: Params): Metadata {
     });
   }
 
+  const copy = affiliateMetadataCopy(slug, locale, 'application');
   const social = partner.social?.application;
   const customImage = safeRasterSocialImage(social?.image);
   const socialImage = customImage || safeRasterSocialImage(partner.logo);
@@ -46,11 +49,11 @@ export function generateMetadata({ params: { lang, slug } }: Params): Metadata {
   return createPageMetadata({
     lang: locale,
     title: isFa ? `درخواست از طریق ${partner.name} | ${brand}` : `Apply with ${partner.name} | ${brand}`,
-    description: social?.description || description,
+    description: copy?.description || social?.description || description,
     socialTitle: social?.title || (isFa
       ? `${brand} × ${partner.name} | فرم درخواست افیلیت`
       : `${brand} × ${partner.name} | Affiliate Application`),
-    socialDescription: social?.description || description,
+    socialDescription: copy?.description || social?.description || description,
     image: socialImage ? {
       url: socialImage,
       alt: customImage

@@ -5,6 +5,8 @@ import AffiliateProfile from '@/components/our-team/AffiliateProfile';
 import type { AffiliatePartner, AffiliatesContent } from '@/components/our-team/AffiliateTypes';
 import { affiliateProfileAlternates, createPageMetadata, metadataBrand, metadataLanguage, safeRasterSocialImage, summarizeMetadataText } from '@/utils/socialMetadata';
 
+import { affiliateMetadataCopy } from '@/utils/profileMetadata';
+
 type Params = { params: { lang: string; slug: string } };
 
 function contentFor(lang: string): AffiliatesContent {
@@ -33,6 +35,7 @@ export function generateMetadata({ params: { lang, slug } }: Params): Metadata {
 
   // Preserve partner-specific social copy and artwork already defined in the
   // localized registry. A raster partner logo is the next best fallback.
+  const copy = affiliateMetadataCopy(slug, locale, 'profile');
   const social = partner.social?.profile;
   const customImage = safeRasterSocialImage(social?.image);
   const socialImage = customImage || safeRasterSocialImage(partner.logo);
@@ -43,11 +46,11 @@ export function generateMetadata({ params: { lang, slug } }: Params): Metadata {
   return createPageMetadata({
     lang: locale,
     title: `${partner.name} | ${brand}`,
-    description: description || fallbackDescription,
-    socialTitle: social?.title || (isFa
+    description: copy?.description || description || fallbackDescription,
+    socialTitle: social?.title || (copy ? `${partner.name} | ${brand}` : undefined) || (isFa
       ? `${brand} × ${partner.name} | همکاری تجاری`
       : `${brand} × ${partner.name} | Affiliate Partnership`),
-    socialDescription: social?.description || description || fallbackDescription,
+    socialDescription: copy?.description || social?.description || description || fallbackDescription,
     image: socialImage ? {
       url: socialImage,
       alt: customImage
