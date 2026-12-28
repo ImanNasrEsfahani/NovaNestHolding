@@ -3,17 +3,17 @@ import { notFound } from 'next/navigation';
 import { getServerTranslation } from 'app/i18n';
 import AffiliateProfile from '@/components/our-team/AffiliateProfile';
 import type { AffiliatePartner, AffiliatesContent } from '@/components/our-team/AffiliateTypes';
-import { createPageMetadata, metadataBrand, metadataLanguage, safeRasterSocialImage } from '@/utils/socialMetadata';
+import { affiliateProfileAlternates, createPageMetadata, metadataBrand, metadataLanguage, safeRasterSocialImage } from '@/utils/socialMetadata';
 
 import { affiliateMetadataCopy } from '@/utils/profileMetadata';
 
 type Params = { params: { lang: string; slug: string } };
 
-// Only the two reviewed affiliate applications are enabled in Persian.
-const PERSIAN_APPLICATIONS = new Set(['sama-owj-middle-east', 'gohar-afarinan-farda']);
+// Use the same Persian allowlist as middleware and sitemap.
+import { persianAffiliateSlugs } from '@/utils/publicRoutes';
 
 function supportedLanguage(lang: string, slug: string): boolean {
-  return lang === 'en' || (lang === 'fa' && PERSIAN_APPLICATIONS.has(slug));
+  return lang === 'en' || (lang === 'fa' && persianAffiliateSlugs.has(slug));
 }
 
 function findPartner(lang: string, slug: string) {
@@ -39,6 +39,10 @@ export function generateMetadata({ params: { lang, slug } }: Params): Metadata {
     });
   }
 
+  const profileAlternates = affiliateProfileAlternates(slug);
+  const languageAlternates = profileAlternates && Object.fromEntries(
+    Object.entries(profileAlternates).map(([key, path]) => [key, `${path}/apply`]),
+  );
   const copy = affiliateMetadataCopy(slug, locale, 'application');
   const social = partner.social?.application;
   const customImage = safeRasterSocialImage(social?.image);
@@ -62,6 +66,7 @@ export function generateMetadata({ params: { lang, slug } }: Params): Metadata {
     } : undefined,
     twitterCard: 'summary_large_image',
     path: `/${locale}/affiliate/${encodeURIComponent(slug)}/apply`,
+    languageAlternates,
     // Sharing previews remain available, but these forms must not be indexed.
     robots: { index: false, follow: false },
   });

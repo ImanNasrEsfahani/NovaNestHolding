@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { SITE_URL } from '@/utils/site';
+import { persianAffiliateSlugs } from '@/utils/publicRoutes';
 
 /** Site-wide share-preview fallbacks; do not assign a page URL to the layout. */
 export const DEFAULT_SITE_TITLE = 'NovaNest Holding';
@@ -142,7 +143,7 @@ export function safeRasterSocialImage(path?: string | null): string | undefined 
 
 /** These are the only bilingual affiliate profiles allowed by middleware.ts. */
 export function affiliateProfileAlternates(slug: string): Record<string, string> | undefined {
-  if (slug !== 'sama-owj-middle-east' && slug !== 'gohar-afarinan-farda') return undefined;
+  if (!persianAffiliateSlugs.has(slug)) return undefined;
   const path = `/affiliate/${encodeURIComponent(slug)}`;
   return { en: `/en${path}`, fa: `/fa${path}`, 'x-default': `/en${path}` };
 }

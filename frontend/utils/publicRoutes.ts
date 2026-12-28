@@ -10,10 +10,10 @@ const staticPaths = [
 ];
 const profiles = [...new Set(Object.values(enTeam.roles).flatMap(role =>
   role.people.map(person => person.slug).filter(Boolean)))];
-const persianSlugs = new Set(['sama-owj-middle-east', 'gohar-afarinan-farda']);
+export const persianAffiliateSlugs = new Set(['sama-owj-middle-east', 'gohar-afarinan-farda', 'iran-job']);
 const englishPartners = enAffiliates.affiliates.partners;
 const persianPartners = faAffiliates.affiliates.partners.filter(partner =>
-  persianSlugs.has(partner.slug) && englishPartners.some(en => en.slug === partner.slug));
+  persianAffiliateSlugs.has(partner.slug) && englishPartners.some(en => en.slug === partner.slug));
 
 export const englishIndexablePaths = [
   ...staticPaths.map(path => `/en${path}`),
