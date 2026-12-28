@@ -5,7 +5,7 @@ import { englishIndexablePaths, persianIndexablePaths } from '@/utils/publicRout
 export default function sitemap(): MetadataRoute.Sitemap {
   // Only canonical, publicly accessible, indexable pages. Application forms
   // remain accessible but excluded because their metadata declares noindex.
-  return [...new Set([...englishIndexablePaths, ...persianIndexablePaths])].map(path => ({
+  return Array.from(new Set([...englishIndexablePaths, ...persianIndexablePaths])).map(path => ({
     url: `${SITE_URL}${path}`,
     changeFrequency: path === '/en' ? 'weekly' as const : 'monthly' as const,
     priority: path === '/en' ? 1 : path.startsWith('/en/profile/') ? 0.5 : 0.7,
