@@ -1,5 +1,44 @@
 [
-  { "id": "franchise", "desktop": "hero-03-franchise-desktop.webp", "tablet": "hero-03-franchise-tablet.webp", "mobile": "hero-03-franchise-mobile.webp", "alt": { "en": "Franchise business event", "fa": "رویداد کسب‌وکار فرانچایز" } },
-  { "id": "networking", "desktop": "hero-02-networking-desktop.webp", "tablet": "hero-02-networking-tablet.webp", "mobile": "hero-02-networking-mobile.webp", "alt": { "en": "Business networking event", "fa": "رویداد شبکه‌سازی کسب‌وکار" } },
-  { "id": "team", "desktop": "hero-01-team-desktop.webp", "tablet": "hero-01-team-tablet.webp", "mobile": "hero-01-team-mobile.webp", "alt": { "en": "NovaNest team group photo", "fa": "عکس گروهی تیم نووانست" } }
+  {
+    "id": "franchise",
+    "desktop": "hero-03-franchise-desktop.webp",
+    "tablet": "hero-03-franchise-tablet.webp",
+    "mobile": "hero-03-franchise-mobile.webp",
+    "alt": {
+      "en": "Franchise business event",
+      "fa": "رویداد کسب‌وکار فرانچایز"
+    },
+    "title": {
+      "en": "NovaNest at the Vancouver Franchise Expo",
+      "fa": "حضور نوانست در نمایشگاه فرانچایز ونکوور"
+    }
+  },
+  {
+    "id": "networking",
+    "desktop": "hero-02-networking-desktop.webp",
+    "tablet": "hero-02-networking-tablet.webp",
+    "mobile": "hero-02-networking-mobile.webp",
+    "alt": {
+      "en": "Business networking event",
+      "fa": "رویداد شبکه‌سازی کسب‌وکار"
+    },
+    "title": {
+      "en": "NovaNest at the Get Tech Vibes Event",
+      "fa": "حضور نوانست در رویداد Get Tech Vibes"
+    }
+  },
+  {
+    "id": "team",
+    "desktop": "hero-01-team-desktop.webp",
+    "tablet": "hero-01-team-tablet.webp",
+    "mobile": "hero-01-team-mobile.webp",
+    "alt": {
+      "en": "NovaNest team group photo",
+      "fa": "عکس گروهی تیم نووانست"
+    },
+    "title": {
+      "en": "NovaNest’s First Mentor Gathering at SFU",
+      "fa": "اولین دورهمی منتورهای نوانست در دانشگاه SFU"
+    }
+  }
 ]

@@ -100,6 +100,15 @@ export default function HeroSlideshow({ locale, children }: { locale: 'fa' | 'en
           </picture>
         ))}
         {children}
+        <div
+          className={`${styles.caption} ${slides[active].id === 'team' ? styles.teamCaption : ''}`}
+          dir={fa ? 'rtl' : 'ltr'}
+          lang={locale}
+        >
+          <p className={`${styles.captionText} font-header`} key={slides[active].id}>
+            {slides[active].title[locale]}
+          </p>
+        </div>
         <div className={styles.controls} dir={fa ? 'rtl' : 'ltr'}>
           <button type="button" className={styles.control} onClick={() => select(requested - 1)} aria-label={fa ? 'اسلاید قبلی' : 'Previous slide'}>{fa ? '›' : '‹'}</button>
           {slides.map((slide, index) => <button key={slide.id} type="button" className={styles.dotButton} onClick={() => select(index)} disabled={failed.includes(index)} aria-label={fa ? `اسلاید ${index + 1}` : `Slide ${index + 1}`} aria-current={index === active ? 'true' : undefined}><span className={index === active ? styles.selectedDot : styles.dot} /></button>)}
