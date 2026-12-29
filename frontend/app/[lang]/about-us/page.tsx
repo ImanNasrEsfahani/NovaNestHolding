@@ -1,3 +1,5 @@
+import JsonLd from '@/components/common/JsonLd';
+import { staticPageSchema } from '@/utils/structuredData';
 import type { Metadata } from 'next';
 import { getStaticPageMetadata } from '@/utils/pageMetadata';
 import { getServerTranslation } from 'app/i18n';
@@ -23,6 +25,7 @@ export default function Page({
 
   return (
     <>
+      <JsonLd data={staticPageSchema('about-us', lang)} />
       <div className='hidden md:inline'>
         <Banner
           image="/static/images/about/group.webp"

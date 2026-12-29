@@ -1,3 +1,5 @@
+import JsonLd from '@/components/common/JsonLd';
+import { staticPageSchema } from '@/utils/structuredData';
 import type { Metadata } from 'next';
 import { getStaticPageMetadata } from '@/utils/pageMetadata';
 import { getServerTranslation } from 'app/i18n';
@@ -25,6 +27,7 @@ export default function Page({
 
   return (
     <div>
+      <JsonLd data={staticPageSchema('acceleration', lang)} />
       <div className="hidden md:inline">
         <Banner
           image="/static/images/acceleration/accleration-hero.png"

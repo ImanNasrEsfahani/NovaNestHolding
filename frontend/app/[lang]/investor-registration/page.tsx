@@ -1,3 +1,5 @@
+import JsonLd from '@/components/common/JsonLd';
+import { staticPageSchema } from '@/utils/structuredData';
 import Banner from '@/components/common/Banner';
 import InvestorRegistrationForm from '@/components/investor-registration/InvestorRegistrationForm';
 import type { Metadata } from 'next';
@@ -19,6 +21,7 @@ export default function InvestorRegistrationPage({
 
   return (
     <>
+      <JsonLd data={staticPageSchema('investor-registration', lang)} />
       <div className="hidden md:inline">
         <Banner
           image="/static/images/investor-registeration-form/header.png"

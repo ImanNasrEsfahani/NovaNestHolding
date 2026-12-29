@@ -1,3 +1,5 @@
+import JsonLd from '@/components/common/JsonLd';
+import { affiliatePageSchema } from '@/utils/structuredData';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getServerTranslation } from 'app/i18n';
@@ -89,5 +91,10 @@ export default function AffiliatePage({ params: { lang, slug } }: Params) {
     failedMessage: t('failedMessage')
   };
 
-  return <AffiliateProfile partner={partner} content={content} lang={lang} formLabels={formLabels} />;
+  return (
+    <>
+      <JsonLd data={affiliatePageSchema(partner, lang)} />
+      <AffiliateProfile partner={partner} content={content} lang={lang} formLabels={formLabels} />
+    </>
+  );
 }

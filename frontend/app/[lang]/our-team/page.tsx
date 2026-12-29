@@ -1,3 +1,5 @@
+import JsonLd from '@/components/common/JsonLd';
+import { staticPageSchema } from '@/utils/structuredData';
 import Banner from '@/components/common/Banner';
 import type { Metadata } from 'next';
 import { getStaticPageMetadata } from '@/utils/pageMetadata';
@@ -32,6 +34,7 @@ export default function TeamPage({
 
   return (
     <div>
+      <JsonLd data={staticPageSchema('our-team', lang)} />
       <div className="hidden md:inline">
         <Banner
           image="/static/images/our-team/header.png"

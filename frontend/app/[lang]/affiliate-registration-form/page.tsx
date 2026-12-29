@@ -1,3 +1,5 @@
+import JsonLd from '@/components/common/JsonLd';
+import { staticPageSchema } from '@/utils/structuredData';
 import Banner from '@/components/common/Banner';
 import JoinAsaPartnerForm from '@/components/partner-membership/JoinAsaPartnerForm';
 import type { Metadata } from 'next';
@@ -19,6 +21,7 @@ export default async function AffiliateFormPage({
 
   return (
     <>
+      <JsonLd data={staticPageSchema('affiliate-registration-form', lang)} />
       <div className="hidden md:inline">
         <Banner
           image="/static/images/affiliate-registeration-form/header.png"

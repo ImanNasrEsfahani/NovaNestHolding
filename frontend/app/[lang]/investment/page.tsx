@@ -1,3 +1,5 @@
+import JsonLd from '@/components/common/JsonLd';
+import { staticPageSchema } from '@/utils/structuredData';
 import React from 'react';
 import type { Metadata } from 'next';
 import { getStaticPageMetadata } from '@/utils/pageMetadata';
@@ -25,6 +27,7 @@ export default function Page({
 
   return (
     <>
+      <JsonLd data={staticPageSchema('investment', lang)} />
       <div className="hidden md:inline">
         <Banner
           image="/static/images/investment/investment-hero.webp"

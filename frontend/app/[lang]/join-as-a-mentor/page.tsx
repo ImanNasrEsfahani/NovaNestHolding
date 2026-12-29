@@ -1,3 +1,5 @@
+import JsonLd from '@/components/common/JsonLd';
+import { staticPageSchema } from '@/utils/structuredData';
 import Banner from '@/components/common/Banner';
 import MentorRegistrationForm from '@/components/join-as-mentor/MentorRegistrationForm';
 import Accordions from '@/components/startup/Accordions';
@@ -36,6 +38,7 @@ export default function JoinAsMentorPage({
 
   return (
     <div>
+      <JsonLd data={staticPageSchema('join-as-a-mentor', lang)} />
       <div className="hidden md:inline">
         <Banner
           image="/static/images/work-with-us/header.png"

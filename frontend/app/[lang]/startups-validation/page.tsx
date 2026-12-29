@@ -1,3 +1,5 @@
+import JsonLd from '@/components/common/JsonLd';
+import { staticPageSchema } from '@/utils/structuredData';
 import type { Metadata } from 'next';
 import { getStaticPageMetadata } from '@/utils/pageMetadata';
 import { getServerTranslation } from 'app/i18n';
@@ -19,6 +21,7 @@ export default function StartupValidationPage({
 
   return (
     <>
+      <JsonLd data={staticPageSchema('startups-validation', lang)} />
       <div className="hidden md:inline">
         <Banner
           image="/static/images/startup-validation-form/header.png"

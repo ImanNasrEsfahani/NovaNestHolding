@@ -1,3 +1,5 @@
+import JsonLd from '@/components/common/JsonLd';
+import { staticPageSchema } from '@/utils/structuredData';
 import type { Metadata } from 'next';
 import { getStaticPageMetadata } from '@/utils/pageMetadata';
 import { getServerTranslation } from 'app/i18n';
@@ -19,6 +21,7 @@ export default function ApplyFormPage({
 
   return (
     <>
+      <JsonLd data={staticPageSchema('join-our-team', lang)} />
       <div className="hidden md:inline">
         <Banner
           image="/static/images/our-team/header.png"

@@ -1,3 +1,5 @@
+import JsonLd from '@/components/common/JsonLd';
+import { staticPageSchema } from '@/utils/structuredData';
 import type { Metadata } from 'next';
 import { getStaticPageMetadata } from '@/utils/pageMetadata';
 import Hero from '@/components/home/Hero';
@@ -25,6 +27,7 @@ export default function Page({ params }: { params: { lang: string } }) {
 
   return (
     <>
+      <JsonLd data={staticPageSchema('home', lang)} />
       <Hero lang={lang} titles={[t('investment'), t('Acceleration'), t('Entrepreneurship - PNP')]} backgroundImage="hero.webp" />
       <section className="w-full max-w-responsive mx-auto w-100">
         <AboutUs

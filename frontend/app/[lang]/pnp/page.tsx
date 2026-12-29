@@ -1,3 +1,5 @@
+import JsonLd from '@/components/common/JsonLd';
+import { staticPageSchema } from '@/utils/structuredData';
 import type { Metadata } from 'next';
 import { getStaticPageMetadata } from '@/utils/pageMetadata';
 import { getServerTranslation } from 'app/i18n';
@@ -37,6 +39,7 @@ export default function pnp({ params: { lang } }: { params: { lang: string } }) 
 
   return (
     <>
+      <JsonLd data={staticPageSchema('pnp', lang)} />
       <div className="hidden md:inline"><Banner image="/static/images/pnp/pnp-banner.png" title={t('banner')} lang={lang} /></div>
       <div className="inline md:hidden"><Banner image="/static/images/pnp/pnp-banner-mobile.png" title={t('banner')} lang={lang} backgroundPosition="right" backgroundSize="cover" /></div>
       <Intro title={t('Intro.title', { returnObjects: true })} subtitle={t('Intro.subtitle', { returnObjects: true })} description={t('Intro.description', { returnObjects: true })} />

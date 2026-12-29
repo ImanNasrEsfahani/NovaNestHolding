@@ -1,3 +1,5 @@
+import JsonLd from '@/components/common/JsonLd';
+import { mentorPageSchema } from '@/utils/structuredData';
 import type { Metadata } from 'next';
 import Profile from '@/components/profile/Profile';
 import type { Person } from '@/types/global';
@@ -77,6 +79,7 @@ export default function Page({ params: { slug, lang } }: { params: PageParams })
       <br />
       <br />
       <br />
+      <JsonLd data={mentorPageSchema(person, lang)} />
       <Profile person={person} lang={lang} />
     </>
   );
