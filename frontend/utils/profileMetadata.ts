@@ -6,8 +6,8 @@ type Bilingual = Record<Locale, Copy>;
 
 const mentors: Record<string, Bilingual> = {
   'rasoul-moradimehr': {
-    en: { specialty: 'Founder, Investor & Entrepreneur', description: 'Meet Dr. Rasoul Moradimehr, founder and chairman of NovaNest Holding, with experience in entrepreneurship, startup investment, acceleration and business development.' },
-    fa: { specialty: 'بنیان‌گذار، سرمایه‌گذار و کارآفرین', description: 'با دکتر رسول مرادی‌مهر، بنیان‌گذار و رئیس هیئت‌مدیره نووانست هلدینگ و متخصص کارآفرینی، سرمایه‌گذاری، شتاب‌دهی و توسعه کسب‌وکار آشنا شوید.' },
+    en: { specialty: 'Entrepreneurship & Business Development', description: 'Meet Dr. Rasoul Moradimehr, founder and chairman of NovaNest Holding, with experience in entrepreneurship, startup investment, acceleration and business development.' },
+    fa: { specialty: 'کارآفرینی و توسعه کسب‌وکار', description: 'با دکتر رسول مرادی‌مهر، بنیان‌گذار و رئیس هیئت‌مدیره نووانست هلدینگ و متخصص کارآفرینی، سرمایه‌گذاری، شتاب‌دهی و توسعه کسب‌وکار آشنا شوید.' },
   },
   'arvin-radan': {
     en: { specialty: 'Business Strategy & Energy', description: 'Meet Dr. Arvin Radan, a business strategist, researcher and energy expert with international experience in industry, research and development.' },
@@ -30,16 +30,16 @@ const mentors: Record<string, Bilingual> = {
     fa: { specialty: 'استارتاپ و نوآوری فناورانه', description: 'با دکتر علیرضا مبینی، منتور استارتاپ و نوآوری، متخصص تجاری‌سازی فناوری، اعتبارسنجی ایده، شرکت‌های دانش‌بنیان و انتقال فناوری آشنا شوید.' },
   },
   'mojtaba-fadaei': {
-    en: { specialty: 'Business Development & Management', description: 'Meet Dr. Mojtaba Fadaei, founder of Baramad Holding and Asia Hi-Tech, with expertise in industrial consulting, strategic management and technology development.' },
-    fa: { specialty: 'توسعه کسب‌وکار و مدیریت', description: 'با دکتر مجتبی فدایی، بنیان‌گذار هلدینگ Baramad و Asia Hi-Tech، متخصص توسعه کسب‌وکار، مشاوره صنعتی، مدیریت استراتژیک و توسعه فناوری آشنا شوید.' },
+    en: { specialty: 'Business Developer | Management Consultant', description: 'Meet Dr. Mojtaba Fadaei, founder of Baramad Holding and Asia Hi-Tech, with expertise in industrial consulting, strategic management and technology development.' },
+    fa: { specialty: 'توسعه‌دهنده کسب‌وکار | مشاور مدیریت', description: 'با دکتر مجتبی فدایی، بنیان‌گذار هلدینگ Baramad و Asia Hi-Tech، متخصص توسعه کسب‌وکار، مشاوره صنعتی، مدیریت استراتژیک و توسعه فناوری آشنا شوید.' },
   },
   'soroush-azani': {
-    en: { specialty: 'English Education & Academic Leadership', description: 'Meet Soroush Azani, founder and director of ILIA English Academy, specializing in English education, teacher development and language test preparation.' },
-    fa: { specialty: 'آموزش زبان انگلیسی و راهبری علمی', description: 'با سروش اذانی، بنیان‌گذار و مدیر آکادمی زبان انگلیسی ایلیا، متخصص آموزش زبان، تربیت مدرس، مدیریت آموزشی و آمادگی آزمون‌های زبان آشنا شوید.' },
+    en: { specialty: 'International Communications – English', description: 'Meet Soroush Azani, founder and director of ILIA English Academy, specializing in English education, teacher development and language test preparation.' },
+    fa: { specialty: 'ارتباطات بین‌المللی – زبان انگلیسی', description: 'با سروش اذانی، بنیان‌گذار و مدیر آکادمی زبان انگلیسی ایلیا، متخصص آموزش زبان، تربیت مدرس، مدیریت آموزشی و آمادگی آزمون‌های زبان آشنا شوید.' },
   },
   'naji-yazdi': {
-    en: { specialty: 'Entrepreneurship & Business Immigration', description: 'Meet Dr. Naji Yazdi, an academic, entrepreneur and regulated Canadian immigration consultant (RCIC) with expertise in business planning and entrepreneur PNP.' },
-    fa: { specialty: 'کارآفرینی و مهاجرت تجاری', description: 'با دکتر ناجی یزدی، مدرس دانشگاه، کارآفرین و مشاور رسمی مهاجرت کانادا (RCIC)، متخصص برنامه‌ریزی کسب‌وکار و کارآفرینی استانی آشنا شوید.' },
+    en: { specialty: 'Immigration Consultant – Assistant Professor', description: 'Meet Dr. Naji Yazdi, an academic, entrepreneur and regulated Canadian immigration consultant (RCIC) with expertise in business planning and entrepreneur PNP.' },
+    fa: { specialty: 'مشاور مهاجرت – استادیار دانشگاه', description: 'با دکتر ناجی یزدی، مدرس دانشگاه، کارآفرین و مشاور رسمی مهاجرت کانادا (RCIC)، متخصص برنامه‌ریزی کسب‌وکار و کارآفرینی استانی آشنا شوید.' },
   },
 };
 
