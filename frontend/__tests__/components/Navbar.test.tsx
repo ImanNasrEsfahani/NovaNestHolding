@@ -12,7 +12,7 @@ describe('Navbar', () => {
   it('links the logo to the Persian home page', () => {
     render(<Navbar lang="fa" />);
 
-    expect(screen.getByRole('link', { name: 'NovaNest Holding' })).toHaveAttribute('href', '/fa');
+    expect(screen.getByRole('link', { name: 'نووانست هلدینگ' })).toHaveAttribute('href', '/fa');
   });
 
   it('renders the localized About us links', () => {
