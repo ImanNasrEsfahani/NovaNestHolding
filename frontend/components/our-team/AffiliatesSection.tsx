@@ -19,7 +19,7 @@ export function AffiliateCard({ partner, lang, duplicate = false }: {
       <div className="shrink-0 bg-white pb-2">
         <div className="relative aspect-[0.75/1] shrink-0 overflow-hidden bg-gradient-to-br from-primary/10 to-primary/5">
           {logo ? (
-            <Image src={logo} alt={`${partner.name} logo`} fill sizes="(max-width: 768px) 76vw, 288px"
+            <Image src={logo} alt={`${partner.name} logo`} fill sizes="(min-width: 768px) 288px, (min-width: 640px) 256px, (min-width: 379px) 288px, 76vw"
               className="object-contain p-7 transition-transform duration-500 group-hover/card:scale-[1.02]" />
           ) : (
             <div className="flex h-full items-center justify-center font-header text-5xl font-bold text-primary" aria-hidden="true">{initials(partner.name)}</div>

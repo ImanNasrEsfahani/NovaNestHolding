@@ -1,8 +1,9 @@
 import { getServerTranslation } from 'app/i18n';
 import Image from 'next/image';
 import Link from 'next/link';
-import ButtonRefactor from '@/components/common/ButtonRefactor';
+import NavigationButton from '@/components/common/NavigationButton';
 import { localizedHref } from '@/utils/site';
+import academyImage from '@/public/static/images/home/academy/nova-nest-venture-academy.jpg';
 
 export default function Academy({ lang }: { lang: string }) {
   const { t } = getServerTranslation(lang, 'mainPage');
@@ -15,11 +16,11 @@ export default function Academy({ lang }: { lang: string }) {
           <h2 className="mt-2 font-header text-5xl font-bold">{t('Academy')}</h2>
         </div>
         <p className="leading-loose my-6 text-base">{t('NovaNestAcademyInfo')}</p>
-        <div className="max-w-container-xxs"><ButtonRefactor text={t('visit')} type="link" href={destination} /></div>
+        <div className="max-w-container-xxs"><NavigationButton text={t('visit')} href={destination} /></div>
       </div>
       <div className="flex justify-center size-full order-first md:order-2">
         <Link href={destination} className="w-full" aria-label={lang === 'fa' ? 'پیوستن به کارآموزان آکادمی نووانست' : 'Join the NovaNest Academy trainee program'}>
-          <Image loading="lazy" className="rounded-lg object-cover" src="/static/images/home/academy/nova-nest-venture-academy.jpg" alt={lang === 'fa' ? 'فضای آموزش و یادگیری در آکادمی نووانست' : 'NovaNest Academy learning and training environment'} width={1200} height={675} />
+          <Image loading="lazy" className="rounded-lg object-cover" src={academyImage} alt={lang === 'fa' ? 'فضای آموزش و یادگیری در آکادمی نووانست' : 'NovaNest Academy learning and training environment'} width={1200} height={675} sizes="(min-width: 1522px) 680px, (min-width: 768px) 46vw, 92vw" />
         </Link>
       </div>
     </div>

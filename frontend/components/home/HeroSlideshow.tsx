@@ -1,17 +1,16 @@
 'use client';
 
 import { useEffect, useRef, useState, type ReactNode, type PointerEvent } from 'react';
-import slides from './heroSlides.json';
+import type { HeroSlide } from './heroAssets';
 import styles from './HeroSlideshow.module.css';
 
-const BASE = '/static/images/home/hero';
 const INTERVAL = 4000;
 const SWIPE_THRESHOLD = 55;
 const INTERACTIVE = 'a, button, input, select, textarea, label, [role="button"], [role="link"], [contenteditable="true"]';
-const count = slides.length;
-const wrap = (index: number) => (index + count) % count;
+const wrap = (index: number, count: number) => (index + count) % count;
 
-export default function HeroSlideshow({ locale, children }: { locale: 'fa' | 'en'; children: ReactNode }) {
+export default function HeroSlideshow({ locale, children, slides }: { locale: 'fa' | 'en'; children: ReactNode; slides: HeroSlide[] }) {
+  const count = slides.length;
   const [active, setActive] = useState(0);
   const [requested, setRequested] = useState(0);
   const [mounted, setMounted] = useState<number[]>([0]);
@@ -22,9 +21,11 @@ export default function HeroSlideshow({ locale, children }: { locale: 'fa' | 'en
   const [manualRevision, setManualRevision] = useState(0);
   const [focused, setFocused] = useState(false);
   const [visible, setVisible] = useState(true);
+  const [inViewport, setInViewport] = useState(true);
   const stage = useRef<HTMLDivElement>(null);
   const drag = useRef<{ pointerId: number; x: number; y: number } | null>(null);
   const fa = locale === 'fa';
+  const activeLoaded = loaded.includes(active);
 
   useEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -42,14 +43,23 @@ export default function HeroSlideshow({ locale, children }: { locale: 'fa' | 'en
     };
   }, []);
 
+  // Avoid preloading and running the timer when the hero is offscreen.
+  useEffect(() => {
+    const element = stage.current;
+    if (!element || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(([entry]) => setInViewport(entry.isIntersecting));
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
   // Only mount the initial picture during SSR; prepare one upcoming image after load.
   useEffect(() => {
-    if (!loaded.includes(active) || !playing || !visible) return;
-    const next = wrap(active + 1);
-    if (mounted.includes(next)) return;
-    const timer = window.setTimeout(() => setMounted(old => old.includes(next) ? old : [...old, next]), 1200);
+    if (!activeLoaded || !playing || !visible || !inViewport) return;
+    const next = Array.from({ length: count - 1 }, (_, i) => wrap(active + i + 1, count)).find(i => !failed.includes(i));
+    if (next === undefined || mounted.includes(next)) return;
+    const timer = window.setTimeout(() => setMounted(old => old.includes(next) ? old : [...old, next]), 1500);
     return () => window.clearTimeout(timer);
-  }, [active, loaded, playing, visible, mounted]);
+  }, [active, activeLoaded, playing, visible, inViewport, mounted, failed, count]);
 
   useEffect(() => {
     if (loaded.includes(requested)) setActive(requested);
@@ -57,7 +67,7 @@ export default function HeroSlideshow({ locale, children }: { locale: 'fa' | 'en
   }, [requested, loaded, failed, active]);
 
   function select(index: number) {
-    const next = wrap(index);
+    const next = wrap(index, count);
     if (failed.includes(next)) return;
     setMounted(old => old.includes(next) ? old : [...old, next]);
     setRequested(next);
@@ -65,15 +75,15 @@ export default function HeroSlideshow({ locale, children }: { locale: 'fa' | 'en
   }
 
   useEffect(() => {
-    if (!playing || dragging || focused || !visible || requested !== active || !loaded.includes(active)) return;
-    const next = Array.from({ length: count - 1 }, (_, i) => wrap(active + i + 1)).find(i => !failed.includes(i));
+    if (!playing || dragging || focused || !visible || !inViewport || requested !== active || !activeLoaded) return;
+    const next = Array.from({ length: count - 1 }, (_, i) => wrap(active + i + 1, count)).find(i => !failed.includes(i));
     if (next === undefined) return;
     const timer = window.setTimeout(() => {
       setMounted(old => old.includes(next) ? old : [...old, next]);
       setRequested(next);
     }, INTERVAL);
     return () => window.clearTimeout(timer);
-  }, [active, requested, loaded, failed, playing, dragging, focused, visible, manualRevision]);
+  }, [active, requested, activeLoaded, failed, playing, dragging, focused, visible, inViewport, manualRevision, count]);
 
   function cancelDrag(target: HTMLDivElement, pointerId: number) {
     if (drag.current?.pointerId !== pointerId) return;
@@ -103,7 +113,7 @@ export default function HeroSlideshow({ locale, children }: { locale: 'fa' | 'en
     const dy = event.clientY - start.y;
     if (Math.abs(dx) <= SWIPE_THRESHOLD || Math.abs(dx) <= Math.abs(dy) * 1.5) return;
     const direction = (dx < 0 ? 1 : -1) * (fa ? -1 : 1);
-    const next = Array.from({ length: count - 1 }, (_, i) => wrap(requested + direction * (i + 1)))
+    const next = Array.from({ length: count - 1 }, (_, i) => wrap(requested + direction * (i + 1), count))
       .find(index => !failed.includes(index));
     if (next !== undefined) select(next);
   }
@@ -119,11 +129,11 @@ export default function HeroSlideshow({ locale, children }: { locale: 'fa' | 'en
         onLostPointerCapture={event => cancelDrag(event.currentTarget, event.pointerId)}>
         {slides.map((slide, index) => mounted.includes(index) && (
           <picture key={slide.id} className={`${styles.picture} ${index === active ? styles.active : ''}`}>
-            <source media="(min-width: 1024px)" srcSet={`${BASE}/${slide.desktop}`} />
-            <source media="(min-width: 640px)" srcSet={`${BASE}/${slide.tablet}`} />
+            <source media="(min-width: 1024px)" srcSet={slide.desktop.srcSet} sizes="100vw" />
+            <source media="(min-width: 640px)" srcSet={slide.tablet.srcSet} sizes="100vw" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`${BASE}/${slide.mobile}`} alt={index === active ? slide.alt[locale] : ""} aria-hidden={index !== active} width={1080} height={1440}
-              loading="eager" fetchPriority={index === 0 ? 'high' : 'low'} decoding={index === 0 ? 'auto' : 'async'}
+            <img src={slide.mobile.src} srcSet={slide.mobile.srcSet} sizes="100vw" alt={index === active ? slide.alt : ""} width={1080} height={1440}
+              loading="eager" fetchPriority={index === 0 ? 'high' : requested === index ? 'auto' : 'low'} decoding={index === 0 ? 'auto' : 'async'}
               onLoad={() => setLoaded(old => old.includes(index) ? old : [...old, index])}
               onError={() => setFailed(old => old.includes(index) ? old : [...old, index])} />
           </picture>
@@ -135,7 +145,7 @@ export default function HeroSlideshow({ locale, children }: { locale: 'fa' | 'en
           lang={locale}
         >
           <p className={`${styles.captionText} font-header`} key={slides[active].id}>
-            {slides[active].title[locale]}
+            {slides[active].title}
           </p>
         </div>
         <div className={styles.controls} dir={fa ? 'rtl' : 'ltr'}>

@@ -27,6 +27,7 @@ export default function LatestStartupsCard({
           src={image}
           width={500}
           height={500}
+          sizes="(min-width: 1522px) 224px, (min-width: 1024px) 15vw, 46vw"
         />
         <div className="pt-3 pl-3 pr-3 font-header text-2xl font-bold text-center md:text-start text-neutral-800">
           {title}

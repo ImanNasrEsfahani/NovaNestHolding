@@ -1,5 +1,5 @@
 import React from 'react';
-import ButtonRefactor from '@/components/common/ButtonRefactor';
+import NavigationButton from '@/components/common/NavigationButton';
 
 interface AboutUsProps {
     lang: string;
@@ -13,7 +13,7 @@ interface AboutUsProps {
     compactMobileTopSpacing?: boolean;
 }
 
-export default function AboutUs({ translations, href, compactMobileTopSpacing = false }: AboutUsProps) {
+export default function AboutUs({ lang, translations, href, compactMobileTopSpacing = false }: AboutUsProps) {
     return (
         <section className={`w-full max-w-responsive mx-auto text-center pb-10 ${compactMobileTopSpacing ? 'pt-14 sm:pt-20' : 'pt-20'}`}>
             <h2 className="text-5xl font-header font-bold mb-4 text-gray-800 relative">{translations.AboutUs}</h2>
@@ -30,7 +30,7 @@ export default function AboutUs({ translations, href, compactMobileTopSpacing = 
 
             {href && (
               <div className="max-w-xs lg:w-[200px] mx-auto">
-                <ButtonRefactor text={translations.ReadMore || ""} type="link" href={href} />
+                <NavigationButton lang={lang} text={translations.ReadMore || ""} href={href} />
               </div>
             )}
         </section>

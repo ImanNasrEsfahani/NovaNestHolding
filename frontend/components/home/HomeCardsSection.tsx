@@ -1,8 +1,7 @@
-// Static content belongs on the server: only its existing button is a client
-// component. This also removes a redundant usePathname client subscription.
+// Static cards and navigation CTAs render on the server.
 import Image from 'next/image';
 import Link from 'next/link';
-import ButtonRefactor from '@/components/common/ButtonRefactor';
+import NavigationButton from '@/components/common/NavigationButton';
 import { localizedHref } from '@/utils/site';
 
 type Props = {
@@ -39,7 +38,7 @@ export default function HomeCardsSection({
         </div>
         <p className="text-justify text-base md:w-full mb-6">{text}</p>
         <div className="max-w-container-xxs">
-          <ButtonRefactor text={buttonText} type="link" href={destination} />
+          <NavigationButton text={buttonText} href={destination} />
         </div>
       </div>
       <div className={`flex ${reverse ? 'md:justify-start' : 'md:justify-end'} space-x-4 rtl:space-x-reverse items-center order-1 ${reverse ? 'md:order-1' : 'md:order-2'} md:pb-0`}>
@@ -51,7 +50,7 @@ export default function HomeCardsSection({
                 <Image
                   loading="lazy" className="rounded-lg object-cover"
                   src={image.src} alt={alt} fill
-                  sizes="(max-width: 768px) 110vw, (max-width: 1200px) 100vw, 33vw"
+                  sizes={images.length === 2 ? "(min-width: 1440px) 320px, (min-width: 768px) 23vw, 46vw" : "(min-width: 768px) 320px, 92vw"}
                 />
               </div>
             </Link>

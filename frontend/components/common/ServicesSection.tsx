@@ -45,7 +45,7 @@ export default function ServicesSection({
               alt={image.alt}
               fill
               className="object-contain rounded-lg"
-              sizes="(min-width: 1024px) 400px, 100vw"
+              sizes="(min-width: 1522px) 676px, (min-width: 1024px) 46vw, 92vw"
             />
           </div>
         </div>

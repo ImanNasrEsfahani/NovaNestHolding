@@ -36,7 +36,7 @@ export default function PersonCard({ person, lang, duplicate = false }: Props) {
               alt={person.name}
               fill
               className="object-center object-cover transition-transform duration-500 group-hover/card:scale-[1.02]"
-              sizes="(max-width: 768px) 100vw, 288px"
+              sizes="(min-width: 768px) 288px, (min-width: 640px) 256px, (min-width: 379px) 288px, 76vw"
             />
           </div>
         </div>

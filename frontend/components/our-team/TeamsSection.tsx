@@ -19,7 +19,7 @@ export type TeamsContent = {
   members: TeamMember[];
 };
 
-function TeamCard({ member, lang, duplicate = false }: { member: TeamMember; lang: string; duplicate?: boolean }) {
+function TeamCard({ member, lang }: { member: TeamMember; lang: string }) {
   const photo = safeLocalImage(member.photo);
 
   return (
@@ -31,9 +31,9 @@ function TeamCard({ member, lang, duplicate = false }: { member: TeamMember; lan
               src={photo}
               alt={member.name}
               fill
-              sizes="(max-width: 768px) 76vw, 288px"
+              sizes="(min-width: 768px) 288px, (min-width: 640px) 256px, (min-width: 379px) 288px, 76vw"
               className="object-cover object-center transition-transform duration-500 group-hover/card:scale-[1.02]"
-              priority={!duplicate}
+              loading="lazy"
             />
           ) : (
             <div aria-hidden="true" className="flex h-full items-center justify-center font-header text-5xl font-bold text-primary">
@@ -99,7 +99,7 @@ export default function TeamsSection({ lang, content }: { lang: string; content:
                     return (
                       <div key={`${groupNumber}-${repetition}-${member.slug}`} aria-hidden={duplicate || undefined}
                         className="flex h-auto w-[76vw] max-w-72 shrink-0 self-stretch sm:w-64 md:w-72">
-                        <TeamCard member={member} lang={lang} duplicate={duplicate} />
+                        <TeamCard member={member} lang={lang} />
                       </div>
                     );
                   })

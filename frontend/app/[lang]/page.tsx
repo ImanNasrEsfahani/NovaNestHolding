@@ -13,7 +13,7 @@ import Academy from '@/components/home/Academy';
 import AboutUs from '@/components/home/AboutUs';
 import ServicesSection from '@/components/common/ServicesSection';
 import { getServerTranslation } from 'app/i18n';
-import ButtonRefactor from '@/components/common/ButtonRefactor';
+import NavigationButton from '@/components/common/NavigationButton';
 import Intro from '@/components/common/Intro';
 
 export function generateMetadata({ params: { lang } }: { params: { lang: string } }): Metadata {
@@ -51,7 +51,7 @@ export default function Page({ params }: { params: { lang: string } }) {
           descriptionIsHtml={true}
         />
         <div className="max-w-xs mx-auto mb-16 md:mb:24">
-          <ButtonRefactor text={t('ReserveMyFreeConsultation')} type="simple-link" href="/en/pnp#pnp-application-form" />
+          <NavigationButton text={t('ReserveMyFreeConsultation')} simple lang={lang} href="/en/pnp#pnp-application-form" />
         </div>
         <Academy lang={lang} />
         <HalvesCards lang={lang} />

@@ -1,7 +1,7 @@
 // Static content stays on the server, including translated card copy.
 import UlList from '@/components/List/UlList';
 import { getServerTranslation } from 'app/i18n';
-import ButtonRefactor from '@/components/common/ButtonRefactor';
+import NavigationButton from '@/components/common/NavigationButton';
 import { localizedHref } from '@/utils/site';
 
 type SpecialFeatureCard = {
@@ -29,11 +29,10 @@ export default function HalvesCards({ lang }: { lang: string }) {
           <p className="text-base text-justify">{card.text}</p>
           <UlList list={card.benefits} style1="pl-8" style2="space-y-2" style3="pt-1" />
           <div className="mt-auto mx-auto w-[200px] md:w-[224px] p-2">
-            <ButtonRefactor
+            <NavigationButton
+              lang={lang}
               text={card.buttonText}
-              type="link"
               href={localizedHref(card.href, lang)}
-              bgColor="black"
             />
           </div>
         </article>
