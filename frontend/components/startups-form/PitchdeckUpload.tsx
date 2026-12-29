@@ -168,10 +168,10 @@ export default function PitchdeckUpload(props: PitchdeckUploadProps) {
 
   const panels = React.useMemo(() => getPanels({
     problem, solution, businessModel, targetMarket, property, register, errors,
-    handleSolutionsLevelChange, solutionsLevel, setValue, translations, prefix,
+    handleSolutionsLevelChange, solutionsLevel, setValue, translations,
   }), [
     problem, solution, businessModel, targetMarket, property, register, errors,
-    handleSolutionsLevelChange, solutionsLevel, setValue, translations, prefix,
+    handleSolutionsLevelChange, solutionsLevel, setValue, translations,
   ]);
 
   // helper: find first panel id that has a validation error

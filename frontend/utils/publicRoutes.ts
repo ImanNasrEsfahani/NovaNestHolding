@@ -8,8 +8,7 @@ const staticPaths = [
   '/investment', '/investor-registration', '/join-as-a-mentor',
   '/join-as-a-trainee', '/join-our-team', '/our-team', '/pnp', '/startups-validation',
 ];
-const profiles = Array.from(new Set(Object.values(enTeam.roles).flatMap(role =>
-  role.people.map(person => person.slug).filter(Boolean))));
+const profiles = Array.from(new Set(enTeam.roles.Mentors.people.map(person => person.slug).filter(Boolean)));
 export const persianAffiliateSlugs = new Set(['sama-owj-middle-east', 'gohar-afarinan-farda', 'iran-job']);
 const englishPartners = enAffiliates.affiliates.partners;
 const persianPartners = faAffiliates.affiliates.partners.filter(partner =>

@@ -10,7 +10,7 @@ interface AboutUsProps {
   href?: string;
 }
 
-export default function AboutUs({ lang, translations, href }: AboutUsProps) {
+export default function AboutUs({ translations, href }: AboutUsProps) {
   const base = process.env.NEXT_PUBLIC_BASE_URL || "";
 
   return (

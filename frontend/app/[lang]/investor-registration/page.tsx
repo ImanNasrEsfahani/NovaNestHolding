@@ -3,7 +3,6 @@ import InvestorRegistrationForm from '@/components/investor-registration/Investo
 import type { Metadata } from 'next';
 import { getStaticPageMetadata } from '@/utils/pageMetadata';
 import { getServerTranslation } from 'app/i18n';
-import CallToAction from '@/components/common/CallToAction';
 import Intro from '@/components/common/Intro';
 
 export function generateMetadata({ params: { lang } }: { params: { lang: string } }): Metadata {
@@ -45,7 +44,6 @@ export default function InvestorRegistrationPage({
         description={t('description', { returnObjects: true }) as string | string[]}
       />
 
-      {/* <CallToAction text={t("callToAction", { returnObject: true })} /> */}
 
       <InvestorRegistrationForm lang={lang} />
     </>

@@ -118,11 +118,11 @@ export default function HeroSlideshow({ locale, children }: { locale: 'fa' | 'en
         onPointerCancel={event => cancelDrag(event.currentTarget, event.pointerId)}
         onLostPointerCapture={event => cancelDrag(event.currentTarget, event.pointerId)}>
         {slides.map((slide, index) => mounted.includes(index) && (
-          <picture key={slide.id} className={`${styles.picture} ${index === active ? styles.active : ''}`} aria-hidden={index !== active}>
+          <picture key={slide.id} className={`${styles.picture} ${index === active ? styles.active : ''}`}>
             <source media="(min-width: 1024px)" srcSet={`${BASE}/${slide.desktop}`} />
             <source media="(min-width: 640px)" srcSet={`${BASE}/${slide.tablet}`} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`${BASE}/${slide.mobile}`} alt={slide.alt[locale]} width={1080} height={1440}
+            <img src={`${BASE}/${slide.mobile}`} alt={index === active ? slide.alt[locale] : ""} aria-hidden={index !== active} width={1080} height={1440}
               loading="eager" fetchPriority={index === 0 ? 'high' : 'low'} decoding={index === 0 ? 'auto' : 'async'}
               onLoad={() => setLoaded(old => old.includes(index) ? old : [...old, index])}
               onError={() => setFailed(old => old.includes(index) ? old : [...old, index])} />

@@ -14,7 +14,7 @@ type PageParams = { slug: string; lang: string };
 // also makes the list of profile routes visible to Next.js at build time.
 function getPeople(lang: string): Person[] {
   const roles = lang === 'fa' ? persianTeam.roles : englishTeam.roles;
-  return Object.values(roles).flatMap((role) => role.people) as Person[];
+  return roles.Mentors.people as Person[];
 }
 
 export function generateMetadata({ params: { slug, lang } }: { params: PageParams }): Metadata {
@@ -54,8 +54,7 @@ export function generateMetadata({ params: { slug, lang } }: { params: PageParam
 // entirely on first-request generation of the dynamic [slug] route.
 export function generateStaticParams(): Array<{ slug: string }> {
   const slugs = new Set(
-    Object.values(englishTeam.roles)
-      .flatMap((role) => role.people)
+    englishTeam.roles.Mentors.people
       .map((person) => person.slug)
       .filter(Boolean)
   );

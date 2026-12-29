@@ -21,7 +21,6 @@ export default function TraineePage({
 }: {
   params: { lang: string };
 }) {
-  const base = process.env.NEXT_PUBLIC_BASE_URL || "";
 
   const { t } = getServerTranslation(lang, 'formComponent');
   const { t: tAcademy } = getServerTranslation(lang, 'academy');
@@ -37,7 +36,7 @@ export default function TraineePage({
       <div className="hidden md:inline">
         <Banner
           brand="academy"
-          image="/static/images/join-as-a-trainee/header.png"
+          image="/static/images/our-team/header.png"
           title={t('joinAsATrainee', { returnObjects: true }).banner}
           lang={lang}
           backgroundPosition='top'
@@ -47,7 +46,7 @@ export default function TraineePage({
       <div className="inline md:hidden">
         <Banner
           brand="academy"
-          image="/static/images/join-as-a-trainee/header-mobile.jfif"
+          image="/static/images/our-team/header-mobile.jfif"
           title={t('joinAsATrainee', { returnObjects: true }).banner}
           lang={lang}
           backgroundPosition='center'

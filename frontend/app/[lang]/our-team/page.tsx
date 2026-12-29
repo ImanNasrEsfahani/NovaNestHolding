@@ -29,8 +29,6 @@ export default function TeamPage({
   const roles = t('roles', { returnObjects: true });
 
   const mentors = roles.Mentors ?? [];
-  const trainees = roles.Trainees ?? [];
-  const coreTeam = roles["Core Team"] ?? [];
 
   return (
     <div>
@@ -57,16 +55,6 @@ export default function TeamPage({
           description={t('description', { returnObjects: true })}
         />
 
-        {/* <div className="w-full mx-auto overflow-x-hidden px-2 lg:px-6 my-16">
-          <h2 className="text-3xl md:text-4xl font-header font-bold text-blue text-center mb-4">
-            {coreTeam.title}
-          </h2>
-          <PeopleCarousel
-            people={coreTeam.people}
-          />
-        </div> */}
-
-
         <div className="max-w-responsive mx-auto px-2 lg:px-6 my-16">
           <h2 className="text-3xl md:text-4xl font-header font-bold text-blue text-center mb-4">
             {mentors.title}
@@ -76,20 +64,10 @@ export default function TeamPage({
           />
         </div>
 
-        {/* <div className="max-w-responsive mx-auto px-2 lg:px-6 my-16">
-          <h2 className="text-3xl md:text-4xl font-header font-bold text-blue text-center mb-4">
-            {trainees.title}
-          </h2>
-          <PeopleCarousel
-            people={trainees.people}
-          />
-        </div> */}
-
         <TeamsSection lang={lang} content={teams} />
 
         <AffiliatesSection lang={lang} content={affiliates} />
 
-        {/* <TeamPersons lang={lang} /> */}
       </div>
     </div>
   );

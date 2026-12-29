@@ -59,7 +59,7 @@ export default function RootLayout({
           <main className="w-full mx-auto">{children}</main>
         </FormStateScope>
         <Footer lang={lang} />
-        <ScrollUpButton />
+        <ScrollUpButton lang={lang} />
       </body>
     </html>
   );

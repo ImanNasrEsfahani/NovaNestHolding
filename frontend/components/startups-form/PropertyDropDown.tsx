@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React from 'react'
 import TextArea from '@/components/common/TextArea';
 import { StartupsFormDataType } from '@/types/global';
 import { FieldErrors, UseFormRegister } from 'react-hook-form';

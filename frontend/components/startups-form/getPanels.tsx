@@ -19,14 +19,13 @@ type Props = {
   solutionsLevel: any;
   setValue: any;
   translations: any;
-  prefix?: string;
 };
 
 export function getPanels(props: Props) {
   const {
     problem, solution, businessModel, targetMarket, property,
     register, errors, handleSolutionsLevelChange, solutionsLevel, setValue,
-    translations, prefix
+    translations
   } = props;
 
   const panels = [

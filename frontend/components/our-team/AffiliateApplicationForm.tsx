@@ -95,9 +95,9 @@ export default function AffiliateApplicationForm(props: Props) {
       <legend className={labelClass}>{legend}<Required isFa={isFa} /></legend>
       <div className="mt-3 flex flex-wrap gap-3">
         {([['true', t.yes], ['false', t.no]] as const).map(([value, title]) => (
-          <label key={value} className="flex min-w-[108px] cursor-pointer items-center gap-2.5 rounded-xl border border-[#D7D3CB] bg-white px-4 py-3 text-sm text-[#26324B] has-[:checked]:border-primary has-[:checked]:bg-[#F8F5F0] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary">
+          <label key={value} className="flex min-w-[108px] cursor-pointer items-center gap-2.5 rounded-xl border border-[#D7D3CB] bg-white px-4 py-3 text-sm text-[#26324B] has-[:checked]:border-primary has-[:checked]:bg-whiteGold has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary">
             <input type="radio" value={value} {...register(name, { required: t.yesNoRequired })}
-              className="h-4 w-4 accent-[#AA8453]" />{title}
+              className="h-4 w-4 accent-primary" />{title}
           </label>
         ))}
       </div>

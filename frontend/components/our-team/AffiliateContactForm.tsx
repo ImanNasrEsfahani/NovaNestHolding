@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import TextArea from '@/components/common/TextArea';
 import { UnifiedFormSubmit, UnifiedFormStatus } from '@/components/common/form/UnifiedFormSubmit';
@@ -18,23 +18,16 @@ type Labels = {
 };
 type SubmitResult = { kind: 'success' | 'pending' | 'error'; message: string };
 
-export default function AffiliateContactForm({ affiliateName, affiliateSlug, labels, lang = 'en' }: {
-  affiliateName: string; affiliateSlug: string; labels: Labels; lang?: 'fa' | 'en';
+export default function AffiliateContactForm({ affiliateSlug, labels, lang = 'en' }: {
+  affiliateSlug: string; labels: Labels; lang?: 'fa' | 'en';
 }) {
   const { register, handleSubmit, reset, setError, formState: { errors, isSubmitting } } = useForm<Fields>({
     mode: 'onBlur', defaultValues: { firstName: '', lastName: '', email: '', phoneNumber: '', message: '' },
   });
   const [result, setResult] = useState<SubmitResult | null>(null);
-  // AffiliateProfile may omit lang; after hydration the URL is authoritative.
-  const [buttonLanguage, setButtonLanguage] = useState<'fa' | 'en'>(languageFrom(lang));
-  useEffect(() => {
-    setButtonLanguage(window.location.pathname.startsWith('/fa/') ? 'fa' : 'en');
-  }, []);
   const onSubmit = async (form: Fields) => {
     setResult(null);
-    // AffiliateProfile currently omits the optional lang prop. Derive the
-    // actual form locale from the route, including the two public FA profiles.
-    const language = window.location.pathname.startsWith('/fa/') ? 'fa' : 'en';
+    const language = lang;
     const base = (process.env.NEXT_PUBLIC_DJANGO_HOST_URL || 'https://back.novanestholding.com').replace(/\/+$/, '');
     const payload = {
       first_name: form.firstName.trim(), last_name: form.lastName.trim(),
@@ -106,9 +99,9 @@ export default function AffiliateContactForm({ affiliateName, affiliateSlug, lab
         </div>
         <TextArea title={labels.message} register={register} errors={errors}
           required={labels.messageRequired} nameTextArea="message" patternValue="" patternMessage=""
-          placeholder={labels.message} maxLength={1300} maxLengthMessage="1300 characters maximum" validate="" />
+          placeholder={labels.message} maxLength={1300} maxLengthMessage={lang === 'fa' ? 'پیام نباید بیش از ۱۳۰۰ نویسه باشد.' : '1300 characters maximum'} validate="" />
         <div className="mx-auto mt-8 flex justify-center pb-2">
-          <UnifiedFormSubmit lang={buttonLanguage} label={labels.sendButton}
+          <UnifiedFormSubmit lang={lang} label={labels.sendButton}
             loadingLabel={labels.sendingButton} busy={isSubmitting} className="w-44 md:w-52" />
         </div>
         <UnifiedFormStatus status={result?.kind || null} message={result?.message}
@@ -117,4 +110,3 @@ export default function AffiliateContactForm({ affiliateName, affiliateSlug, lab
     </div>
   );
 }
-function languageFrom(lang: string): 'en' | 'fa' { return lang === 'fa' ? 'fa' : 'en'; }

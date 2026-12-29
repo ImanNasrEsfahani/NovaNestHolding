@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 import TextArea from '@/components/common/TextArea'
 import { FieldErrors, UseFormRegister, UseFormSetValue } from 'react-hook-form'
 import { StartupsFormDataType } from '@/types/global'
@@ -51,7 +51,7 @@ export default function SolutionLevel(props: Props) {
       />
       <fieldset className='w-full mt-4'>
         <legend className='mb-2'>{translations.solutionsLevel}</legend>
-        <div className="w-full flex flex-col gap-1 px-4" role="radiogroup" aria-label="Solution level">
+        <div className="w-full flex flex-col gap-1 px-4" role="radiogroup" aria-label={translations.solutionsLevel} aria-invalid={Boolean(errors.technologyReadinessLevel)}>
           {translations.solutionsLevelList.map((item: string, index: number) => (
             <label
               key={index}
@@ -60,7 +60,6 @@ export default function SolutionLevel(props: Props) {
               <input
                 type="radio"
                 className="peer sr-only"
-                aria-invalid={errors.technologyReadinessLevel ? "true" : "false"}
                 value={item}
                 {...technologyReadinessLevelRadio}
                 checked={solutionsLevel === index}

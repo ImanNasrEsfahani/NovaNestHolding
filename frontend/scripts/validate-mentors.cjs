@@ -76,6 +76,7 @@ function validateDirectory({ checkImages = true } = {}) {
   const slugs = {};
   for (const lang of ['en', 'fa']) {
     const roles = teams[lang].roles;
+    assert.deepEqual(Object.keys(roles), ['Mentors'], `${lang}: use the canonical mentor directory; team members belong in ourTeamMembers.json`);
     assert(Array.isArray(roles.Mentors.people) && roles.Mentors.people.length > 0, `${lang}: missing mentors`);
     slugs[lang] = roles.Mentors.people.map((p) => p.slug);
     assert.equal(new Set(slugs[lang]).size, slugs[lang].length, `${lang}: duplicate mentor slug`);
@@ -91,7 +92,6 @@ function validateDirectory({ checkImages = true } = {}) {
         }
         assert(Array.isArray(p.contactLinks), `${context}: contactLinks must be an array`);
         p.contactLinks.forEach((link) => validateContact(link, context));
-        if (role !== 'Mentors') continue; // Legacy unpublished groups do not use the mentor asset standard.
         assert.equal(p.image, `/static/images/our-team/mentors/${p.slug}.webp`, `${context}: incorrect mentor image path`);
         if (checkImages && !checkedImages.has(p.image)) {
           const image = fs.readFileSync(path.join(root, 'public', p.image.slice(1)));

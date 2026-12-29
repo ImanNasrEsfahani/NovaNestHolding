@@ -102,10 +102,7 @@ export default function ContactForm({ lang, translations }: Props) {
   const {
     // csrfToken,
     // handleTokenChange,
-    handleSubmitingChange,
-    handleSendChange,
-    handleNotifChange,
-    handleSuccessChange
+    handleSendChange
   } = useSubmit((s) => s);
 
   const { send } = useSubmit();

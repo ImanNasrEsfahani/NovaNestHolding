@@ -9,7 +9,6 @@ import FinancialAnalysisUpload from '@/components/startups-form/FinancialAnalysi
 
 type Props = {
   lang: string
-  handleFileCounterChange: (name: string) => void
   handlePitchFileChange: (file: any) => void
   handleBusinessFileChange: (file: any) => void
   handleFinancialFileChange: (file: any) => void
@@ -23,14 +22,12 @@ type Props = {
   handleSolutionsLevelChange: (index: number) => void
   solutionsLevel: number
   setValue: UseFormSetValue<StartupsFormDataType>
-  handleFinancialModelFileChange: (file: any) => void
   required: boolean
   submitCount: number
 }
 
 export default function StartUpFirstSaleRefactor({
   lang,
-  handleFileCounterChange,
   handlePitchFileChange,
   handleBusinessFileChange,
   handleFinancialFileChange,
@@ -40,7 +37,6 @@ export default function StartUpFirstSaleRefactor({
   solutionsLevel,
   handleSolutionsLevelChange,
   setValue,
-  handleFinancialModelFileChange,
   required,
   submitCount
 }: Props) { 
@@ -64,7 +60,6 @@ export default function StartUpFirstSaleRefactor({
         siteAddressRequired={t('startUp',{ returnObjects: true }).FirstSale.siteAddressRequired}
         siteAddressPlaceholder={t('startUp',{ returnObjects: true }).FirstSale.siteAddressPlaceholder}
         fileCounter={filesCounter.pitch}
-        // onFileCounterChange={handleFileCounterChange}
         onFileChange={handlePitchFileChange}
         register={register}
         errors={errors}

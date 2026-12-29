@@ -17,9 +17,9 @@ export default function Navbar({ lang }: { lang: string }) {
           <MobileMenu menuItems={menuItems} toggleLabel={t('menuToggle', { defaultValue: 'Toggle navigation' })} />
           <Link
             href={localizedHref('/', lang)}
-            className="absolute top-0 left-0 size-full z-[10] lg:relative btn btn-ghost px-2 normal-case flex flex-grow lg:flex-none lg:!w-auto"
+            className="absolute top-0 left-0 size-full z-10 lg:relative btn btn-ghost px-2 normal-case flex flex-grow lg:flex-none lg:!w-auto"
           >
-            <Image src="/static/images/novanest-holding.png" alt="NovaNest Holding" width={150} height={64} className="h-12 w-auto" priority />
+            <Image src="/static/images/novanest-holding.png" alt={lang === 'fa' ? 'نووانست هلدینگ' : 'NovaNest Holding'} width={150} height={64} className="h-12 w-auto" priority />
           </Link>
         </div>
         <div className="navbar-center hidden lg:flex flex-grow justify-center h-full">

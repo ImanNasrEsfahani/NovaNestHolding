@@ -78,7 +78,7 @@ export default function GovernmentFeeSchedule({ lang }: { lang: string }) {
                   {row.detail && <span className="mt-1 block text-xs font-normal leading-5 text-gray-500">{row.detail}</span>}
                   {row.historical && <span className="mt-2 block w-fit rounded bg-amber-100 px-2 py-1 text-xs font-bold text-amber-900">{persian ? 'برنامه بسته' : 'CLOSED STREAM'}</span>}
                 </th>
-                <td className="w-[25%] px-4 py-4 font-semibold">{row.amount}</td>
+                <td className="w-1/4 px-4 py-4 font-semibold">{row.amount}</td>
                 <td className="px-4 py-4 leading-6">{row.notes}</td>
               </tr>
             ))}

@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import FeatherArrowUp from '@/components/icons/common/FeatherArrowUp';
 
-export default function ScrollUpButton () {
+export default function ScrollUpButton ({ lang = 'en' }: { lang?: string }) {
   const [showButton, setShowButton] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
 
@@ -38,6 +38,8 @@ export default function ScrollUpButton () {
 
   return (
     <button
+      type="button"
+      aria-label={lang === 'fa' ? 'بازگشت به بالای صفحه' : 'Scroll to top'}
       onClick={scrollToTop}
       className={`scroll-up-btn ${
         showButton ? 'show' : 'hidden'

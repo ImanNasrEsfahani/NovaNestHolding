@@ -56,7 +56,7 @@ const pages = {
     fa: { title: 'همکاری با ما', description: 'اگر به همکاری با نووانست هلدینگ علاقه‌مند هستید، سوابق حرفه‌ای، تخصص و حوزه‌های مورد علاقه خود را از طریق فرم درخواست همکاری ارسال کنید.', imageAlt: 'فرصت‌های همکاری حرفه‌ای با نووانست هلدینگ' },
   },
   'join-our-team': {
-    image: '/static/images/join-our-team-form/header.png',
+    image: '/static/images/our-team/header.png',
     width: 1400, height: 787,
     en: { title: 'Join Our Professional Team', description: 'Apply to join the NovaNest professional team. Introduce your skills, background and experience to explore collaboration in our international business network.', imageAlt: 'Join the NovaNest professional team' },
     fa: { title: 'پیوستن به تیم حرفه‌ای نووانست', description: 'برای پیوستن به تیم حرفه‌ای نووانست درخواست دهید و مهارت‌ها، سوابق و تجربه خود را برای بررسی فرصت‌های همکاری در شبکه بین‌المللی کسب‌وکار معرفی کنید.', imageAlt: 'پیوستن به تیم حرفه‌ای نووانست' },
@@ -68,7 +68,7 @@ const pages = {
     fa: { title: 'پیوستن به شبکه منتورها', description: 'تخصص و تجربه خود را از طریق شبکه منتورهای نووانست با کارآفرینان و تیم‌های استارتاپی به اشتراک بگذارید، فرصت‌های منتورینگ را بررسی کنید و درخواست دهید.', imageAlt: 'منتورینگ استارتاپ‌ها و راهنمایی حرفه‌ای در نووانست' },
   },
   'join-as-a-trainee': {
-    image: '/static/images/join-as-a-trainee/header.png',
+    image: '/static/images/our-team/header.png',
     width: 1400, height: 787,
     en: { title: 'Join as a Trainee', description: 'Build practical skills through real startup projects, professional mentorship and structured learning. Explore NovaNest’s trainee pathway and register.', imageAlt: 'Trainee and hands-on learning opportunities at NovaNest' },
     fa: { title: 'پیوستن به دوره کارآموزی', description: 'با پروژه‌های واقعی استارتاپی، راهنمایی منتورهای حرفه‌ای و یادگیری ساختارمند مهارت کسب کنید. مسیر کارآموزی نووانست را بررسی کرده و ثبت‌نام کنید.', imageAlt: 'فرصت‌های کارآموزی و یادگیری عملی در نووانست' },

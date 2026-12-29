@@ -206,7 +206,7 @@ export default function JoinOurTeamClient({ translations, lang }: JoinOurTeamCli
     setSelectProfessorContract(event.target.value);
   };
 
-  const { csrfToken, handleTokenChange, handleSubmitingChange, handleSendChange, handleNotifChange, handleSuccessChange
+  const { csrfToken, handleTokenChange, handleSendChange
   } = useSubmit();
 
   useEffect(() => {

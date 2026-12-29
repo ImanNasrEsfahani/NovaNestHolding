@@ -23,7 +23,7 @@ export default function Footer({ lang }: { lang: string }) {
           </div>
           <div className="mt-2 pb-1 flex flex-row items-center gap-4">
             <Link aria-label="Instagram" href="https://instagram.com/novanest.venture" className="hover:text-primary" target="_blank" rel="noopener noreferrer"><Instagram /></Link>
-            <Link aria-label="Email" href="mailto:info@novanestholding.com" className="hover:text-primary"><Envelope /></Link>
+            <Link aria-label={lang === 'fa' ? 'ایمیل' : 'Email'} href="mailto:info@novanestholding.com" className="hover:text-primary"><Envelope /></Link>
             <Link aria-label="Whatsapp" href="https://wa.me/17789865432" className="hover:text-primary" target="_blank" rel="noopener noreferrer"><Whatsapp /></Link>
             <Link aria-label="Linkedin" href="https://www.linkedin.com/company/novanestventure/" className="hover:text-primary" target="_blank" rel="noopener noreferrer"><LinkedIn /></Link>
             <Link aria-label="Facebook" href="https://www.facebook.com/people/NovaNest-Venture/pfbid02MEtyGfDFbdWqRF4mTkxieN1iwrtYwTG48x13C72J89gBFDxjpbSKJNpxQLchGa59l/" className="hover:text-primary" target="_blank" rel="noopener noreferrer"><Facebook /></Link>
@@ -61,8 +61,8 @@ export default function Footer({ lang }: { lang: string }) {
         </div>
       </div>
       <div className="max-w-responsive mx-auto p-4 border-t border-tableHeader text-center text-tableHeader">
-        <span>{`© Copyright ${new Date().getFullYear()} by `}</span>
-        <Link href={localizedHref('/', lang)} className="text-tableHeader">NovaNest</Link>
+        <span>{lang === 'fa' ? `© ${new Date().getFullYear()} — تمامی حقوق محفوظ است؛ ` : `© Copyright ${new Date().getFullYear()} by `}</span>
+        <Link href={localizedHref('/', lang)} className="text-tableHeader">{lang === 'fa' ? 'نووانست هلدینگ' : 'NovaNest Holding'}</Link>
       </div>
     </footer>
   );

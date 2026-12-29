@@ -5,25 +5,65 @@
       "type": "dropdown",
       "href": "#",
       "submenuItems": [
-        { "label": "سرمایه‌گذاری", "href": "fa/investment" },
-        { "label": "شتابدهی", "href": "fa/acceleration" },
-        { "label": "کارآفرینی", "type": "link", "href": "fa/pnp", "submenuItems": [] }
+        {
+          "label": "سرمایه‌گذاری",
+          "href": "fa/investment"
+        },
+        {
+          "label": "شتابدهی",
+          "href": "fa/acceleration"
+        },
+        {
+          "label": "کارآفرینی",
+          "type": "link",
+          "href": "fa/pnp",
+          "submenuItems": []
+        }
       ]
     },
     {
-      "label": "Forms",
+      "label": "فرم‌ها",
       "type": "dropdown",
       "href": "#",
       "submenuItems": [
-        { "label": "Startup Validation", "href": "fa/startups-validation" },
-        { "label": "Investor Registration", "href": "fa/investor-registration" },
-        { "label": "Affiliate Registration", "href": "fa/affiliate-registration-form" },
-        { "label": "Join Our Team", "href": "fa/join-our-team" },
-        { "label": "Join as a Mentor", "href": "fa/join-as-a-mentor" },
-        { "label": "Join as a Trainee", "href": "fa/join-as-a-trainee" }
+        {
+          "label": "ارزیابی استارتاپ",
+          "href": "fa/startups-validation"
+        },
+        {
+          "label": "ثبت‌نام سرمایه‌گذار",
+          "href": "fa/investor-registration"
+        },
+        {
+          "label": "ثبت‌نام شریک تجاری",
+          "href": "fa/affiliate-registration-form"
+        },
+        {
+          "label": "پیوستن به تیم ما",
+          "href": "fa/join-our-team"
+        },
+        {
+          "label": "پیوستن به‌عنوان منتور",
+          "href": "fa/join-as-a-mentor"
+        },
+        {
+          "label": "پیوستن به‌عنوان کارآموز",
+          "href": "fa/join-as-a-trainee"
+        }
       ]
     },
-    { "label": "درباره ما", "type": "link", "href": "fa/about-us", "submenuItems": [] },
-    { "label": "تیم ما", "type": "link", "href": "fa/our-team", "submenuItems": [] }
-  ]
+    {
+      "label": "درباره ما",
+      "type": "link",
+      "href": "fa/about-us",
+      "submenuItems": []
+    },
+    {
+      "label": "تیم ما",
+      "type": "link",
+      "href": "fa/our-team",
+      "submenuItems": []
+    }
+  ],
+  "menuToggle": "باز و بسته کردن منو"
 }

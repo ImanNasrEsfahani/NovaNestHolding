@@ -62,7 +62,7 @@ export default function AffiliateProfile(props: AffiliateProfileProps) {
         <aside className="flex w-full flex-col items-center gap-6 rounded-xl border border-[#E9DED1] bg-white px-4 py-6 shadow lg:w-1/3 lg:px-6">
           <div className="relative flex h-64 w-64 items-center justify-center overflow-hidden rounded-full border-4 border-white bg-whiteGold shadow-md md:h-72 md:w-72">
             {logo ? (
-              <Image src={logo} alt={`${partner.name} logo`} fill sizes="288px" className="object-contain p-6" priority />
+              <Image src={logo} alt={lang === 'fa' ? `لوگوی ${partner.name}` : `${partner.name} logo`} fill sizes="288px" className="object-contain p-6" priority />
             ) : (
               <span aria-hidden="true" className="font-header text-5xl font-bold text-primary">{initials(partner.name)}</span>
             )}
@@ -122,6 +122,7 @@ export default function AffiliateProfile(props: AffiliateProfileProps) {
             title={ui.certificates}
             emptyLabel={ui.noCertificates}
             viewLabel={ui.viewCertificate}
+            lang={lang}
           />
         </aside>
 
@@ -150,7 +151,7 @@ export default function AffiliateProfile(props: AffiliateProfileProps) {
             {props.formVariant === 'application' ? (
               <AffiliateApplicationForm slug={partner.slug} affiliateName={partner.name} lang={lang} />
             ) : (
-              <AffiliateContactForm affiliateName={partner.name} affiliateSlug={partner.slug} labels={props.formLabels} />
+              <AffiliateContactForm affiliateSlug={partner.slug} labels={props.formLabels} lang={lang === 'fa' ? 'fa' : 'en'} />
             )}
           </section>
         </div>

@@ -77,14 +77,10 @@ export default function StartupFormFormClient({ lang, translations }: Props) {
   const {
     // csrfToken,
     // handleTokenChange,
-    handleSubmitingChange,
     handleSendChange,
-    handleNotifChange,
-    handleSuccessChange,
     startupFormType,
     setStartUpFormType,
     filesCounter,
-    handleFileCounterChange,
     solutionsLevel,
     handleSolutionsLevelChange
   } = useSubmit((s) => s)
@@ -161,7 +157,7 @@ export default function StartupFormFormClient({ lang, translations }: Props) {
 
   // register radio field once so validation works and we can reuse handlers
   const startupField = register('startupType', {
-    required: 'Please select one option'
+    required: lang === 'fa' ? 'لطفاً یک گزینه انتخاب کنید.' : 'Please select one option'
   });
 
   const errorsList = Object.entries(errors).map(([name, value]) => ({
@@ -204,7 +200,7 @@ export default function StartupFormFormClient({ lang, translations }: Props) {
 
         <div className='w-full h-auto px-0 md:px-4'>
           <div className='h-auto w-full flex flex-col gap-2'>
-            <div className="h-auto w-full grid gap-6 grid-cols-1 lg:grid-cols-3">
+            <div className="h-auto w-full grid gap-6 grid-cols-1 lg:grid-cols-3" role="radiogroup" aria-label={translations.secondTitle} aria-invalid={Boolean(errors.startupType)} aria-describedby={errors.startupType ? 'startup-type-error' : undefined}>
               {['MVP', 'FirstSale', 'SaleDevelopment'].map((key) => {
                 const label = (translations as any)[key];
                 const isSelected = startupFormType === label;
@@ -230,6 +226,7 @@ export default function StartupFormFormClient({ lang, translations }: Props) {
                           >
                             <input
                               type="radio"
+                              aria-label={label}
                               className="absolute inset-0 size-full opacity-0 cursor-pointer"
                               value={label}
                               {...startupField}
@@ -238,7 +235,6 @@ export default function StartupFormFormClient({ lang, translations }: Props) {
                                 startupField.onChange?.(e);
                                 setStartUpFormType?.(e.target.value);
                               }}
-                              aria-invalid={!!errors.startupType}
                             />
                           </div>
                         </div>
@@ -255,8 +251,8 @@ export default function StartupFormFormClient({ lang, translations }: Props) {
 
             {/* show validation error for the radio group */}
             {errors.startupType && (
-              <p className="mt-2 text-sm text-red-500" role="alert">
-                {errors.startupType?.message ?? 'Please select one option'}
+              <p id="startup-type-error" className="mt-2 text-sm text-red-500" role="alert">
+                {errors.startupType?.message ?? (lang === 'fa' ? 'لطفاً یک گزینه انتخاب کنید.' : 'Please select one option')}
               </p>
             )}
 
@@ -266,7 +262,6 @@ export default function StartupFormFormClient({ lang, translations }: Props) {
                 <div className="overflow-hidden transition-[max-height,opacity,transform,padding] duration-700 ease-out origin-top min-h-0 opacity-100 translate-y-0 py-6 pointer-events-auto">
                   <StartUpMvpRefactore
                     lang={lang}
-                    handleFileCounterChange={handleFileCounterChange}
                     handlePitchFileChange={handlePitchFileChange}
                     handleBusinessFileChange={handleBusinessFileChange}
                     handleFinancialFileChange={handleFinancialFileChange}
@@ -276,7 +271,6 @@ export default function StartupFormFormClient({ lang, translations }: Props) {
                     setValue={setValue}
                     handleSolutionsLevelChange={handleSolutionsLevelChange}
                     solutionsLevel={solutionsLevel}
-                    handleFinancialModelFileChange={handleFinancialModelFileChange}
                     required={startupFormType === translations.MVP}
                     submitCount={submitCount}
                   />
@@ -288,7 +282,6 @@ export default function StartupFormFormClient({ lang, translations }: Props) {
                 <div className="overflow-hidden transition-[max-height,opacity,transform,padding] duration-700 ease-out origin-top min-h-0 opacity-100 translate-y-0 py-6 pointer-events-auto">
                   <StartUpFirstSaleRefactor
                     lang={lang}
-                    handleFileCounterChange={handleFileCounterChange}
                     handlePitchFileChange={handlePitchFileChange}
                     handleBusinessFileChange={handleBusinessFileChange}
                     handleFinancialFileChange={handleFinancialFileChange}
@@ -298,7 +291,6 @@ export default function StartupFormFormClient({ lang, translations }: Props) {
                     setValue={setValue}
                     handleSolutionsLevelChange={handleSolutionsLevelChange}
                     solutionsLevel={solutionsLevel}
-                    handleFinancialModelFileChange={handleFinancialModelFileChange}
                     required={startupFormType === translations.FirstSale}
                     submitCount={submitCount}
                   />
@@ -310,7 +302,6 @@ export default function StartupFormFormClient({ lang, translations }: Props) {
                 <div className="overflow-hidden transition-[max-height,opacity,transform,padding] duration-700 ease-out origin-top min-h-0 opacity-100 translate-y-0 py-6 pointer-events-auto">
                   <StartUpSaleDevelopRefactore
                     lang={lang}
-                    handleFileCounterChange={handleFileCounterChange}
                     handlePitchFileChange={handlePitchFileChange}
                     handleBusinessFileChange={handleBusinessFileChange}
                     handleFinancialFileChange={handleFinancialFileChange}
@@ -320,7 +311,6 @@ export default function StartupFormFormClient({ lang, translations }: Props) {
                     setValue={setValue}
                     handleSolutionsLevelChange={handleSolutionsLevelChange}
                     solutionsLevel={solutionsLevel}
-                    handleFinancialModelFileChange={handleFinancialModelFileChange}
                     required={startupFormType === translations.SaleDevelopment}
                     submitCount={submitCount}
                   />

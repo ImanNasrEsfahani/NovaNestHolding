@@ -24,7 +24,6 @@ interface FileUploadRef {
 }
 
 export default function JoinOurTeamFormClient({ lang, translations }: Props) {
-  const NOTIFICATION_DURATION = 15000;
   const { send } = useSubmit();
   const [submissionResult, setSubmissionResult] = useState<{ status: 'success' | 'pending' | 'error'; message: string } | null>(null);
 
@@ -42,7 +41,7 @@ export default function JoinOurTeamFormClient({ lang, translations }: Props) {
     defaultValues: initialJoinOurTeamFormData
   });
 
-  const { csrfToken, handleTokenChange, handleSubmitingChange, handleSendChange, handleNotifChange, handleSuccessChange } = useSubmit();
+  const { csrfToken, handleTokenChange, handleSendChange } = useSubmit();
   const { cvFileState, handleCvFileChange } = useFile();
 
   const fileUploadRef = useRef<FileUploadRef>(null);  // Create ref for FileUpload
