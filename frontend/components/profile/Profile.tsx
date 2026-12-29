@@ -1,7 +1,7 @@
 import React from 'react';
 import { getServerTranslation } from 'app/i18n';
 
-import Image from 'next/image';
+import Image from '@/components/common/VersionedImage';
 import PreferredContactLinks from '@/components/profile/PreferredContactLinks';
 import mentorOrganizationEmails from '@/components/profile/mentorOrganizationEmails.json';
 import ContactForm from '@/components/profile/ContactForm';

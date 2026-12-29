@@ -1,3 +1,4 @@
+import { versionedAssetUrl } from './versionedAssetUrl';
 import type { Metadata } from 'next';
 import { SITE_URL } from '@/utils/site';
 import { persianAffiliateSlugs } from '@/utils/publicRoutes';
@@ -71,12 +72,14 @@ function resolveSocialImage(image: PageMetadataOptions['image'], alt: string, br
         const knownDimensions = absolute.origin === new URL(SITE_URL).origin
           ? AFFILIATE_IMAGE_DIMENSIONS[absolute.pathname]
           : undefined;
-        return { ...knownDimensions, ...candidate, url: absolute.toString(), alt: candidate?.alt || alt };
+        return { ...knownDimensions, ...candidate, url: absolute.origin === new URL(SITE_URL).origin
+          ? new URL(versionedAssetUrl(`${absolute.pathname}${absolute.search}${absolute.hash}`), `${SITE_URL}/`).toString()
+          : absolute.toString(), alt: candidate?.alt || alt };
       }
     } catch { /* fall back to the existing brand image */ }
   }
   return {
-    url: new URL(DEFAULT_SOCIAL_IMAGE, `${SITE_URL}/`).toString(),
+    url: new URL(versionedAssetUrl(DEFAULT_SOCIAL_IMAGE), `${SITE_URL}/`).toString(),
     width: 963,
     height: 963,
     alt: brand,

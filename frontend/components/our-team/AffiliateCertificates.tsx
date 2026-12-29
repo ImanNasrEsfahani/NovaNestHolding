@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import Image from 'next/image';
+import Image from '@/components/common/VersionedImage';
 import type { PointerEvent as ReactPointerEvent, MouseEvent as ReactMouseEvent } from 'react';
 import type { AffiliateCertificate } from './AffiliateTypes';
 import { safeCertificate } from './AffiliateTypes';

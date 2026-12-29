@@ -7,7 +7,7 @@ import { getServerTranslation } from 'app/i18n';
 // import CallToAction from '@/components/common/CallToAction';
 import Intro from '@/components/common/Intro';
 import Accordion from '@/components/startup/Accordions';
-import Image from 'next/image';
+import Image from '@/components/common/VersionedImage';
 import '../../[lang]/globals.css';
 import AboutUs from '@/components/home/AboutUs';
 import TraineeRegistrationForm from '@/components/join-as-a-trainee/TraineeRegistrationForm';

@@ -3,7 +3,7 @@ import { staticPageSchema } from '@/utils/structuredData';
 import Banner from '@/components/common/Banner';
 import MentorRegistrationForm from '@/components/join-as-mentor/MentorRegistrationForm';
 import Accordions from '@/components/startup/Accordions';
-import Image from 'next/image';
+import Image from '@/components/common/VersionedImage';
 import type { Metadata } from 'next';
 import { getStaticPageMetadata } from '@/utils/pageMetadata';
 import { getServerTranslation } from 'app/i18n';

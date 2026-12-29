@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import Image from '@/components/common/VersionedImage';
 import useSeamlessAutoScroll from './useSeamlessAutoScroll';
 import styles from './PeopleCarousel.module.css';
 import { safeLocalImage } from './AffiliateTypes';

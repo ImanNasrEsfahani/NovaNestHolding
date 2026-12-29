@@ -1,5 +1,5 @@
 import React from 'react';
-import Image from 'next/image';
+import Image from '@/components/common/VersionedImage';
 import { getServerTranslation } from 'app/i18n';
 import ButtonRefactor from '@/components/common/ButtonRefactor';
 

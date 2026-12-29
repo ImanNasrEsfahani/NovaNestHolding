@@ -1,3 +1,4 @@
+import { versionedAssetUrl } from './versionedAssetUrl';
 import { SITE_URL } from './site';
 import { getStaticPageMetadata, type StaticPageKey } from './pageMetadata';
 import { metadataLanguage, summarizeMetadataText } from './socialMetadata';
@@ -15,7 +16,7 @@ const graph = (...nodes: SchemaNode[]): SchemaGraph => ({ '@context': 'https://s
 
 function localImage(path?: string): string | undefined {
   return path && /^\/static\/images\/[a-z0-9/_-]+\.(png|jpe?g|webp|svg)$/i.test(path) && !path.includes('..')
-    ? new URL(path, `${SITE_URL}/`).href : undefined;
+    ? new URL(versionedAssetUrl(path), `${SITE_URL}/`).href : undefined;
 }
 
 function externalUrl(value: string): string | undefined {

@@ -1,6 +1,6 @@
 import React from 'react';
 import { getServerTranslation } from 'app/i18n';
-import Image from 'next/image';
+import Image from '@/components/common/VersionedImage';
 import GoldenListCards from '@/components/common/GoldenListCards';
 
 export default function WhyChoose({ lang }: { lang: string }) {

@@ -1,5 +1,5 @@
 // Static cards and navigation CTAs render on the server.
-import Image from 'next/image';
+import Image from '@/components/common/VersionedImage';
 import Link from 'next/link';
 import NavigationButton from '@/components/common/NavigationButton';
 import { localizedHref } from '@/utils/site';

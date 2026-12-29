@@ -1,3 +1,4 @@
+import { versionedAssetUrl } from '@/utils/versionedAssetUrl';
 export default async function Banner({
   image,
   title,
@@ -20,7 +21,7 @@ export default async function Banner({
     <div className={`relative ${className} h-[80vh]`}>
       <div
         style={{
-          backgroundImage: `url(${image})`,
+          backgroundImage: `url(${versionedAssetUrl(image)})`,
           backgroundPosition: backgroundPosition,
           backgroundSize: backgroundSize
         }}

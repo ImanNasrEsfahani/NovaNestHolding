@@ -8,7 +8,7 @@ import { initialJoinOurTeamFormData } from '../../initials/initObjects';
 import { submitWorkWithUsForm } from '@/services/forms/work-with-us';
 import { useSubmit } from 'stores/dataStore';
 import { useFile } from 'stores/fileStore';
-import Image from 'next/image';
+import Image from '@/components/common/VersionedImage';
 import PersonalInfoSection from '@/components/join-our-team/sections/PersonalInfoSection';
 import AcademicInfoSection from '@/components/join-our-team/sections/AcademicInfoSection';
 import ButtonRefactor from '@/components/common/ButtonRefactor';

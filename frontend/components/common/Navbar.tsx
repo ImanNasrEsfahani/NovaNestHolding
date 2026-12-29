@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/common/VersionedImage';
 import Link from 'next/link';
 import React from 'react';
 import { getServerTranslation } from 'app/i18n';

@@ -7,6 +7,8 @@ import { SITE_URL } from '@/utils/site';
 import { createPageMetadata, DEFAULT_SITE_TITLE } from '@/utils/socialMetadata';
 import { dir } from 'i18next';
 import { languages } from 'app/i18n/setting';
+import { primaryFontHref, siteFontCss } from '@/utils/siteFonts';
+import { versionedAssetUrl } from '@/utils/versionedAssetUrl';
 import './globals.css';
 
 // Site-wide fallbacks have no canonical or Open Graph URL. Every page supplies
@@ -33,24 +35,26 @@ export default function RootLayout({
   return (
     <html lang={lang} dir={dir(lang)}>
       <head>
+        <link rel="preload" href={primaryFontHref(lang)} as="font" type="font/woff2" crossOrigin="anonymous" />
+        <style>{siteFontCss}</style>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="apple-touch-icon" sizes="57x57" href="/apple-icon-57x57.png" />
-        <link rel="apple-touch-icon" sizes="60x60" href="/apple-icon-60x60.png" />
-        <link rel="apple-touch-icon" sizes="72x72" href="/apple-icon-72x72.png" />
-        <link rel="apple-touch-icon" sizes="76x76" href="/apple-icon-76x76.png" />
-        <link rel="apple-touch-icon" sizes="114x114" href="/apple-icon-114x114.png" />
-        <link rel="apple-touch-icon" sizes="120x120" href="/apple-icon-120x120.png" />
-        <link rel="apple-touch-icon" sizes="144x144" href="/apple-icon-144x144.png" />
-        <link rel="apple-touch-icon" sizes="152x152" href="/apple-icon-152x152.png" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png" />
-        <link rel="icon" type="image/x-icon" sizes="any" href="/favicon.ico?v=20261102" />
-        <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192x192.png" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-        <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+        <link rel="apple-touch-icon" sizes="57x57" href={versionedAssetUrl('/apple-icon-57x57.png')} />
+        <link rel="apple-touch-icon" sizes="60x60" href={versionedAssetUrl('/apple-icon-60x60.png')} />
+        <link rel="apple-touch-icon" sizes="72x72" href={versionedAssetUrl('/apple-icon-72x72.png')} />
+        <link rel="apple-touch-icon" sizes="76x76" href={versionedAssetUrl('/apple-icon-76x76.png')} />
+        <link rel="apple-touch-icon" sizes="114x114" href={versionedAssetUrl('/apple-icon-114x114.png')} />
+        <link rel="apple-touch-icon" sizes="120x120" href={versionedAssetUrl('/apple-icon-120x120.png')} />
+        <link rel="apple-touch-icon" sizes="144x144" href={versionedAssetUrl('/apple-icon-144x144.png')} />
+        <link rel="apple-touch-icon" sizes="152x152" href={versionedAssetUrl('/apple-icon-152x152.png')} />
+        <link rel="apple-touch-icon" sizes="180x180" href={versionedAssetUrl('/apple-icon-180x180.png')} />
+        <link rel="icon" type="image/x-icon" sizes="any" href={versionedAssetUrl('/favicon.ico')} />
+        <link rel="icon" type="image/png" sizes="192x192" href={versionedAssetUrl('/android-icon-192x192.png')} />
+        <link rel="icon" type="image/png" sizes="32x32" href={versionedAssetUrl('/favicon-32x32.png')} />
+        <link rel="icon" type="image/png" sizes="96x96" href={versionedAssetUrl('/favicon-96x96.png')} />
+        <link rel="icon" type="image/png" sizes="16x16" href={versionedAssetUrl('/favicon-16x16.png')} />
         <link rel="manifest" href="/manifest.json" />
         <meta name="msapplication-TileColor" content="#ffffff" />
-        <meta name="msapplication-TileImage" content="/ms-icon-144x144.png" />
+        <meta name="msapplication-TileImage" content={versionedAssetUrl('/ms-icon-144x144.png')} />
         <meta name="theme-color" content="#ffffff" />
       </head>
       <body>

@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/common/VersionedImage';
 import Link from 'next/link';
 import type { AffiliatePartner, AffiliatesContent } from './AffiliateTypes';
 import { initials, safeCertificate, safeLocalImage, safeWebsite } from './AffiliateTypes';

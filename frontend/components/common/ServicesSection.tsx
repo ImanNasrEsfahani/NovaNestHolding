@@ -1,5 +1,5 @@
 import React from 'react';
-import Image from 'next/image';
+import Image from '@/components/common/VersionedImage';
 import Accordion from '@/components/startup/Accordions';
 
 type Props = {

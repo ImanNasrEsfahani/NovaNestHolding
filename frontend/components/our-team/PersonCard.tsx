@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import Image from '@/components/common/VersionedImage';
 import Link from 'next/link';
 import LinkedInIcon from '../icons/footer/LinkedIn';
 import type { Person } from '@/types/global';

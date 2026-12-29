@@ -3,7 +3,7 @@ import Link from 'next/link';
 import IconRoundedEmail from '@/components/icons/IconRoundedEmail';
 import IconRoundedInstagram from '@/components/icons/IconInstagramRounded';
 import IconWeb from '@/components/icons/IconWeb';
-import Image from 'next/image';
+import Image from '@/components/common/VersionedImage';
 
 export default function AboutusPersonalTabs({
   image,

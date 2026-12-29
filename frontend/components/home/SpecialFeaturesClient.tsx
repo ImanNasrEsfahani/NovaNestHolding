@@ -1,7 +1,7 @@
 // These are ordinary links and static content. Rendering them on the server
 // avoids shipping the framer-motion animation runtime to the homepage.
 import { localizedHref } from '@/utils/site';
-import Image from 'next/image';
+import Image from '@/components/common/VersionedImage';
 
 interface Feature {
   id: string;

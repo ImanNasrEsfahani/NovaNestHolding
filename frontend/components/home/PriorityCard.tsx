@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/common/VersionedImage';
 
 export default function PriorityCard({ title, image }: { title: string; image: string }) {
   const correctedTitle = title.replace(/Artificial Inteligent/gi, 'Artificial Intelligence');

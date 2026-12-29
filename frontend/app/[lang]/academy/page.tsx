@@ -2,7 +2,7 @@ import JsonLd from '@/components/common/JsonLd';
 import { staticPageSchema } from '@/utils/structuredData';
 import type { Metadata } from 'next';
 import { getStaticPageMetadata } from '@/utils/pageMetadata';
-import Image from 'next/image';
+import Image from '@/components/common/VersionedImage';
 import { getServerTranslation } from 'app/i18n';
 import Banner from '@/components/common/Banner';
 import CallToAction from '@/components/common/CallToAction';

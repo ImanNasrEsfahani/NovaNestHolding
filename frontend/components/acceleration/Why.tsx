@@ -1,6 +1,6 @@
 import React from 'react';
 import { getServerTranslation } from 'app/i18n';
-import Image from 'next/image';
+import Image from '@/components/common/VersionedImage';
 
 export default function Why({ lang }: { lang: string }) {
   const { t } = getServerTranslation(lang, 'acceleration');

@@ -1,5 +1,5 @@
 import React from 'react';
-import Image from 'next/image';
+import Image from '@/components/common/VersionedImage';
 import { getServerTranslation } from 'app/i18n';
 
 export default function WhyStartBusiness({ lang }: { lang: string }) {

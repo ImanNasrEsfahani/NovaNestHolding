@@ -1,5 +1,7 @@
 'use client';
 
+import { versionedAssetUrl } from '@/utils/versionedAssetUrl';
+
 import { useEffect, useState } from 'react';
 import ErrorPanel from '@/components/common/ErrorPanel';
 import { errorCopy, errorLanguage } from '@/utils/errorPage';
@@ -19,7 +21,7 @@ export default function GlobalError({ reset }: ErrorProps) {
         <title>{`${copy.title} | ${copy.brand}`}</title>
         <meta name="robots" content="noindex,nofollow" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" href="/favicon.ico" />
+        <link rel="icon" href={versionedAssetUrl('/favicon.ico')} />
       </head>
       <body style={{ margin: 0 }}>
         <ErrorPanel status={500} lang={lang} onRetry={reset} />

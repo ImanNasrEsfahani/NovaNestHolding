@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import Image from '@/components/common/VersionedImage';
 import Link from 'next/link';
 import { AffiliatePartner, AffiliatesContent, initials, safeLocalImage } from './AffiliateTypes';
 import useSeamlessAutoScroll from './useSeamlessAutoScroll';

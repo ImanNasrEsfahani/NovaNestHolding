@@ -1,3 +1,4 @@
+import { versionedAssetUrl } from '@/utils/versionedAssetUrl';
 import Link from 'next/link';
 import React from 'react';
 
@@ -36,7 +37,7 @@ export default function Businesses({ heading, items = [], className = '' }: Prop
                 <div
                   className="absolute inset-0 transform transition-transform duration-200 ease-out group-hover:scale-105"
                   style={{
-                    backgroundImage: `url(${it.image})`,
+                    backgroundImage: `url(${versionedAssetUrl(it.image)})`,
                     backgroundPosition,
                     backgroundSize,
                     backgroundRepeat: 'no-repeat'
