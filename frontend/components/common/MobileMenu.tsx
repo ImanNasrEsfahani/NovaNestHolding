@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import type { MenuEntry } from './menuTypes';
-import { appHref } from '@/utils/site';
+import { localizedHref } from '@/utils/site';
 
 interface MobileMenuProps {
   menuItems: MenuEntry[];
@@ -87,7 +87,7 @@ export default function MobileMenu({ menuItems, toggleLabel }: MobileMenuProps) 
                       {(item.submenuItems ?? []).map(({ label, href }) => (
                         <li key={label}>
                           <Link
-                            href={appHref(href)}
+                            href={localizedHref(href)}
                             className="whitespace-nowrap text-base-content hover:text-primary block px-2 py-2"
                             onClick={closeMenu}
                           >
@@ -101,7 +101,7 @@ export default function MobileMenu({ menuItems, toggleLabel }: MobileMenuProps) 
               </li>
             ) : (
               <li key={item.label}>
-                <Link href={appHref(item.href)} className="whitespace-nowrap text-base-content hover:text-primary" onClick={closeMenu}>
+                <Link href={localizedHref(item.href)} className="whitespace-nowrap text-base-content hover:text-primary" onClick={closeMenu}>
                   {item.label}
                 </Link>
               </li>

@@ -21,17 +21,17 @@
   "buttonTitle": "More info",
   "featureCards": [
     {
-      "link": "/startups-form?type=MVP",
+      "link": "/en/startups-validation?type=MVP",
       "title": "1. MVP ",
       "description": "MVP is a version of a product with just enough features to be usable by early customers who can then provide feedback for future product development. This way, you are able to create the tangible product that provides the best and most appealing user experience for the most economical cost, an that can challenge and validate assumptions about a product's requirements."
     },
     {
-      "link": "/startups-form?type=FirstSale",
+      "link": "/en/startups-validation?type=FirstSale",
       "title": "2. First Sale",
       "description": "In business, product development (PD) covers the complete process of bringing a new product to market, renewing an existing product and introducing a product in a new market. You need to create a brand that helps you stand out from competitors by connecting with the values and emotions of your target customer. Among various business considerations, product design and the transformation into a product available for sale, and finally the means for it to generate income are the most important factors."
     },
     {
-      "link": "/startups-form?type=SaleDevelopment",
+      "link": "/en/startups-validation?type=SaleDevelopment",
       "title": "3. Sale Development",
       "description": "Collaborate with manufacturers to ensure a high quality product delivered to buyer's doors that exceeds customer expectations. Sales development is usually an organization that sits between the marketing and sales functions of a business and is responsible for the front-end of the sales cycle including identifying, connecting with, and qualifying leads. They normally set up qualified meetings between a salesperson and potential buyers with a high probability of purchasing a product."
     }

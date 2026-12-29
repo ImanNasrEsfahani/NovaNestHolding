@@ -16,7 +16,6 @@ export default function ApplyFormPage({
   params: { lang: string };
 }) {
   const { t } = getServerTranslation(lang, 'formComponent');
-  const base = process.env.NEXT_PUBLIC_BASE_URL || "";
 
   return (
     <>
@@ -42,7 +41,7 @@ export default function ApplyFormPage({
           AboutUsContent: t('joinAsATrainee.aboutUS.aboutUsContent', { returnObjects: true }),
           ReadMore: t('joinAsATrainee.aboutUS.readMore', { returnObjects: true }),
         }}
-        href={`${base}/about-us`}
+        href="/en/about-us"
       />
 
       <Intro

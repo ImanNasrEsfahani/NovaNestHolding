@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import type { MenuEntry } from './menuTypes';
-import { appHref } from '@/utils/site';
+import { localizedHref } from '@/utils/site';
 
 interface DesktopMenuProps {
   menuItems: MenuEntry[];
@@ -53,7 +53,7 @@ export default function DesktopMenu({ menuItems }: DesktopMenuProps) {
             >
               {(item.submenuItems ?? []).map(({ label, href }) => (
                 <li className="w-full" key={label}>
-                  <Link href={appHref(href)} className="px-2 py-3 text-white hover:text-primary hover:font-bold" onClick={closeDropdown}>
+                  <Link href={localizedHref(href)} className="px-2 py-3 text-white hover:text-primary hover:font-bold" onClick={closeDropdown}>
                     {label}
                   </Link>
                 </li>
@@ -62,7 +62,7 @@ export default function DesktopMenu({ menuItems }: DesktopMenuProps) {
           </li>
         ) : (
           <li key={item.label}>
-            <Link href={appHref(item.href)} className="px-3 py-2 font-medium text-white hover:text-primary hover:font-bold">
+            <Link href={localizedHref(item.href)} className="px-3 py-2 font-medium text-white hover:text-primary hover:font-bold">
               {item.label}
             </Link>
           </li>

@@ -18,7 +18,6 @@ export default function JoinAsMentorPage({
 }: {
   params: { lang: string };
 }) {
-  const base = process.env.NEXT_PUBLIC_BASE_URL || "";
   const { t } = getServerTranslation(lang, "MentorForm");
 
   const benefits = t('benefits', { returnObjects: true }) as Array<{
@@ -59,7 +58,7 @@ export default function JoinAsMentorPage({
           AboutUsContent: t('aboutUS.AboutUsContent', { returnObjects: true }),
           ReadMore: t('aboutUS.ReadMore', { returnObjects: true }),
         }}
-        href={`${base}/about-us`}
+        href="/en/about-us"
       />
 
       <Intro

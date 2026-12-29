@@ -7,8 +7,6 @@ export default function Founder({ lang }: { lang: string }) {
   const { t } = getServerTranslation(lang, 'aboutUs');
   const founder = t('founder', { returnObjects: true }) as any;
 
-  const base = process.env.NEXT_PUBLIC_BASE_URL || "";
-
   return (
     <section className="w-full max-w-responsive mx-auto py-12 px-4 md:px-8 lg:px-16 my-16">
       <div className="bg-whiteGold rounded-2xl shadow-md overflow-hidden">
@@ -39,7 +37,7 @@ export default function Founder({ lang }: { lang: string }) {
               <ButtonRefactor
                 text="Read more"
                 type="link"
-                href={`${base}profile/rasoul-moradimehr`}
+                href="/en/profile/rasoul-moradimehr"
                 bgColor="black"
               />
             </div>

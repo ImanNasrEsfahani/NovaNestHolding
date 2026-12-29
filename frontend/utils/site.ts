@@ -1,3 +1,5 @@
+import { isPublicPersianAffiliatePath } from './publicLocalePolicy';
+
 const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
 
 if (!configuredSiteUrl && process.env.NODE_ENV === 'production') {
@@ -52,13 +54,24 @@ export function appHref(href: string): string {
   return `/${value.replace(/^\/+/, '')}`;
 }
 
-/** Consistent localized internal navigation; preserves external links, queries and hashes. */
+/** Public-page navigation without avoidable locale or legacy-route redirects.
+ * Keep static assets, external URLs, query-only links and fragments unchanged.
+ * Unknown page paths still go through the middleware allowlist (never silently
+ * redirect them to the home page).
+ */
 export function localizedHref(href: string, lang: string = 'en'): string {
   const normalized = appHref(href);
   if (!normalized.startsWith('/') || normalized.startsWith('//')) return normalized;
-  const locale = lang === 'fa' ? 'fa' : 'en';
-  const firstSegment = normalized.split(/[/?#]/)[1];
-  if (firstSegment === 'en' || firstSegment === 'fa') return normalized;
-  if (normalized === '/') return `/${locale}`;
-  return `/${locale}${normalized}`;
+  const splitAt = normalized.search(/[?#]/);
+  const pathname = splitAt < 0 ? normalized : normalized.slice(0, splitAt);
+  const suffix = splitAt < 0 ? '' : normalized.slice(splitAt);
+  // Public files and technical endpoints must never receive a locale prefix.
+  if (/^\/(?:static|_next|api)(?:\/|$)/.test(pathname) || /^\/[^/]+\.[^/]+$/.test(pathname)) return normalized;
+  const requested = pathname === '/en' || pathname === '/fa' || /^\/(?:en|fa)\//.test(pathname)
+    ? pathname : `/${lang === 'fa' ? 'fa' : 'en'}${pathname === '/' ? '' : pathname}`;
+  const path = requested.replace(/\/$/, '');
+  if (/^\/(?:en|fa)\/join-us$/.test(path)) return `/en/join-our-team${suffix}`;
+  const destination = path === '/fa' || (path.startsWith('/fa/') && !isPublicPersianAffiliatePath(path))
+    ? `/en${path.slice(3)}` : path;
+  return `${destination}${suffix}`;
 }

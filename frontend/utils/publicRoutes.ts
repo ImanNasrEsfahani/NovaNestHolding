@@ -1,6 +1,9 @@
 import enTeam from '../app/i18n/locales/en/ourTeam.json';
 import enAffiliates from '../app/i18n/locales/en/ourTeamAffiliates.json';
 import faAffiliates from '../app/i18n/locales/fa/ourTeamAffiliates.json';
+import { persianAffiliateSlugs } from './publicLocalePolicy';
+
+export { persianAffiliateSlugs } from './publicLocalePolicy';
 
 // Existing English pages (Academy remains linked from the Persian footer).
 const staticPaths = [
@@ -9,7 +12,6 @@ const staticPaths = [
   '/join-as-a-trainee', '/join-our-team', '/our-team', '/pnp', '/startups-validation',
 ];
 const profiles = Array.from(new Set(enTeam.roles.Mentors.people.map(person => person.slug).filter(Boolean)));
-export const persianAffiliateSlugs = new Set(['sama-owj-middle-east', 'gohar-afarinan-farda', 'iran-job']);
 const englishPartners = enAffiliates.affiliates.partners;
 const persianPartners = faAffiliates.affiliates.partners.filter(partner =>
   persianAffiliateSlugs.has(partner.slug) && englishPartners.some(en => en.slug === partner.slug));

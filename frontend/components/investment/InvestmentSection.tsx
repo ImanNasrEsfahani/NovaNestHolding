@@ -3,8 +3,6 @@ import ButtonRefactor from '@/components/common/ButtonRefactor';
 
 import { getServerTranslation } from 'app/i18n';
 
-const base = process.env.NEXT_PUBLIC_BASE_URL || "";
-
 export default function InvestmentSection({ lang }: {
     lang: string;
 }) {
@@ -29,10 +27,10 @@ export default function InvestmentSection({ lang }: {
                                 <p>{section.p2}</p>
                             </div>
                             <div className="max-w-xs mx-auto text-center mt-12">
-                                {/* <a href={`${base}${section.href}`} className="btn btn-dark text-white btn-lg normal-case font-light transition duration-150 ease-in-out hover:bg-primary">
+                                {/* <a href={section.href} className="btn btn-dark text-white btn-lg normal-case font-light transition duration-150 ease-in-out hover:bg-primary">
                                     {section.button}
                                 </a> */}
-                                <ButtonRefactor text={section.button} type="link" href={`${base}${section.href}`} />
+                                <ButtonRefactor text={section.button} type="link" href={section.href} />
                             </div>
                         </div>
                     ))}

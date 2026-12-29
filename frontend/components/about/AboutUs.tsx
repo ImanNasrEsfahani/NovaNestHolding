@@ -11,8 +11,6 @@ interface AboutUsProps {
 }
 
 export default function AboutUs({ translations, href }: AboutUsProps) {
-  const base = process.env.NEXT_PUBLIC_BASE_URL || "";
-
   return (
     <div className="w-full max-w-5xl mx-auto flex flex-col items-center justify-center mt-24 mb-16">
       <h1 className="text-2xl md:text-4xl font-header font-bold mb-6">
@@ -30,7 +28,7 @@ export default function AboutUs({ translations, href }: AboutUsProps) {
           <ButtonRefactor
             text={translations.ReadMore}
             type="link"
-            href={`${base}${href}`}
+            href={href}
             bgColor="black"
           />
         </div>

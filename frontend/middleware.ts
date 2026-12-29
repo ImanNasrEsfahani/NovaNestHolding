@@ -1,11 +1,13 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { cookieName } from './app/i18n/setting';
 import { resolvePublicRoute } from './utils/publicRoutes';
+import { errorLanguage, renderNotFoundDocument } from './utils/errorPage';
 
 export const config = {
-  // Infrastructure, real public assets and SEO endpoints are served by Next.js.
-  // Do not exempt arbitrary dotted paths: [lang] could otherwise render them.
-  matcher: ['/((?!api(?:/|$)|_next(?:/|$)|static(?:/|$)).*)'],
+  // Exempt only Next.js runtime infrastructure. The separate Django host
+  // serves the API; this frontend has no /api route handlers.
+  // Bare /api, /static and /_next must not fall through to the [lang] page.
+  matcher: ['/((?!_next/static(?:/|$)|_next/image(?:/|$)|_next/data(?:/|$)|_next/webpack-hmr(?:/|$)).*)'],
 };
 
 const rootAssets = new Set([
@@ -35,6 +37,10 @@ function withLanguage(response: NextResponse, req: NextRequest, language: 'en' |
 export function middleware(req: NextRequest) {
   const pathname = req.nextUrl.pathname;
   if (rootAssets.has(pathname)) return NextResponse.next();
+  // Actual static file paths are served by Next.js (missing files get its 404).
+  // Do not exempt arbitrary extensionless URLs under /static, since a route
+  // such as /static/about-us could otherwise match the dynamic language root.
+  if (/^\/static\/(?:fonts|images|logos|pdfs)\/.+\.[^/]+$/.test(pathname)) return NextResponse.next();
   const decision = resolvePublicRoute(pathname);
   if (decision.kind === 'page') return withLanguage(NextResponse.next(), req, decision.lang);
   if (decision.kind === 'redirect') {
@@ -42,14 +48,14 @@ export function middleware(req: NextRequest) {
     target.pathname = decision.path;
     return withLanguage(NextResponse.redirect(target, decision.status), req, 'en');
   }
-  // A real HTTP 404, not a redirect or a soft 404. Keep the response static and
-  // avoid echoing user-controlled path content into HTML.
-  const fa = pathname.startsWith('/fa/');
-  const body = fa
-    ? '<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>صفحه یافت نشد | NovaNest Holding</title><h1>۴۰۴ - صفحه یافت نشد</h1><p><a href="/en">صفحه اصلی</a></p></html>'
-    : '<!doctype html><html lang="en"><meta charset="utf-8"><title>Page not found | NovaNest Holding</title><h1>404 - Page not found</h1><p><a href="/en">Back to home</a></p></html>';
+  // A real HTTP 404, not a redirect or a soft 404. No user-controlled HTML.
+  const body = renderNotFoundDocument(errorLanguage(pathname));
   return withSecurityHeaders(new NextResponse(req.method === 'HEAD' ? null : body, {
     status: 404,
-    headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex' },
+    headers: {
+      'Content-Type': 'text/html; charset=utf-8',
+      'X-Robots-Tag': 'noindex, nofollow',
+      'Cache-Control': 'no-store',
+    },
   }));
 }

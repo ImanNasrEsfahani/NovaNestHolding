@@ -21,17 +21,17 @@
   "buttonTitle": "اطلاعات بیشتر",
   "featureCards": [
     {
-      "link": "/startups-form?type=MVP",
+      "link": "/en/startups-validation?type=MVP",
       "title": "۱. MVP",
       "description": "MVP در واقع نسخه‌ای از یک محصول با ویژگی‌های کافی برای استفاده توسط مشتریان اولیه است که می‌توانند با استناد به آن نظرات خود در خصوص محصول نهایی را اعلام کنند. به این ترتیب، می‌توانید محصول ملموسی را ایجاد کنید که بهترین و جذاب‌ترین تجربه کاربری را با مقرون به صرفه‌ترین هزینه ارائه دهد."
     },
     {
-      "link": "/startups-form?type=FirstSale",
+      "link": "/en/startups-validation?type=FirstSale",
       "title": "۲. فروش اولیه",
       "description": "در تجارت، مراحل توسعه شامل فرآیند ارائه یک محصول جدید و معرفی آن در بازار است. شما باید برندی بسازید که با آن با شناسایی ارزش‌ها و احساسات مشتری‌ها، خود را از سایر رقبا متمایز کنید. از مهمترین فاکتورهای کسب‌وکار می‌توان به طراحی محصول، در دسترس بودن و در نهایت ابزار درآمدزایی آن اشاره کرد."
     },
     {
-      "link": "/startups-form?type=SaleDevelopment",
+      "link": "/en/startups-validation?type=SaleDevelopment",
       "title": "۳. توسعه فروش",
       "description": "توسعه فروش، یک برنامه منظم برای کسب‌وکار است که موجب می‌شود فعالیت‌های حوزه فروش که اکنون در حال انجام است، ارتقا پیدا کند و شرکت را به سودآوری برساند. برنامه ریزی برای توسعه فرآیند فروش معمولاً از طریق کادر فروش یا به کارگیری یک نماینده انجام می‌شود.       "
     }
@@ -55,7 +55,7 @@
       "title": "For Entrepreneurs & Startup Founders",
       "p1": "Are you leading a startup with a validated MVP? At NovaNest, we provide tailored support to help you scale and succeed. Our services include funding access, expert mentorship, and strategic guidance designed to accelerate growth.",
       "p2": "We focus on founder-led innovation and scalable business models, empowering your startup with the right resources and connections to reach investors and expand globally.",
-      "href": "startups-form",
+      "href": "startups-validation",
       "button": "Startup Validation"
     }
   ],

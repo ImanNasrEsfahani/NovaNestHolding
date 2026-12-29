@@ -54,7 +54,7 @@ export default function AffiliateProfile(props: AffiliateProfileProps) {
 
   return (
     <div className="mx-auto max-w-responsive px-2 pb-16 pt-32 md:px-4 lg:px-8" dir={lang === 'fa' ? 'rtl' : 'ltr'}>
-      <Link href={`/${lang === 'fa' ? 'fa' : 'en'}/our-team`}
+      <Link href="/en/our-team"
         className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
         <span aria-hidden="true">{lang === 'fa' ? '→' : '←'}</span> {ui.backToTeam}
       </Link>

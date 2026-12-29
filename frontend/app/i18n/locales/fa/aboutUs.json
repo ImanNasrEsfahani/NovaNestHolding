@@ -119,17 +119,17 @@
     {
       "name": "نوانست آکادمی",
       "logo": "acadmy.png",
-      "link": "https://novanestholding.com/academy"
+      "link": "/en/academy"
     },
     {
       "name": "فرازمان",
       "logo": "7.png",
-      "link": "https://novanestholding.com/acceleration"
+      "link": "/en/acceleration"
     },
     {
       "name": "فروغ",
       "logo": "9.png",
-      "link": "https://novanestholding.com/acceleration"
+      "link": "/en/acceleration"
     }
   ],
   "professionals": "موسسین",

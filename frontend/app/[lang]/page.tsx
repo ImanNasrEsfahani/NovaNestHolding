@@ -31,7 +31,7 @@ export default function Page({ params }: { params: { lang: string } }) {
           lang={lang}
           compactMobileTopSpacing
           translations={{ AboutUs: t('AboutUs'), AboutUsContent: t('AboutUsContent'), ReadMore: t('ReadMore') }}
-          href={`/${lang}/about-us`}
+          href="/en/about-us"
         />
         <HomeCardsContainer lang={lang} />
         <SpecialFeatures lang={lang} />
@@ -48,7 +48,7 @@ export default function Page({ params }: { params: { lang: string } }) {
           descriptionIsHtml={true}
         />
         <div className="max-w-xs mx-auto mb-16 md:mb:24">
-          <ButtonRefactor text={t('ReserveMyFreeConsultation')} type="simple-link" href={`/${lang}/pnp/#pnp-application-form`} />
+          <ButtonRefactor text={t('ReserveMyFreeConsultation')} type="simple-link" href="/en/pnp#pnp-application-form" />
         </div>
         <Academy lang={lang} />
         <HalvesCards lang={lang} />
