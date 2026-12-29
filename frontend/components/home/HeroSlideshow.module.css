@@ -90,10 +90,10 @@
 @media (min-width: 640px) {
   .caption { top: 12%; inset-inline-end: auto; width: 43%; padding-inline: 4% 0; text-align: start; }
   .captionText { margin: 0; font-size: clamp(1.4rem, 2.8vw, 2.75rem); -webkit-text-stroke-width: 1px; text-wrap: wrap; }
-  .teamCaption { top: 3%; width: 100%; padding-inline: 4%; }
+  .teamCaption { top: 12%; width: 100%; padding-inline: 4%; }
   .teamCaption .captionText { font-size: clamp(1.25rem, 2.3vw, 2.5rem); }
 }
 @media (min-width: 1024px) {
   .caption { top: 23%; width: 35%; }
-  .teamCaption { top: 2%; width: 100%; }
+  .teamCaption { top: 35%; width: 100%; }
 }
