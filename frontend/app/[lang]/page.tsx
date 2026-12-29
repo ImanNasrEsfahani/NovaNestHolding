@@ -6,7 +6,10 @@ import Hero from '@/components/home/Hero';
 import SpecialFeatures from '@/components/home/SpecialFeatures';
 import Differentiators from '@/components/about/Differentiators';
 import Priority from '@/components/home/Priority';
-import LatestStartups from '@/components/home/LatestStartups';
+import PeopleCarousel from '@/components/our-team/PeopleCarousel';
+import type { Person } from '@/types/global';
+import englishTeam from '../i18n/locales/en/ourTeam.json';
+import persianTeam from '../i18n/locales/fa/ourTeam.json';
 import HalvesCards from '@/components/home/HalvesCards';
 import HomeCardsContainer from '@/components/home/HomeCardsContainer';
 import Academy from '@/components/home/Academy';
@@ -24,6 +27,7 @@ export default function Page({ params }: { params: { lang: string } }) {
   const { t } = getServerTranslation(params.lang, 'mainPage');
   const { t: tPNP } = getServerTranslation(params.lang, 'pnp');
   const lang = params.lang === 'fa' ? 'fa' : 'en';
+  const mentors = (lang === 'fa' ? persianTeam : englishTeam).roles.Mentors;
 
   return (
     <>
@@ -55,7 +59,12 @@ export default function Page({ params }: { params: { lang: string } }) {
         </div>
         <Academy lang={lang} />
         <HalvesCards lang={lang} />
-        <LatestStartups lang={lang} />
+        <section className="max-w-responsive mx-auto px-2 lg:px-6 my-16" aria-labelledby="home-mentors-heading">
+          <h2 id="home-mentors-heading" className="text-3xl md:text-4xl font-header font-bold text-blue text-center mb-4">
+            {mentors.title}
+          </h2>
+          <PeopleCarousel people={mentors.people as Person[]} />
+        </section>
         <Differentiators lang={lang} />
         <Priority
           Priorities={t('Priorities', { returnObjects: true })}
